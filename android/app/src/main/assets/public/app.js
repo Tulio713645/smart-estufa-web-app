@@ -2615,45 +2615,79 @@
       dom.pumpStateBadge.style.color = '';
     }
 
-    // Pointer events (touch + mouse)
-    dom.blockPump.addEventListener('pointerdown', (e) => {
+    // Pointer events (funcionam para touch + mouse + pen)
+    // Usamos APENAS pointer events para evitar double-firing com touch events
+    let pumpPointerId = null;
+    let pumpPointerDownTime = 0;
+    const PUMP_MIN_HOLD_MS = 80; // tempo mínimo de hold para considerar válido (ms)
+
+    // Bloqueia click nativo do botão (evita toggle acidental no WebView)
+    dom.blockPump.addEventListener('click', (e) => {
       e.preventDefault();
-      // Evita scroll acidental no mobile
-      dom.blockPump.setPointerCapture(e.pointerId);
+      e.stopPropagation();
+      console.log('[Pump] Click bloqueado (hold-to-run ativo)');
+    }, true); // capture phase
+
+    // Também bloqueia mousedown/mouseup para mouse (desktop debug)
+    dom.blockPump.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+    dom.blockPump.addEventListener('mouseup', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+
+    dom.blockPump.addEventListener('pointerdown', (e) => {
+      // Ignora botão direito do mouse, só botão principal/touch
+      if (e.button !== 0 && e.pointerType !== 'touch') return;
+      e.preventDefault();
+      e.stopPropagation();
+      pumpPointerId = e.pointerId;
+      pumpPointerDownTime = Date.now();
+      dom.blockPump.setPointerCapture(pumpPointerId);
+      console.log('[Pump] pointerdown', e.pointerType, e.pointerId, 'time', pumpPointerDownTime);
       startPumpIrrigation();
     });
 
     dom.blockPump.addEventListener('pointerup', (e) => {
-      dom.blockPump.releasePointerCapture(e.pointerId);
-      stopPumpIrrigation();
-    });
-
-    dom.blockPump.addEventListener('pointercancel', (e) => {
-      dom.blockPump.releasePointerCapture(e.pointerId);
-      stopPumpIrrigation();
-    });
-
-    dom.blockPump.addEventListener('pointerleave', (e) => {
-      // Se o dedo/mouse sair da área do botão enquanto pressionado
-      if (dom.blockPump.classList.contains('active')) {
+      if (e.pointerId !== pumpPointerId) return;
+      const holdDuration = Date.now() - pumpPointerDownTime;
+      console.log('[Pump] pointerup', 'holdDuration=', holdDuration, 'ms');
+      dom.blockPump.releasePointerCapture(pumpPointerId);
+      pumpPointerId = null;
+      // Só desliga se segurou pelo tempo mínimo (evita tap acidental)
+      if (holdDuration >= PUMP_MIN_HOLD_MS) {
         stopPumpIrrigation();
+      } else {
+        console.log('[Pump] Tap muito curto ignorado');
+        // Reverte UI se ligou por engano
+        if (dom.blockPump.classList.contains('active')) {
+          dom.blockPump.classList.remove('active');
+          dom.pumpStateBadge.textContent = 'DESLIGADA';
+          dom.pumpStateBadge.style.color = '';
+        }
       }
     });
 
-    // Fallback para touch events antigos (compatibilidade)
-    dom.blockPump.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      startPumpIrrigation();
-    }, { passive: false });
-
-    dom.blockPump.addEventListener('touchend', (e) => {
-      e.preventDefault();
+    dom.blockPump.addEventListener('pointercancel', (e) => {
+      if (e.pointerId !== pumpPointerId) return;
+      console.log('[Pump] pointercancel');
+      dom.blockPump.releasePointerCapture(pumpPointerId);
+      pumpPointerId = null;
       stopPumpIrrigation();
     });
 
-    dom.blockPump.addEventListener('touchcancel', (e) => {
-      e.preventDefault();
-      stopPumpIrrigation();
+    // pointerleave: só desliga se o pointer AINDA estiver capturado (dedo saiu da área)
+    // Em touch, pointerleave pode disparar espuriosamente, por isso checamos capture
+    dom.blockPump.addEventListener('pointerleave', (e) => {
+      if (e.pointerId !== pumpPointerId) return;
+      if (dom.blockPump.hasPointerCapture(pumpPointerId)) {
+        console.log('[Pump] pointerleave (com capture)');
+        stopPumpIrrigation();
+      }
     });
 
     // Chaves de Modo Automático
