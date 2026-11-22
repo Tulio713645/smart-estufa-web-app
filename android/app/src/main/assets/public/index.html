@@ -67,7 +67,7 @@
   <!-- BT Status Bar - linha própria abaixo do header, não sobreposta -->
   <div class="bt-status-bar" id="btStatusBar" role="status" aria-live="polite">
     <div class="bt-status-content">
-      <div class="bt-status-indicator disconnected" id="headerBtFloating" title="Status Bluetooth HC-05">
+      <div class="bt-status-indicator disconnected" id="headerBtFloating" title="Status Bluetooth Estufa Inteligente">
         <div class="bt-inline-dot"></div>
         <span id="headerBtFloatingText">Bluetooth Desconectado</span>
       </div>
@@ -134,7 +134,7 @@
         </div>
       </div>
 
-      <!-- Card de Ação Rápida de Conexão Bluetooth HC-05 -->
+      <!-- Card de Conexão Bluetooth - Estufa Inteligente -->
       <div class="bluetooth-action-card" id="btActionCard">
         <div class="bt-card-info">
           <div class="bt-icon-badge disconnected" id="btIconBadge">
@@ -143,8 +143,8 @@
             </svg>
           </div>
           <div>
-            <strong id="btCardTitle">Bluetooth Desconectado</strong>
-            <span id="btCardSubtitle">Toque para parear e conectar com o módulo HC-05</span>
+            <strong id="btCardTitle">Estufa Inteligente</strong>
+            <span id="btCardSubtitle">Toque em "Conectar" para parear via Bluetooth</span>
           </div>
         </div>
         <div class="bt-actions-group">
@@ -157,9 +157,86 @@
             <span>Sincronizar</span>
           </button>
           <button class="btn btn-primary" id="btnToggleConnection">
-            <span id="btnConnectionLabel">Conectar HC-05</span>
+            <span id="btnConnectionLabel">Conectar</span>
           </button>
         </div>
+      </div>
+
+      <!-- Modal de Pareamento / Tutorial Bluetooth -->
+      <div class="modal hidden" id="btPairingModal">
+        <div class="modal-content pairing-modal">
+          <div class="pairing-header">
+            <div class="pairing-icon">
+              <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="2" fill="none">
+                <path d="M4 20h16"></path>
+                <path d="M6 20V10a6 6 0 0 1 12 0v10"></path>
+                <path d="M12 4v6"></path>
+                <path d="M9 14h6"></path>
+                <path d="M12 17v3"></path>
+                <circle cx="12" cy="17" r="1" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <h2>Parear Estufa Inteligente</h2>
+            <p class="pairing-subtitle">Conecte sua estufa ao app em 3 passos</p>
+          </div>
+
+          <div class="pairing-steps">
+            <div class="step active" data-step="1">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h3>Ative o modo pareamento</h3>
+                <p>Na estufa, <strong>segure o botão físico por 3 segundos</strong> até aparecer no LCD:</p>
+                <div class="lcd-preview">
+                  <div class="lcd-line">PAREAMENTO BT</div>
+                  <div class="lcd-line">Nome: Estufa_Inteligente</div>
+                  <div class="lcd-line">Senha: 6767</div>
+                </div>
+                <p class="step-hint"><em>Exemplo: o nome e senha reais aparecem no display LCD da sua estufa (ex.: senha 0000, 1234, 6767...).</em></p>
+              </div>
+            </div>
+
+            <div class="step" data-step="2">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h3>Pareie no celular</h3>
+                <p>Vá em <strong>Configurações → Bluetooth</strong> do Android, procure <strong>Estufa_Inteligente</strong> e toque para parear com a senha <strong>6767</strong>.</p>
+                <p class="step-hint">Se não aparecer, puxe a lista para atualizar. O pareamento só precisa ser feito uma vez.</p>
+              </div>
+            </div>
+
+            <div class="step" data-step="3">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h3>Conecte no app</h3>
+                <p>Volte aqui e toque em <strong>"Conectar"</strong>. O app vai conectar automaticamente.</p>
+                <p class="step-hint">Nas próximas vezes, basta abrir o app e tocar em "Conectar".</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pairing-progress hidden" id="pairingProgress">
+            <div class="progress-spinner"></div>
+            <p>Conectando à estufa...</p>
+          </div>
+
+          <div class="pairing-success hidden" id="pairingSuccess">
+            <div class="success-icon">✓</div>
+            <h3>Conectado!</h3>
+            <p>Sua estufa está online e pronta para uso.</p>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-secondary" id="btnPairingBack">Voltar</button>
+            <button class="btn btn-primary" id="btnPairingNext">Próximo</button>
+            <button class="btn btn-primary hidden" id="btnPairingConnect">Conectar Agora</button>
+            <button class="btn btn-primary hidden" id="btnPairingDone">Ir para Estufa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast de Pareamento Concluído -->
+      <div class="toast hidden" id="pairingToast">
+        <span id="pairingToastText"></span>
       </div>
 
       <!-- Banner de Sincronização de Dados Offline (Ativado ao descarregar lote) -->
@@ -507,12 +584,18 @@
       </div>
 
       <div class="modal-body tutorial-steps-body">
-        <!-- Passo 1 -->
+        <!-- Passo 1 - NOVO: Ativar modo pareamento -->
         <div class="tutorial-step-card">
           <div class="step-badge">1</div>
           <div class="step-content">
-            <h4><span class="tutorial-step-icon">🔧</span>Pareie o Módulo Bluetooth HC-05</h4>
-            <p>Vá nas <strong>Configurações de Bluetooth</strong> do celular, localize o dispositivo <strong>HC-05</strong> (ou AgroLink) e pareie digitando o PIN <strong>1234</strong> ou <strong>0000</strong>.</p>
+            <h4><span class="tutorial-step-icon">🔘</span>Ative o Modo Pareamento na Estufa</h4>
+            <p>Na estufa, <strong>segure o botão físico por mais de 3 segundos</strong> até ouvir <strong>um bip no buzzer</strong>. O display LCD mostrará:</p>
+            <div style="background: #05120a; border: 2px solid var(--primary); border-radius: var(--radius-md); padding: var(--space-md); font-family: monospace; font-size: 0.8rem; line-height: 1.6; color: var(--primary-light); margin: var(--space-md) 0; box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);">
+              <div>PAREAMENTO BT</div>
+              <div>Nome: Estufa_Inteligente</div>
+              <div>Senha: 6767</div>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted);"><em>Exemplo: o nome e senha reais aparecem no display LCD da sua estufa (ex.: senha 0000, 1234, 6767...).</em></p>
           </div>
         </div>
 
@@ -520,14 +603,23 @@
         <div class="tutorial-step-card">
           <div class="step-badge">2</div>
           <div class="step-content">
-            <h4><span class="tutorial-step-icon">📱</span>Conecte Diretamente pelo App</h4>
-            <p>No aplicativo AgroLink, toque em <strong>Conectar HC-05</strong> e selecione o dispositivo. O Arduino confirmará a conexão tocando <strong>2 bipes rápidos</strong> e exibindo o ícone Bluetooth no display LCD!</p>
+            <h4><span class="tutorial-step-icon">🔧</span>Pareie o Módulo Bluetooth</h4>
+            <p>Vá nas <strong>Configurações de Bluetooth</strong> do celular, localize o dispositivo <strong>Estufa_Inteligente</strong> (ou o nome que apareceu no LCD) e pareie digitando o PIN <strong>6767</strong>.</p>
           </div>
         </div>
 
         <!-- Passo 3 -->
         <div class="tutorial-step-card">
           <div class="step-badge">3</div>
+          <div class="step-content">
+            <h4><span class="tutorial-step-icon">📱</span>Conecte Diretamente pelo App</h4>
+            <p>No aplicativo AgroLink, toque em <strong>Conectar Estufa</strong> e selecione o dispositivo. O Arduino confirmará a conexão tocando <strong>2 bipes rápidos</strong> e exibindo o ícone Bluetooth no display LCD!</p>
+          </div>
+        </div>
+
+        <!-- Passo 4 -->
+        <div class="tutorial-step-card">
+          <div class="step-badge">4</div>
           <div class="step-content">
             <h4><span class="tutorial-step-icon">☁️</span>Sincronização Offline Automática</h4>
             <p>Se você se afastar da estufa, o Arduino Uno grava os dados na <strong>memória interna (Log Offline)</strong>. Ao retornar, o aplicativo <strong>descarrega automaticamente o lote histórico</strong> sem perder nenhuma leitura!</p>
@@ -542,7 +634,7 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 3: ADICIONAR NOVA ESTUFA (COM SELEÇÃO DE HC-05)
+       MODAL 3: ADICIONAR NOVA ESTUFA (SELEÇÃO DE ESTUFA INTELIGENTE)
        ========================================================================= -->
   <div class="modal-backdrop hidden" id="modalAddGreenhouse" role="dialog" aria-modal="true" aria-labelledby="addGreenhouseTitle">
     <div class="modal-card">
@@ -573,14 +665,14 @@
         </div>
 
         <div class="form-group">
-          <label>Módulo Bluetooth HC-05</label>
+          <label>Módulo Bluetooth da Estufa</label>
           <button type="button" class="btn btn-secondary btn-block" id="btnPickBtDeviceAdd">
             <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="vertical-align: -2px; margin-right: 6px;">
               <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline>
             </svg>
-            <span id="btDeviceSelectedAdd">Selecionar HC-05 pareado...</span>
+            <span id="btDeviceSelectedAdd">Selecionar Estufa pareada...</span>
           </button>
-          <small class="form-help">O HC-05 deve estar pareado no Android (Configurações → Bluetooth).</small>
+          <small class="form-help">O módulo deve estar pareado no Android (Configurações → Bluetooth).</small>
         </div>
       </div>
 
@@ -664,7 +756,7 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 6: EDITAR ESTUFA (NOME + HC-05)
+       MODAL 6: EDITAR ESTUFA (NOME + ESTUFA INTELIGENTE)
        ========================================================================= -->
   <div class="modal-backdrop hidden" id="modalEditGreenhouse" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -682,14 +774,14 @@
         </div>
 
         <div class="form-group">
-          <label>Módulo Bluetooth HC-05</label>
+          <label>Módulo Bluetooth da Estufa</label>
           <button type="button" class="btn btn-secondary btn-block" id="btnPickBtDeviceEdit">
             <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" style="vertical-align: -2px; margin-right: 6px;">
               <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline>
             </svg>
-            <span id="btDeviceSelectedEdit">Selecionar HC-05 pareado...</span>
+            <span id="btDeviceSelectedEdit">Selecionar Estufa pareada...</span>
           </button>
-          <small class="form-help">O HC-05 deve estar pareado no Android (Configurações → Bluetooth).</small>
+          <small class="form-help">O módulo deve estar pareado no Android (Configurações → Bluetooth).</small>
         </div>
       </div>
       <div class="modal-footer">
@@ -722,7 +814,7 @@
   </div>
 
   <!-- =========================================================================
-       MODAL 8: SELEÇÃO DE DISPOSITIVO BLUETOOTH HC-05 PAREADO
+       MODAL 8: SELEÇÃO DE ESTUFA INTELIGENTE PAREADA
        ========================================================================= -->
   <div class="modal-backdrop hidden" id="modalBluetoothDevices" role="dialog" aria-modal="true" aria-labelledby="btPickerTitle">
     <div class="modal-card">
@@ -731,14 +823,14 @@
           <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
             <polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline>
           </svg>
-          <h3 id="btPickerTitle">Selecione o Módulo Bluetooth</h3>
+          <h3 id="btPickerTitle">Selecione a Estufa Inteligente</h3>
         </div>
         <button class="modal-close-btn" id="btnCloseBtModal" aria-label="Fechar">✕</button>
       </div>
 
       <div class="modal-body">
         <p style="color: #94a3b8; font-size: 0.85rem; margin-bottom: 1rem;">
-          Escolha o HC-05 pareado com o seu celular. Se não aparecer, vá em <strong>Configurações > Bluetooth</strong> e pareie com o PIN <strong>1234</strong>.
+          Escolha a Estufa Inteligente pareada com o seu celular. Se não aparecer, vá em <strong>Configurações > Bluetooth</strong> e pareie com o PIN <strong>6767</strong>.
         </p>
         <div class="bt-devices-list" id="btDevicesList">
           <div class="bt-device-loading">Carregando dispositivos pareados...</div>

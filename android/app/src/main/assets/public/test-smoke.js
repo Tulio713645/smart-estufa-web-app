@@ -65,14 +65,14 @@ window.navigator.vibrate = () => {};
 window.AndroidBluetooth = {
   isBluetoothSupported: () => true,
   getPairedDevices: () => JSON.stringify([
-    { name: 'HC-05', address: '98:D3:31:FD:A2:14' },
-    { name: 'HC-05 Estufa 2', address: '98:D3:31:FD:A2:15' }
+    { name: 'Estufa_Inteligente', address: '98:D3:31:FD:A2:14' },
+    { name: 'Estufa_Inteligente 2', address: '98:D3:31:FD:A2:15' }
   ]),
   connect: (addr) => {
     console.log('[Mock] Connecting to', addr);
     setTimeout(() => {
       if (window.onBluetoothStatusChanged) {
-        window.onBluetoothStatusChanged('connected', 'HC-05');
+        window.onBluetoothStatusChanged('connected', 'Estufa_Inteligente');
       }
     }, 100);
   },
@@ -158,7 +158,7 @@ setTimeout(() => {
           if (deviceItems.length > 0) {
             deviceItems[0].click();
             const selectedText = document.getElementById('btDeviceSelectedAdd').textContent;
-            if (selectedText && selectedText !== 'Selecionar HC-05 pareado...') {
+            if (selectedText && selectedText !== 'Selecionar Estufa pareada...') {
               console.log('✓ Device selected:', selectedText.trim());
             } else {
               console.log('✗ Device selection not reflected in button');

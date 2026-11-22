@@ -2,11 +2,11 @@
  * =========================================================================================
  * AGROLINK - APLICATIVO ANDROID OFICIAL DEFINITIVO
  * Script Principal: app.js
- * Comunicação: Bluetooth Clássico (HC-05) + Sensor Ultrassônico + Sincronização Offline
+ * Comunicação: Bluetooth Clássico (Estufa Inteligente) + Sensor Ultrassônico + Sincronização Offline
  * =========================================================================================
- * 
+ *
  * Funcionalidades:
- *  - Comunicação serial direta via Bluetooth HC-05 (ponte nativa Android e modo simulador)
+ *  - Comunicação serial direta via Bluetooth Clássico (ponte nativa Android e modo simulador)
  *  - Sincronização em lote estilo smartwatch (Log Offline acumulado quando desconectado)
  *  - Monitoramento do Nível de Água em tempo real com Sensor Ultrassônico HC-SR04
  *  - Trava de segurança ativa: impede acionamento da bomba se o reservatório estiver crítico
@@ -77,7 +77,7 @@
     activeGreenhouseId: null,
     selectedOptionGreenhouseId: null,
 
-    // Conexão Bluetooth HC-05
+    // Conexão Bluetooth (Estufa Inteligente)
     bluetooth: {
       connected: false,
       isSyncing: false,
@@ -137,7 +137,7 @@
     detailStatusDot: document.getElementById('detailStatusDot'),
     detailStatusText: document.getElementById('detailStatusText'),
 
-    // Card de Conexão Bluetooth HC-05
+    // Card de Conexão Bluetooth (Estufa Inteligente)
     btActionCard: document.getElementById('btActionCard'),
     detailBtStatus: document.getElementById('detailBtStatus'),
     btIconBadge: document.getElementById('btIconBadge'),
@@ -183,7 +183,7 @@
     waterVisualTank: document.getElementById('waterVisualTank'),
     waterTankLiquid: document.getElementById('waterTankLiquid'),
 
-    // Modal de Dispositivos Bluetooth HC-05
+    // Modal de Dispositivos Bluetooth (Estufa Inteligente)
     modalBluetoothDevices: document.getElementById('modalBluetoothDevices'),
     btDevicesList: document.getElementById('btDevicesList'),
     btnCloseBtModal: document.getElementById('btnCloseBtModal'),
@@ -592,7 +592,7 @@
   }
 
   // =========================================================================================
-  // GERENCIADOR DE COMUNICAÇÃO BLUETOOTH CLÁSSICO (HC-05) & SINCRONIZAÇÃO OFFLINE
+  // GERENCIADOR DE COMUNICAÇÃO BLUETOOTH CLÁSSICO (ESTUFA INTELIGENTE) & SINCRONIZAÇÃO OFFLINE
   // =========================================================================================
 
   const BluetoothManager = {
@@ -664,7 +664,7 @@
       dom.btDevicesList.innerHTML = `
         <div class="bt-device-item" role="button" id="simulatedDeviceItem">
           <div class="bt-device-meta">
-            <strong>HC-05 (Estufa Inteligente AgroLink)</strong>
+            <strong>Estufa Inteligente AgroLink</strong>
             <small>98:D3:31:FD:A2:14 · Módulo Bluetooth SPP</small>
           </div>
           <button class="btn btn-primary btn-sm">Selecionar</button>
@@ -675,7 +675,7 @@
       if (simItem) {
         simItem.addEventListener('click', () => {
           if (this._greenhouseSelectCallback) {
-            this._greenhouseSelectCallback({ address: '98:D3:31:FD:A2:14', name: 'HC-05 (Estufa AgroLink)' });
+            this._greenhouseSelectCallback({ address: '98:D3:31:FD:A2:14', name: 'Estufa AgroLink' });
             this.closeDevicePicker();
           }
         });
@@ -688,7 +688,7 @@
         dom.btDevicesList.innerHTML = `
           <div class="bt-device-loading">
             Nenhum módulo Bluetooth pareado encontrado.<br/>
-            <small style="color: #94a3b8;">Vá em Configurações > Bluetooth do seu celular, pareie com o <strong>HC-05</strong> (PIN 1234 ou 0000) e volte aqui!</small>
+            <small style="color: #94a3b8;">Vá em Configurações > Bluetooth do seu celular, pareie com a <strong>Estufa Inteligente</strong> (PIN 1234 ou 0000) e volte aqui!</small>
           </div>
         `;
         return;
@@ -700,7 +700,7 @@
         item.className = 'bt-device-item';
         item.innerHTML = `
           <div class="bt-device-meta">
-            <strong>${dev.name || 'Dispositivo HC-05'}</strong>
+            <strong>${dev.name || 'Dispositivo Estufa'}</strong>
             <small>${dev.address}</small>
           </div>
           <button class="btn btn-primary btn-sm">Selecionar</button>
@@ -735,7 +735,7 @@
       dom.btDevicesList.innerHTML = `
         <div class="bt-device-item" role="button" id="simulatedDeviceItem">
           <div class="bt-device-meta">
-            <strong>HC-05 (Estufa Inteligente AgroLink)</strong>
+            <strong>Estufa Inteligente AgroLink</strong>
             <small>98:D3:31:FD:A2:14 · Módulo Bluetooth SPP</small>
           </div>
           <button class="btn btn-primary btn-sm">Conectar</button>
@@ -745,7 +745,7 @@
       const simItem = document.getElementById('simulatedDeviceItem');
       if (simItem) {
         simItem.addEventListener('click', () => {
-          this.connectToDevice('98:D3:31:FD:A2:14', 'HC-05 (Estufa AgroLink)');
+          this.connectToDevice('98:D3:31:FD:A2:14', 'Estufa AgroLink');
         });
       }
     },
@@ -756,7 +756,7 @@
         dom.btDevicesList.innerHTML = `
           <div class="bt-device-loading">
             Nenhum módulo Bluetooth pareado encontrado.<br/>
-            <small style="color: #94a3b8;">Vá em Configurações > Bluetooth do seu celular, pareie com o <strong>HC-05</strong> (PIN 1234 ou 0000) e volte aqui!</small>
+            <small style="color: #94a3b8;">Vá em Configurações > Bluetooth do seu celular, pareie com a <strong>Estufa Inteligente</strong> (PIN 1234 ou 0000) e volte aqui!</small>
           </div>
         `;
         return;
@@ -768,7 +768,7 @@
         item.className = 'bt-device-item';
         item.innerHTML = `
           <div class="bt-device-meta">
-            <strong>${dev.name || 'Dispositivo HC-05'}</strong>
+            <strong>${dev.name || 'Dispositivo Estufa'}</strong>
             <small>${dev.address}</small>
           </div>
           <button class="btn btn-primary btn-sm">Conectar</button>
@@ -782,13 +782,13 @@
 
     connectToDevice(address, name) {
       this.closeDevicePicker();
-      showToast(`Conectando ao módulo Bluetooth "${name || 'HC-05'}"...`, 'info');
+      showToast(`Conectando à Estufa "${name || 'Estufa Inteligente'}"...`, 'info');
 
       if (window.AndroidBluetooth && window.AndroidBluetooth.isBluetoothSupported()) {
         this.isSimulator = false;
         window.AndroidBluetooth.connect(address);
       } else {
-        this.startSimulatedConnection(name || 'HC-05');
+        this.startSimulatedConnection(name || 'Estufa Inteligente');
       }
     },
 
@@ -847,6 +847,10 @@
 
     handleStatusChanged(status, details) {
       const active = getActiveGreenhouse();
+      const pairingModal = document.getElementById('btPairingModal');
+      const pairingSuccess = document.getElementById('pairingSuccess');
+      const pairingProgress = document.getElementById('pairingProgress');
+      const btnPairingDone = document.getElementById('btnPairingDone');
 
       if (status === 'connected') {
         state.bluetooth.connected = true;
@@ -857,6 +861,13 @@
         updateBluetoothUI('connected', details);
         renderGreenhousesList();
         if (active) updateDetailViewUI(active.telemetria, true);
+
+        // Se o modal de pareamento estiver aberto, mostra sucesso
+        if (pairingModal && !pairingModal.classList.contains('hidden')) {
+          if (pairingProgress) pairingProgress.classList.add('hidden');
+          if (pairingSuccess) pairingSuccess.classList.remove('hidden');
+          if (btnPairingDone) btnPairingDone.classList.remove('hidden');
+        }
       }
       else if (status === 'disconnected') {
         // Detecta se foi desconexão involuntária (não iniciada pelo usuário)
@@ -996,7 +1007,7 @@
       this.handleStatusChanged('connecting');
 
       setTimeout(() => {
-        this.handleStatusChanged('connected', deviceName || 'HC-05 Simulado');
+        this.handleStatusChanged('connected', deviceName || 'Estufa Simulada');
 
         // Simula recebimento de lote offline (3 leituras acumuladas) para demonstrar a sincronização
         setTimeout(() => {
@@ -1142,7 +1153,7 @@
 
       // 3. Card de Ação Principal
       dom.btIconBadge.className = 'bt-icon-badge connected';
-      dom.btCardTitle.textContent = `Conectado ao ${deviceName || 'HC-05'}`;
+      dom.btCardTitle.textContent = `Conectado à ${deviceName || 'Estufa Inteligente'}`;
       dom.btCardSubtitle.textContent = 'Comunicação serial ativa e dados em tempo real';
       dom.btnConnectionLabel.textContent = 'Desconectar';
       dom.btnManualSync.classList.remove('hidden');
@@ -1186,7 +1197,7 @@
 
       dom.btIconBadge.className = 'bt-icon-badge disconnected';
       dom.btCardTitle.textContent = 'Conectando ao Bluetooth...';
-      dom.btCardSubtitle.textContent = 'Aguarde o pareamento serial com o módulo HC-05';
+      dom.btCardSubtitle.textContent = 'Aguarde o pareamento serial com o módulo da Estufa';
       dom.btnConnectionLabel.textContent = 'Conectando...';
       dom.btnManualSync.classList.add('hidden');
     }
@@ -1207,8 +1218,8 @@
 
       dom.btIconBadge.className = 'bt-icon-badge disconnected';
       dom.btCardTitle.textContent = 'Bluetooth Desconectado';
-      dom.btCardSubtitle.textContent = 'Toque em Conectar para parear com o HC-05 da estufa';
-      dom.btnConnectionLabel.textContent = 'Conectar HC-05';
+      dom.btCardSubtitle.textContent = 'Toque em Conectar para parear com a Estufa Inteligente';
+      dom.btnConnectionLabel.textContent = 'Conectar Estufa';
       dom.btnManualSync.classList.add('hidden');
     }
   }
@@ -1434,7 +1445,7 @@
 
     // TRAVA 1: SE O BLUETOOTH ESTIVER DESCONECTADO
     if (!state.bluetooth.connected) {
-      showToast('Estufa desconectada. Selecione o HC-05 para conectar.', 'warning');
+      showToast('Estufa desconectada. Selecione a Estufa Inteligente para conectar.', 'warning');
       BluetoothManager.openDevicePicker();
       return;
     }
@@ -1703,10 +1714,10 @@
     if (!greenhouse) return;
 
     dom.inputEditGreenhouseName.value = greenhouse.nome;
-    // Configura o seletor de HC-05
+    // Configura o seletor de Estufa Inteligente
     const btName = greenhouse.btName || '';
     const btAddress = greenhouse.btAddress || '';
-    dom.btDeviceSelectedEdit.textContent = btName ? btName : 'Selecionar HC-05 pareado...';
+    dom.btDeviceSelectedEdit.textContent = btName ? btName : 'Selecionar Estufa pareada...';
     dom.btDeviceSelectedEdit.dataset.address = btAddress;
     dom.btDeviceSelectedEdit.dataset.name = btName;
     dom.modalEditGreenhouse.classList.remove('hidden');
@@ -2392,17 +2403,17 @@
     on(dom.btnBrandHome, 'click', () => showView('list'));
     on(dom.btnBackToList, 'click', () => showView('list'));
 
-    // Botão Conectar HC-05 / Desconectar
+    // Botão Conectar Estufa Inteligente / Desconectar
     on(dom.btnToggleConnection, 'click', () => {
       if (state.bluetooth.connected) {
         BluetoothManager.disconnect();
       } else {
         const active = getActiveGreenhouse();
         if (active && active.btAddress) {
-          // Conecta ao HC-05 específico desta estufa
-          BluetoothManager.connectToDevice(active.btAddress, active.btName || 'HC-05');
+          // Conecta à Estufa Inteligente específica
+          BluetoothManager.connectToDevice(active.btAddress, active.btName || 'Estufa Inteligente');
         } else {
-          // Fallback: abre seletor genérico se não houver HC-05 configurado
+          // Fallback: abre seletor genérico se não houver estufa configurada
           BluetoothManager.openDevicePicker();
         }
       }
@@ -2422,7 +2433,7 @@
     on(dom.btnAddGreenhouse, 'click', () => {
       dom.inputGreenhouseName.value = '';
       dom.inputGreenhouseId.value = `estufa_${state.greenhouses.length + 1}`;
-      dom.btDeviceSelectedAdd.textContent = 'Selecionar HC-05 pareado...';
+      dom.btDeviceSelectedAdd.textContent = 'Selecionar Estufa pareada...';
       dom.btDeviceSelectedAdd.dataset.address = '';
       dom.btDeviceSelectedAdd.dataset.name = '';
       dom.modalAddGreenhouse.classList.remove('hidden');
@@ -2431,13 +2442,13 @@
     on(dom.btnCloseAddModal, 'click', () => dom.modalAddGreenhouse.classList.add('hidden'));
     on(dom.btnCancelAddModal, 'click', () => dom.modalAddGreenhouse.classList.add('hidden'));
 
-    // Botão para selecionar HC-05 na criação de estufa
+    // Botão para selecionar Estufa na criação de estufa
     on(dom.btnPickBtDeviceAdd, 'click', () => {
       BluetoothManager.openDevicePickerForGreenhouse((device) => {
-        dom.btDeviceSelectedAdd.textContent = device.name || 'HC-05';
+        dom.btDeviceSelectedAdd.textContent = device.name || 'Estufa Inteligente';
         dom.btDeviceSelectedAdd.dataset.address = device.address;
         dom.btDeviceSelectedAdd.dataset.name = device.name;
-        showToast(`HC-05 "${device.name || 'HC-05'}" selecionado!`, 'success');
+        showToast(`Estufa "${device.name || 'Estufa Inteligente'}" selecionada!`, 'success');
       });
     });
 
@@ -2496,13 +2507,13 @@
     on(dom.btnCancelEditModal, 'click', () => dom.modalEditGreenhouse.classList.add('hidden'));
     on(dom.btnSaveEditModal, 'click', saveEditedGreenhouseName);
 
-    // Botão para selecionar HC-05 na edição de estufa
+    // Botão para selecionar Estufa na edição de estufa
     on(dom.btnPickBtDeviceEdit, 'click', () => {
       BluetoothManager.openDevicePickerForGreenhouse((device) => {
-        dom.btDeviceSelectedEdit.textContent = device.name || 'HC-05';
+        dom.btDeviceSelectedEdit.textContent = device.name || 'Estufa Inteligente';
         dom.btDeviceSelectedEdit.dataset.address = device.address;
         dom.btDeviceSelectedEdit.dataset.name = device.name;
-        showToast(`HC-05 "${device.name || 'HC-05'}" selecionado!`, 'success');
+        showToast(`Estufa "${device.name || 'Estufa Inteligente'}" selecionada!`, 'success');
       });
     });
 
@@ -2511,7 +2522,7 @@
     on(dom.btnCancelDeleteModal, 'click', () => dom.modalConfirmDelete.classList.add('hidden'));
     on(dom.btnConfirmDeleteModal, 'click', confirmDeleteGreenhouse);
 
-    // Tutorial de Conexão
+    // Tutorial de Conexão (botão ? no header)
     on(dom.btnOpenTutorial, 'click', () => dom.modalTutorial.classList.remove('hidden'));
     on(dom.btnCloseTutorial, 'click', () => dom.modalTutorial.classList.add('hidden'));
     on(dom.btnGotItTutorial, 'click', () => dom.modalTutorial.classList.add('hidden'));
@@ -2541,7 +2552,7 @@
       if (!greenhouse) return;
 
       if (!state.bluetooth.connected) {
-        showToast('Estufa desconectada. Selecione o HC-05 para conectar.', 'warning');
+        showToast('Estufa desconectada. Selecione a Estufa Inteligente para conectar.', 'warning');
         BluetoothManager.openDevicePicker();
         return;
       }
@@ -2555,14 +2566,94 @@
       sendActuatorCommand(atuador, current ? 0 : 1);
     }
 
-    on(dom.blockPump, 'click', (e) => {
-      e.preventDefault();
-      triggerActuatorToggle('bomba');
-    });
-
+    // Ventoinha continua como toggle (click)
     on(dom.blockFan, 'click', (e) => {
       e.preventDefault();
       triggerActuatorToggle('ventoinha');
+    });
+
+    // Bomba d'Água: modo HOLD-TO-RUN (pressionar e segurar)
+    // Pointer events funcionam tanto para touch quanto mouse
+    let pumpHoldTimer = null;
+
+    function sendPumpCommand(cmd) {
+      const greenhouse = getActiveGreenhouse();
+      if (!greenhouse) return false;
+
+      if (!state.bluetooth.connected) {
+        showToast('Estufa desconectada. Selecione a Estufa Inteligente para conectar.', 'warning');
+        BluetoothManager.openDevicePicker();
+        return false;
+      }
+
+      // Trava de segurança: reservatório crítico
+      if (cmd === 'B1') {
+        const isWaterLow = (greenhouse.telemetria && (greenhouse.telemetria.nivel_agua <= 15 || greenhouse.telemetria.status_agua === 'BAIXO'));
+        if (isWaterLow) {
+          showToast('Trava de segurança: Reservatório vazio! A bomba não pode ser ligada.', 'error');
+          return false;
+        }
+      }
+
+      return BluetoothManager.sendCommand(cmd);
+    }
+
+    function startPumpIrrigation() {
+      if (dom.blockPump.classList.contains('active')) return; // já ligada
+      if (sendPumpCommand('B1')) {
+        dom.blockPump.classList.add('active');
+        dom.pumpStateBadge.textContent = 'IRRIGANDO';
+        dom.pumpStateBadge.style.color = 'var(--pump-blue)';
+      }
+    }
+
+    function stopPumpIrrigation() {
+      if (!dom.blockPump.classList.contains('active')) return; // já desligada
+      sendPumpCommand('B0');
+      dom.blockPump.classList.remove('active');
+      dom.pumpStateBadge.textContent = 'DESLIGADA';
+      dom.pumpStateBadge.style.color = '';
+    }
+
+    // Pointer events (touch + mouse)
+    dom.blockPump.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      // Evita scroll acidental no mobile
+      dom.blockPump.setPointerCapture(e.pointerId);
+      startPumpIrrigation();
+    });
+
+    dom.blockPump.addEventListener('pointerup', (e) => {
+      dom.blockPump.releasePointerCapture(e.pointerId);
+      stopPumpIrrigation();
+    });
+
+    dom.blockPump.addEventListener('pointercancel', (e) => {
+      dom.blockPump.releasePointerCapture(e.pointerId);
+      stopPumpIrrigation();
+    });
+
+    dom.blockPump.addEventListener('pointerleave', (e) => {
+      // Se o dedo/mouse sair da área do botão enquanto pressionado
+      if (dom.blockPump.classList.contains('active')) {
+        stopPumpIrrigation();
+      }
+    });
+
+    // Fallback para touch events antigos (compatibilidade)
+    dom.blockPump.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      startPumpIrrigation();
+    }, { passive: false });
+
+    dom.blockPump.addEventListener('touchend', (e) => {
+      e.preventDefault();
+      stopPumpIrrigation();
+    });
+
+    dom.blockPump.addEventListener('touchcancel', (e) => {
+      e.preventDefault();
+      stopPumpIrrigation();
     });
 
     // Chaves de Modo Automático
@@ -2617,7 +2708,7 @@
     } catch (e) {}
     renderNotificationsBadge();
 
-    // Inicializa o Gerenciador de Bluetooth HC-05
+    // Inicializa o Gerenciador de Bluetooth (Estufa Inteligente)
     BluetoothManager.init();
 
     setupEventListeners();

@@ -59,7 +59,7 @@ public class MainActivity extends Activity {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final Handler reconnectHandler = new Handler(Looper.getMainLooper());
 
-    // UUID padrão para comunicação Serial Port Profile (SPP) do HC-05
+    // UUID padrão para comunicação Serial Port Profile (SPP) da Estufa Inteligente
     private static final UUID SPP_UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
     private static final int PERMISSION_REQUEST_CODE = 101;
 
@@ -309,7 +309,7 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * Ponte JavaScript <-> Android para gerenciamento do Bluetooth HC-05
+     * Ponte JavaScript <-> Android para gerenciamento do Bluetooth (Estufa Inteligente)
      */
     public class BluetoothBridge {
 
@@ -485,7 +485,7 @@ public class MainActivity extends Activity {
         closeConnection();
 
         isConnecting = true;
-        notifyStatusChange("connecting", "Conectando ao módulo HC-05 (" + macAddress + ")...");
+        notifyStatusChange("connecting", "Conectando à Estufa Inteligente (" + macAddress + ")...");
 
         connectThread = new Thread(new Runnable() {
             @Override
@@ -515,7 +515,7 @@ public class MainActivity extends Activity {
                     isConnecting = false;
                     reconnectAttempts = 0;
 
-                    String nome = name != null ? name : "HC-05";
+                    String nome = name != null ? name : "Estufa Inteligente";
                     notifyStatusChange("connected", nome);
 
                     // Inicia thread de escuta serial contínua
@@ -536,12 +536,12 @@ public class MainActivity extends Activity {
     private void scheduleReconnect() {
         if (!autoReconnect || lastMacAddress == null) return;
         if (reconnectAttempts >= MAX_RECONNECT_ATTEMPTS) {
-            notifyStatusChange("disconnected", "Não foi possível reconectar ao HC-05. Toque em Conectar.");
+            notifyStatusChange("disconnected", "Não foi possível reconectar à Estufa Inteligente. Toque em Conectar.");
             autoReconnect = false;
             return;
         }
         reconnectAttempts++;
-        notifyStatusChange("connecting", "Reconectando ao HC-05 (tentativa " + reconnectAttempts + ")...");
+        notifyStatusChange("connecting", "Reconectando à Estufa Inteligente (tentativa " + reconnectAttempts + ")...");
         reconnectHandler.postDelayed(new Runnable() {
             @Override
             public void run() {
