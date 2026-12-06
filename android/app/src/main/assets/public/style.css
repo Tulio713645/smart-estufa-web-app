@@ -1402,16 +1402,10 @@ body {
   cursor: pointer;
   transition: all var(--transition-base);
   overflow: hidden;
-  touch-action: none; /* Evita gestos do browser (pull-to-refresh, context menu) no hold */
   user-select: none;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
-}
-
-/* Impede que elementos internos capturem eventos de pointer/touch */
-.actuator-cube-block * {
-  pointer-events: none;
 }
 
 .actuator-cube-block:focus-visible {

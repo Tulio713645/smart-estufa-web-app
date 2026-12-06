@@ -90,10 +90,6 @@ unsigned long lastBtRx = 0;          // último byte recebido do BT
 bool btDataReceived = false;         // flag: já recebeu algum dado?
 const unsigned long BT_TIMEOUT = 5000; // 5s sem dados = desconectado
 
-// ---- FAIL-SAFE BOMBA (modo manual via BT) ----
-unsigned long bombaBtOnTime = 0;     // millis() quando bomba ligada via BT (B1)
-const unsigned long BOMBA_BT_MAX_ON = 15000UL; // 15s máx. sem B0 = desliga por segurança
-bool bombaLigadaViaBt = false;       // flag: bomba foi ligada via comando BT (não automático)
 
 // BT STATE debounce state (inicializado no setup)
 bool stStable = false;
@@ -303,7 +299,7 @@ void loop() {
   // Auto bomba
   if (autoBomba && !semAgua) {
     if (humSolo < 40 && !bombaOn) setBomba(true);
-    else if (humSolo >= 75 && bombaOn) { setBomba(false); bombaLigadaViaBt = false; }
+    else if (humSolo >= 75 && bombaOn) { setBomba(false); }
   }
   // Auto ventoinha
   if (autoVent) {
@@ -311,13 +307,7 @@ void loop() {
     else if (temp <= TEMP_IDEAL_MIN && ventOn) setVent(false);
   }
 
-  // Fail-safe bomba modo manual via BT: desliga após 15s sem comando B0
-  if (bombaLigadaViaBt && bombaOn && (now - bombaBtOnTime >= BOMBA_BT_MAX_ON)) {
-    setBomba(0);
-    bombaLigadaViaBt = false;
-    showMsg("FALSAFE:", "Bomba DESL. 15s");
-  }
-
+  
   // Log offline
   if (!btOn && now - tLogOff >= INT_LOG_OFF) {
     tLogOff = now;
@@ -374,7 +364,7 @@ void updateUltra(unsigned long now) {
         }
         usT0 = 0;
         semAgua = (nivAgua <= NIVEL_AGUA_CRITICO_PCT);
-        if (semAgua && bombaOn) { setBomba(false); bombaLigadaViaBt = false; }
+        if (semAgua && bombaOn) { setBomba(false); }
         static unsigned long lastBeep = 0;
         if (semAgua && now - lastBeep >= 4500) { lastBeep = now; tone(PIN_BUZZER, 950, 180); }
       }
@@ -502,9 +492,9 @@ void parseCmd(char* c) {
   tone(PIN_BUZZER, 2000, 70);
 
   // Códigos curtos
-  if(eqIC(c,"B1")){ if(!semAgua){ setBomba(1); bombaLigadaViaBt = true; bombaBtOnTime = millis(); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); sendAck("bomba",0,"bloqueado_sem_agua"); } return; }
-  if(eqIC(c,"B0")){ setBomba(0); bombaLigadaViaBt = false; showMsg("Comando BT:","Bomba DESLIGADA"); return; }
-  if(eqIC(c,"B")){ if(!bombaOn){ if(!semAgua){ setBomba(1); bombaLigadaViaBt = true; bombaBtOnTime = millis(); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); sendAck("bomba",0,"bloqueado_sem_agua"); } } else { setBomba(0); bombaLigadaViaBt = false; showMsg("Comando BT:","Bomba DESLIGADA"); } return; }
+  if(eqIC(c,"B1")){ if(!semAgua){ setBomba(1); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); sendAck("bomba",0,"bloqueado_sem_agua"); } return; }
+  if(eqIC(c,"B0")){ setBomba(0); showMsg("Comando BT:","Bomba DESLIGADA"); return; }
+  if(eqIC(c,"B")){ if(!bombaOn){ if(!semAgua){ setBomba(1); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); sendAck("bomba",0,"bloqueado_sem_agua"); } } else { setBomba(0); showMsg("Comando BT:","Bomba DESLIGADA"); } return; }
   if(eqIC(c,"V1")){ setVent(1); showMsg("Comando BT:","Ventoinha LIGADA"); return; }
   if(eqIC(c,"V0")){ setVent(0); showMsg("Comando BT:","Ventoinha DESL."); return; }
   if(eqIC(c,"V")){ setVent(!ventOn); showMsg("Comando BT:", ventOn?"Ventoinha LIGADA":"Ventoinha DESL."); return; }
@@ -544,9 +534,9 @@ void parseCmd(char* c) {
   if(isAB){ if(v==2) autoBomba=!autoBomba; else if(v>=0) autoBomba=(v==1); else autoBomba=1; sendAck("auto_bomba",autoBomba?1:0,"ok"); showMsg("Auto Bomba:",autoBomba?"ATIVADO":"DESATIVADO"); return; }
   if(isAV){ if(v==2) autoVent=!autoVent; else if(v>=0) autoVent=(v==1); else autoVent=1; sendAck("auto_ventoinha",autoVent?1:0,"ok"); showMsg("Auto Vent:",autoVent?"ATIVADO":"DESATIVADO"); return; }
   if(isB){
-    if(v==2){ if(!bombaOn){ if(!semAgua){ setBomba(1); bombaLigadaViaBt = true; bombaBtOnTime = millis(); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); sendAck("bomba",0,"bloqueado_sem_agua"); } } else { setBomba(0); bombaLigadaViaBt = false; showMsg("Comando BT:","Bomba DESLIGADA"); } }
-    else if(v==1){ if(!semAgua){ setBomba(1); bombaLigadaViaBt = true; bombaBtOnTime = millis(); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); sendAck("bomba",0,"bloqueado_sem_agua"); } }
-    else if(v==0){ setBomba(0); bombaLigadaViaBt = false; showMsg("Comando BT:","Bomba DESLIGADA"); }
+    if(v==2){ if(!bombaOn){ if(!semAgua){ setBomba(1); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); sendAck("bomba",0,"bloqueado_sem_agua"); } } else { setBomba(0); showMsg("Comando BT:","Bomba DESLIGADA"); } }
+    else if(v==1){ if(!semAgua){ setBomba(1); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); sendAck("bomba",0,"bloqueado_sem_agua"); } }
+    else if(v==0){ setBomba(0); showMsg("Comando BT:","Bomba DESLIGADA"); }
     return;
   }
   if(isV){ if(v==2) setVent(!ventOn); else if(v==1) setVent(1); else if(v==0) setVent(0); showMsg("Comando BT:",ventOn?"Ventoinha LIGADA":"Ventoinha DESL."); return; }

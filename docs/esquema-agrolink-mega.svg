@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1380" viewBox="0 0 1800 1380">
+<rect width="1800" height="1380" fill="#ffffff"/>
+<text x="48" y="56" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="30" fill="#0f172a" text-anchor="start" font-weight="700">AGROLINK - Esquema eletrico</text>
+<text x="48" y="82" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#64748b" text-anchor="start" font-weight="400">Arduino Mega 2560  ·  Display GLCD JHD12864E (ST7920)  ·  Bluetooth HC-05 (SPP)  ·  sensores e atuadores da estufa</text>
+<text x="1752" y="56" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="end" font-weight="400">estufa_arduino_mega.ino</text>
+<text x="1752" y="78" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="end" font-weight="400">biblioteca openGLCD  ·  protocolo 9600 baud + \n</text>
+<line x1="40" y1="104" x2="1760" y2="104" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="567" y1="232" x2="660" y2="232" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="567" y1="272" x2="660" y2="272" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="567" y1="382" x2="660" y2="382" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="567" y1="492" x2="660" y2="492" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="567" y1="605" x2="660" y2="605" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="567" y1="722" x2="660" y2="722" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="567" y1="772" x2="660" y2="772" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="567" y1="822" x2="660" y2="822" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="232" x2="1158" y2="232" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="262" x2="1158" y2="262" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="292" x2="1158" y2="292" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="322" x2="1158" y2="322" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="352" x2="1158" y2="352" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="382" x2="1158" y2="382" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="412" x2="1158" y2="412" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="442" x2="1158" y2="442" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="472" x2="1158" y2="472" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="502" x2="1158" y2="502" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="532" x2="1158" y2="532" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="660" x2="1158" y2="660" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="795" x2="1158" y2="795" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1100" y1="925" x2="1158" y2="925" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="660" y="160" width="440" height="800" rx="10" fill="#eef4fb" stroke="#93b4d6" stroke-width="2"/>
+<text x="682" y="194" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="20" fill="#0e4a7a" text-anchor="start" font-weight="700">ARDUINO MEGA 2560</text>
+<text x="682" y="214" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" fill="#5b7c9d" text-anchor="start" font-weight="400">ATmega2560  ·  8 KB RAM  ·  256 KB flash</text>
+<line x1="682" y1="228" x2="1078" y2="228" stroke="#c7dcef" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="880" y1="244" x2="880" y2="904" stroke="#c7dcef" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="5 7"/>
+<circle cx="660" cy="232" r="3.5" fill="#2563eb"/>
+<text x="672" y="236" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" text-anchor="start"><tspan fill="#0f172a" font-weight="700">D4</tspan><tspan fill="#64748b" font-weight="400">  TRIG</tspan></text>
+<circle cx="660" cy="272" r="3.5" fill="#2563eb"/>
+<text x="672" y="276" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" text-anchor="start"><tspan fill="#0f172a" font-weight="700">D5</tspan><tspan fill="#64748b" font-weight="400">  ECHO</tspan></text>
+<circle cx="660" cy="382" r="3.5" fill="#2563eb"/>
+<text x="672" y="386" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" text-anchor="start"><tspan fill="#0f172a" font-weight="700">D6</tspan><tspan fill="#64748b" font-weight="400">  DHT</tspan></text>
+<circle cx="660" cy="492" r="3.5" fill="#2563eb"/>
+<text x="672" y="496" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" text-anchor="start"><tspan fill="#0f172a" font-weight="700">D7</tspan><tspan fill="#64748b" font-weight="400">  BTN</tspan></text>
+<circle cx="660" cy="605" r="3.5" fill="#ea580c"/>
+<text x="672" y="609" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" text-anchor="start"><tspan fill="#0f172a" font-weight="700">A0</tspan><tspan fill="#64748b" font-weight="400">  SOLO</tspan></text>
+<circle cx="660" cy="722" r="3.5" fill="#2563eb"/>
+<text x="672" y="726" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" text-anchor="start"><tspan fill="#0f172a" font-weight="700">D8</tspan><tspan fill="#64748b" font-weight="400">  STATE</tspan></text>
+<circle cx="660" cy="772" r="3.5" fill="#7c3aed"/>
+<text x="672" y="776" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" text-anchor="start"><tspan fill="#0f172a" font-weight="700">D18</tspan><tspan fill="#64748b" font-weight="400">  TX1</tspan></text>
+<circle cx="660" cy="822" r="3.5" fill="#7c3aed"/>
+<text x="672" y="826" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" text-anchor="start"><tspan fill="#0f172a" font-weight="700">D19</tspan><tspan fill="#64748b" font-weight="400">  RX1</tspan></text>
+<circle cx="1100" cy="232" r="3.5" fill="#0891b2"/>
+<text x="1086" y="236" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D22</text>
+<circle cx="1100" cy="262" r="3.5" fill="#0891b2"/>
+<text x="1086" y="266" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D24</text>
+<circle cx="1100" cy="292" r="3.5" fill="#0891b2"/>
+<text x="1086" y="296" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D26</text>
+<circle cx="1100" cy="322" r="3.5" fill="#0891b2"/>
+<text x="1086" y="326" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D28</text>
+<circle cx="1100" cy="352" r="3.5" fill="#0891b2"/>
+<text x="1086" y="356" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D30</text>
+<circle cx="1100" cy="382" r="3.5" fill="#0891b2"/>
+<text x="1086" y="386" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D32</text>
+<circle cx="1100" cy="412" r="3.5" fill="#0891b2"/>
+<text x="1086" y="416" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D34</text>
+<circle cx="1100" cy="442" r="3.5" fill="#0891b2"/>
+<text x="1086" y="446" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D36</text>
+<circle cx="1100" cy="472" r="3.5" fill="#2563eb"/>
+<text x="1086" y="476" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D38</text>
+<circle cx="1100" cy="502" r="3.5" fill="#2563eb"/>
+<text x="1086" y="506" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D40</text>
+<circle cx="1100" cy="532" r="3.5" fill="#2563eb"/>
+<text x="1086" y="536" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D42</text>
+<circle cx="1100" cy="660" r="3.5" fill="#2563eb"/>
+<text x="1086" y="664" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D10</text>
+<circle cx="1100" cy="795" r="3.5" fill="#2563eb"/>
+<text x="1086" y="799" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D13</text>
+<circle cx="1100" cy="925" r="3.5" fill="#2563eb"/>
+<text x="1086" y="929" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12.5" fill="#0f172a" text-anchor="end" font-weight="700">D11</text>
+<text x="682" y="938" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" fill="#5b7c9d" text-anchor="start" font-weight="400">Alimentacao: USB ou jack 7-12 V  ·  saidas 5V e 3V3 disponiveis</text>
+<rect x="140" y="165" width="405" height="140" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="140" y="165" width="5" height="140" rx="2.5" fill="#2563eb"/>
+<text x="160" y="192" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">HC-SR04 - Ultrassonico</text>
+<text x="160" y="211" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">Mede o nivel d'agua do reservatorio (distancia em cm)</text>
+<text x="160" y="292" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="400">VCC: 5 V      GND: GND</text>
+<line x1="545" y1="232" x2="567" y2="232" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="533" y="236" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="400">TRIG</text>
+<line x1="545" y1="272" x2="567" y2="272" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="533" y="276" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="400">ECHO</text>
+<rect x="140" y="330" width="405" height="95" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="140" y="330" width="5" height="95" rx="2.5" fill="#2563eb"/>
+<text x="160" y="357" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">DHT11 - Temperatura / umidade do ar</text>
+<text x="160" y="376" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">Leitura digital de 1 fio</text>
+<text x="160" y="412" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="400">VCC: 5 V      GND: GND</text>
+<line x1="545" y1="382" x2="567" y2="382" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="533" y="386" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="400">DATA</text>
+<rect x="140" y="450" width="405" height="85" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="140" y="450" width="5" height="85" rx="2.5" fill="#2563eb"/>
+<text x="160" y="477" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">BOTAO FISICO</text>
+<text x="160" y="496" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">Troca de tela · toque curto = proxima tela</text>
+<text x="160" y="522" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="400">Pino ↔ GND · INPUT_PULLUP (ativo LOW)</text>
+<line x1="545" y1="492" x2="567" y2="492" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="533" y="496" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="400">SINAL</text>
+<rect x="140" y="560" width="405" height="90" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="140" y="560" width="5" height="90" rx="2.5" fill="#ea580c"/>
+<text x="160" y="587" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">SENSOR DE SOLO CAPACITIVO</text>
+<text x="160" y="606" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">Higrometro · menor valor = mais molhado</text>
+<text x="160" y="637" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="400">VCC: 5 V      GND: GND</text>
+<line x1="545" y1="605" x2="567" y2="605" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/>
+<text x="533" y="609" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="400">AOUT</text>
+<rect x="140" y="680" width="405" height="180" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="140" y="680" width="5" height="180" rx="2.5" fill="#7c3aed"/>
+<text x="160" y="707" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">HC-05 - Bluetooth Classico (SPP)</text>
+<text x="160" y="726" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">Pareia com o app Android com.agrolink.estufa</text>
+<text x="160" y="847" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="400">VCC: 5 V      GND: GND      STATE: HIGH = conectado</text>
+<line x1="545" y1="722" x2="567" y2="722" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="533" y="726" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="400">STATE</text>
+<line x1="545" y1="772" x2="567" y2="772" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
+<text x="533" y="776" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="400">RX</text>
+<line x1="545" y1="822" x2="567" y2="822" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/>
+<text x="533" y="826" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="end" font-weight="400">TX</text>
+<rect x="1180" y="165" width="580" height="420" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="1180" y="165" width="5" height="420" rx="2.5" fill="#0891b2"/>
+<text x="1200" y="192" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">GLCD JHD12864E 128x64 (ST7920)</text>
+<text x="1200" y="211" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">Display do firmware · modo paralelo de 8 bits · biblioteca openGLCD</text>
+<circle cx="1180" cy="232" r="3.5" fill="#0891b2"/>
+<line x1="1158" y1="232" x2="1180" y2="232" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="236" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">D0</text>
+<circle cx="1180" cy="262" r="3.5" fill="#0891b2"/>
+<line x1="1158" y1="262" x2="1180" y2="262" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="266" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">D1</text>
+<circle cx="1180" cy="292" r="3.5" fill="#0891b2"/>
+<line x1="1158" y1="292" x2="1180" y2="292" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="296" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">D2</text>
+<circle cx="1180" cy="322" r="3.5" fill="#0891b2"/>
+<line x1="1158" y1="322" x2="1180" y2="322" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="326" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">D3</text>
+<circle cx="1180" cy="352" r="3.5" fill="#0891b2"/>
+<line x1="1158" y1="352" x2="1180" y2="352" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="356" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">D4</text>
+<circle cx="1180" cy="382" r="3.5" fill="#0891b2"/>
+<line x1="1158" y1="382" x2="1180" y2="382" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="386" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">D5</text>
+<circle cx="1180" cy="412" r="3.5" fill="#0891b2"/>
+<line x1="1158" y1="412" x2="1180" y2="412" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="416" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">D6</text>
+<circle cx="1180" cy="442" r="3.5" fill="#0891b2"/>
+<line x1="1158" y1="442" x2="1180" y2="442" stroke="#0891b2" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="446" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">D7</text>
+<circle cx="1180" cy="472" r="3.5" fill="#2563eb"/>
+<line x1="1158" y1="472" x2="1180" y2="472" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="476" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">RS</text>
+<circle cx="1180" cy="502" r="3.5" fill="#2563eb"/>
+<line x1="1158" y1="502" x2="1180" y2="502" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="506" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">RW</text>
+<circle cx="1180" cy="532" r="3.5" fill="#2563eb"/>
+<line x1="1158" y1="532" x2="1180" y2="532" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1194" y="536" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">EN</text>
+<text x="1200" y="570" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">VCC: 5 V      GND: GND      RST: 5 V      CS: nao usado</text>
+<text x="1480" y="232" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12.5" fill="#0f172a" text-anchor="start" font-weight="700">Pino Mega  →  pino GLCD</text>
+<line x1="1480" y1="241" x2="1740" y2="241" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1480" y="260" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">22</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#0891b2" font-weight="700">D0</tspan></text>
+<text x="1480" y="279" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">24</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#0891b2" font-weight="700">D1</tspan></text>
+<text x="1480" y="298" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">26</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#0891b2" font-weight="700">D2</tspan></text>
+<text x="1480" y="317" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">28</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#0891b2" font-weight="700">D3</tspan></text>
+<text x="1480" y="336" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">30</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#0891b2" font-weight="700">D4</tspan></text>
+<text x="1480" y="355" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">32</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#0891b2" font-weight="700">D5</tspan></text>
+<text x="1608" y="260" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">34</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#0891b2" font-weight="700">D6</tspan></text>
+<text x="1608" y="279" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">36</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#0891b2" font-weight="700">D7</tspan></text>
+<text x="1608" y="298" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">38</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#2563eb" font-weight="700">RS</tspan></text>
+<text x="1608" y="317" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">40</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#2563eb" font-weight="700">RW</tspan></text>
+<text x="1608" y="336" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">42</tspan><tspan fill="#64748b" font-weight="400">  →  </tspan><tspan fill="#2563eb" font-weight="700">EN</tspan></text>
+<rect x="1180" y="605" width="580" height="115" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="1180" y="605" width="5" height="115" rx="2.5" fill="#2563eb"/>
+<text x="1200" y="632" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">RELE DA BOMBA  (D10 - ativo LOW)</text>
+<line x1="1158" y1="660" x2="1180" y2="660" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1196" y="664" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">IN</text>
+<text x="1200" y="686" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">Relé modular: LOW no pino 10 = bomba ligada</text>
+<text x="1200" y="707" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="400">Contato COM/NO → bomba 12 V (fonte externa)</text>
+<rect x="1180" y="740" width="580" height="115" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="1180" y="740" width="5" height="115" rx="2.5" fill="#2563eb"/>
+<text x="1200" y="767" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">RELE DA VENTOINHA  (D13 - ativo HIGH)</text>
+<line x1="1158" y1="795" x2="1180" y2="795" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1196" y="799" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">IN</text>
+<text x="1200" y="821" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">Relé modular: HIGH no pino 13 = ventoinha ligada</text>
+<text x="1200" y="842" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="400">Contato COM/NO → ventoinha 12 V (fonte externa)</text>
+<rect x="1180" y="875" width="580" height="100" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<rect x="1180" y="875" width="5" height="100" rx="2.5" fill="#2563eb"/>
+<text x="1200" y="902" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">BUZZER  (D11)</text>
+<line x1="1158" y1="925" x2="1180" y2="925" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1196" y="929" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">IN</text>
+<text x="1200" y="941" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11.5" fill="#64748b" text-anchor="start" font-weight="400">Alarme sonoro · bipes de conexão, status e nível crítico</text>
+<text x="1200" y="962" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11" fill="#64748b" text-anchor="start" font-weight="400">VCC: 5 V      GND: GND</text>
+<rect x="140" y="1000" width="790" height="215" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="160" y="1028" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">ALIMENTACAO E COMUM</text>
+<line x1="160" y1="1038" x2="910" y2="1038" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+<text x="162" y="1060" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="180" y="1060" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">5 V do Mega  </tspan><tspan fill="#64748b" font-weight="400">→ VCC de HC-SR04, DHT11, sensor de solo, GLCD, HC-05, relés e buzzer</tspan></text>
+<text x="162" y="1085" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="180" y="1085" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">GND do Mega  </tspan><tspan fill="#64748b" font-weight="400">→ GND de todos os módulos (GND comum a tudo)</tspan></text>
+<text x="162" y="1110" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="180" y="1110" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">Botão  </tspan><tspan fill="#64748b" font-weight="400">→ uma perna no D7 e outra no GND (o pull-up interno do Mega faz o resto)</tspan></text>
+<text x="162" y="1135" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="180" y="1135" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">HC-05  </tspan><tspan fill="#64748b" font-weight="400">→ VCC em 5 V; o módulo tem regulador interno e saida de 3.3 V</tspan></text>
+<text x="162" y="1160" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="180" y="1160" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">Cargas 12 V  </tspan><tspan fill="#64748b" font-weight="400">→ bomba e ventoinha usam fonte externa: 12 V+ no COM, NO na carga</tspan></text>
+<text x="162" y="1185" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="180" y="1185" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">Mega  </tspan><tspan fill="#64748b" font-weight="400">→ alimentado por USB ou pelo jack (7–12 V)</tspan></text>
+<rect x="950" y="1000" width="810" height="215" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="970" y="1028" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700">CUIDADOS E DETALHES</text>
+<line x1="970" y1="1038" x2="1740" y2="1038" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round"/>
+<text x="972" y="1060" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="990" y="1060" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">HC-05 RX  </tspan><tspan fill="#64748b" font-weight="400">recebe do TX1 (pino 18) por divisor de tensão 1 kΩ / 2 kΩ — o RX do HC-05 é 3.3 V</tspan></text>
+<text x="972" y="1085" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="990" y="1085" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">HC-05 TX  </tspan><tspan fill="#64748b" font-weight="400">vai direto ao RX1 (pino 19): 3.3 V já é lido como HIGH (entradas em modo TTL)</tspan></text>
+<text x="972" y="1110" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="990" y="1110" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">GLCD  </tspan><tspan fill="#64748b" font-weight="400">RST fixado em 5 V, CS não usado (paralelo 8 bits); backlight por 10 kΩ → VCC</tspan></text>
+<text x="972" y="1135" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="990" y="1135" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">ATENÇÃO  </tspan><tspan fill="#64748b" font-weight="400">no Mega 2560 o “A0” é o pino 54: o solo usa o 54 e o RS do GLCD usa o 38 — confira a montagem</tspan></text>
+<text x="972" y="1160" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="990" y="1160" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">Pinos do GLCD  </tspan><tspan fill="#64748b" font-weight="400">ficam configurados em avrglcd.h da biblioteca openGLCD</tspan></text>
+<text x="972" y="1185" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="13" fill="#64748b" text-anchor="start" font-weight="400">•</text>
+<text x="990" y="1185" font-family="DejaVu Sans Mono, Consolas, Menlo, monospace" font-size="12" text-anchor="start"><tspan fill="#0f172a" font-weight="700">Protocolo  </tspan><tspan fill="#64748b" font-weight="400">SPP/RFCOMM, 9600 baud, comandos terminados em \n (B1/B0, V1/V0, A1/A0, S, T)</tspan></text>
+<rect x="140" y="1235" width="1620" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="160" y="1263" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">LEGENDA</text>
+<line x1="175" y1="1297" x2="209" y2="1297" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+<text x="219" y="1301" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="start" font-weight="400">sinal digital (5 V)</text>
+<line x1="430" y1="1297" x2="464" y2="1297" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round"/>
+<text x="474" y="1301" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="start" font-weight="400">sinal analogico</text>
+<line x1="660" y1="1297" x2="694" y2="1297" stroke="#7c3aed" stroke-width="3.2" stroke-linecap="round"/>
+<text x="704" y="1301" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="start" font-weight="400">serial / 3.3 V</text>
+<line x1="880" y1="1297" x2="914" y2="1297" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+<text x="924" y="1301" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="start" font-weight="400">5 V</text>
+<line x1="1030" y1="1297" x2="1064" y2="1297" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+<text x="1074" y="1301" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="start" font-weight="400">GND</text>
+<line x1="1200" y1="1297" x2="1234" y2="1297" stroke="#0891b2" stroke-width="3.2" stroke-linecap="round"/>
+<text x="1244" y="1301" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="12" fill="#64748b" text-anchor="start" font-weight="400">barramento de dados (8 linhas)</text>
+<text x="1760" y="1362" font-family="DejaVu Sans, Verdana, Arial, sans-serif" font-size="11" fill="#94a3b8" text-anchor="end" font-weight="400">Documento gerado por docs/gerar_esquema.py · revise a pinagem apos alterar o firmware</text>
+</svg>

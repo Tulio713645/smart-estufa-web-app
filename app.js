@@ -664,7 +664,7 @@
       dom.btDevicesList.innerHTML = `
         <div class="bt-device-item" role="button" id="simulatedDeviceItem">
           <div class="bt-device-meta">
-            <strong>Estufa_Inteligente (AgroLink)</strong>
+            <strong>Estufa Inteligente AgroLink</strong>
             <small>98:D3:31:FD:A2:14 · Módulo Bluetooth SPP</small>
           </div>
           <button class="btn btn-primary btn-sm">Selecionar</button>
@@ -675,7 +675,7 @@
       if (simItem) {
         simItem.addEventListener('click', () => {
           if (this._greenhouseSelectCallback) {
-            this._greenhouseSelectCallback({ address: '98:D3:31:FD:A2:14', name: 'Estufa_Inteligente (AgroLink)' });
+            this._greenhouseSelectCallback({ address: '98:D3:31:FD:A2:14', name: 'Estufa AgroLink' });
             this.closeDevicePicker();
           }
         });
@@ -688,7 +688,7 @@
         dom.btDevicesList.innerHTML = `
           <div class="bt-device-loading">
             Nenhum módulo Bluetooth pareado encontrado.<br/>
-            <small style="color: #94a3b8;">Vá em Configurações > Bluetooth do seu celular, pareie com a <strong>Estufa Inteligente</strong> (PIN 6767) e volte aqui!</small>
+            <small style="color: #94a3b8;">Vá em Configurações > Bluetooth do seu celular, pareie com a <strong>Estufa Inteligente</strong> (PIN 1234 ou 0000) e volte aqui!</small>
           </div>
         `;
         return;
@@ -700,7 +700,7 @@
         item.className = 'bt-device-item';
         item.innerHTML = `
           <div class="bt-device-meta">
-            <strong>${dev.name || 'Estufa Inteligente'}</strong>
+            <strong>${dev.name || 'Dispositivo Estufa'}</strong>
             <small>${dev.address}</small>
           </div>
           <button class="btn btn-primary btn-sm">Selecionar</button>
@@ -735,7 +735,7 @@
       dom.btDevicesList.innerHTML = `
         <div class="bt-device-item" role="button" id="simulatedDeviceItem">
           <div class="bt-device-meta">
-            <strong>Estufa_Inteligente (AgroLink)</strong>
+            <strong>Estufa Inteligente AgroLink</strong>
             <small>98:D3:31:FD:A2:14 · Módulo Bluetooth SPP</small>
           </div>
           <button class="btn btn-primary btn-sm">Conectar</button>
@@ -745,7 +745,7 @@
       const simItem = document.getElementById('simulatedDeviceItem');
       if (simItem) {
         simItem.addEventListener('click', () => {
-          this.connectToDevice('98:D3:31:FD:A2:14', 'Estufa_Inteligente (AgroLink)');
+          this.connectToDevice('98:D3:31:FD:A2:14', 'Estufa AgroLink');
         });
       }
     },
@@ -756,7 +756,7 @@
         dom.btDevicesList.innerHTML = `
           <div class="bt-device-loading">
             Nenhum módulo Bluetooth pareado encontrado.<br/>
-            <small style="color: #94a3b8;">Vá em Configurações > Bluetooth do seu celular, pareie com a <strong>Estufa Inteligente</strong> (PIN 6767) e volte aqui!</small>
+            <small style="color: #94a3b8;">Vá em Configurações > Bluetooth do seu celular, pareie com a <strong>Estufa Inteligente</strong> (PIN 1234 ou 0000) e volte aqui!</small>
           </div>
         `;
         return;
@@ -768,7 +768,7 @@
         item.className = 'bt-device-item';
         item.innerHTML = `
           <div class="bt-device-meta">
-            <strong>${dev.name || 'Estufa Inteligente'}</strong>
+            <strong>${dev.name || 'Dispositivo Estufa'}</strong>
             <small>${dev.address}</small>
           </div>
           <button class="btn btn-primary btn-sm">Conectar</button>
@@ -782,7 +782,7 @@
 
     connectToDevice(address, name) {
       this.closeDevicePicker();
-      showToast(`Conectando à Estufa Inteligente "${name || 'Estufa Inteligente'}"...`, 'info');
+      showToast(`Conectando à Estufa "${name || 'Estufa Inteligente'}"...`, 'info');
 
       if (window.AndroidBluetooth && window.AndroidBluetooth.isBluetoothSupported()) {
         this.isSimulator = false;
@@ -847,6 +847,10 @@
 
     handleStatusChanged(status, details) {
       const active = getActiveGreenhouse();
+      const pairingModal = document.getElementById('btPairingModal');
+      const pairingSuccess = document.getElementById('pairingSuccess');
+      const pairingProgress = document.getElementById('pairingProgress');
+      const btnPairingDone = document.getElementById('btnPairingDone');
 
       if (status === 'connected') {
         state.bluetooth.connected = true;
@@ -857,6 +861,13 @@
         updateBluetoothUI('connected', details);
         renderGreenhousesList();
         if (active) updateDetailViewUI(active.telemetria, true);
+
+        // Se o modal de pareamento estiver aberto, mostra sucesso
+        if (pairingModal && !pairingModal.classList.contains('hidden')) {
+          if (pairingProgress) pairingProgress.classList.add('hidden');
+          if (pairingSuccess) pairingSuccess.classList.remove('hidden');
+          if (btnPairingDone) btnPairingDone.classList.remove('hidden');
+        }
       }
       else if (status === 'disconnected') {
         // Detecta se foi desconexão involuntária (não iniciada pelo usuário)
@@ -996,7 +1007,7 @@
       this.handleStatusChanged('connecting');
 
       setTimeout(() => {
-        this.handleStatusChanged('connected', deviceName || 'Estufa Inteligente Simulada');
+        this.handleStatusChanged('connected', deviceName || 'Estufa Simulada');
 
         // Simula recebimento de lote offline (3 leituras acumuladas) para demonstrar a sincronização
         setTimeout(() => {
@@ -1186,7 +1197,7 @@
 
       dom.btIconBadge.className = 'bt-icon-badge disconnected';
       dom.btCardTitle.textContent = 'Conectando ao Bluetooth...';
-      dom.btCardSubtitle.textContent = 'Aguarde o pareamento serial com a Estufa Inteligente';
+      dom.btCardSubtitle.textContent = 'Aguarde o pareamento serial com o módulo da Estufa';
       dom.btnConnectionLabel.textContent = 'Conectando...';
       dom.btnManualSync.classList.add('hidden');
     }
@@ -2431,13 +2442,13 @@
     on(dom.btnCloseAddModal, 'click', () => dom.modalAddGreenhouse.classList.add('hidden'));
     on(dom.btnCancelAddModal, 'click', () => dom.modalAddGreenhouse.classList.add('hidden'));
 
-    // Botão para selecionar Estufa Inteligente na criação de estufa
+    // Botão para selecionar Estufa na criação de estufa
     on(dom.btnPickBtDeviceAdd, 'click', () => {
       BluetoothManager.openDevicePickerForGreenhouse((device) => {
         dom.btDeviceSelectedAdd.textContent = device.name || 'Estufa Inteligente';
         dom.btDeviceSelectedAdd.dataset.address = device.address;
         dom.btDeviceSelectedAdd.dataset.name = device.name;
-        showToast(`Estufa Inteligente "${device.name || 'Estufa Inteligente'}" selecionada!`, 'success');
+        showToast(`Estufa "${device.name || 'Estufa Inteligente'}" selecionada!`, 'success');
       });
     });
 
@@ -2496,13 +2507,13 @@
     on(dom.btnCancelEditModal, 'click', () => dom.modalEditGreenhouse.classList.add('hidden'));
     on(dom.btnSaveEditModal, 'click', saveEditedGreenhouseName);
 
-    // Botão para selecionar Estufa Inteligente na edição de estufa
+    // Botão para selecionar Estufa na edição de estufa
     on(dom.btnPickBtDeviceEdit, 'click', () => {
       BluetoothManager.openDevicePickerForGreenhouse((device) => {
         dom.btDeviceSelectedEdit.textContent = device.name || 'Estufa Inteligente';
         dom.btDeviceSelectedEdit.dataset.address = device.address;
         dom.btDeviceSelectedEdit.dataset.name = device.name;
-        showToast(`Estufa Inteligente "${device.name || 'Estufa Inteligente'}" selecionada!`, 'success');
+        showToast(`Estufa "${device.name || 'Estufa Inteligente'}" selecionada!`, 'success');
       });
     });
 
@@ -2511,7 +2522,7 @@
     on(dom.btnCancelDeleteModal, 'click', () => dom.modalConfirmDelete.classList.add('hidden'));
     on(dom.btnConfirmDeleteModal, 'click', confirmDeleteGreenhouse);
 
-    // Tutorial de Conexão
+    // Tutorial de Conexão (botão ? no header)
     on(dom.btnOpenTutorial, 'click', () => dom.modalTutorial.classList.remove('hidden'));
     on(dom.btnCloseTutorial, 'click', () => dom.modalTutorial.classList.add('hidden'));
     on(dom.btnGotItTutorial, 'click', () => dom.modalTutorial.classList.add('hidden'));
@@ -2555,11 +2566,13 @@
       sendActuatorCommand(atuador, current ? 0 : 1);
     }
 
+    // Bomba d'Água: volta ao toggle simples (click) igual à ventoinha
     on(dom.blockPump, 'click', (e) => {
       e.preventDefault();
       triggerActuatorToggle('bomba');
     });
 
+    // Ventoinha continua como toggle (click)
     on(dom.blockFan, 'click', (e) => {
       e.preventDefault();
       triggerActuatorToggle('ventoinha');

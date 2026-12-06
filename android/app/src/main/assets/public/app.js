@@ -2566,128 +2566,16 @@
       sendActuatorCommand(atuador, current ? 0 : 1);
     }
 
+    // Bomba d'Água: volta ao toggle simples (click) igual à ventoinha
+    on(dom.blockPump, 'click', (e) => {
+      e.preventDefault();
+      triggerActuatorToggle('bomba');
+    });
+
     // Ventoinha continua como toggle (click)
     on(dom.blockFan, 'click', (e) => {
       e.preventDefault();
       triggerActuatorToggle('ventoinha');
-    });
-
-    // Bomba d'Água: modo HOLD-TO-RUN (pressionar e segurar)
-    // Pointer events funcionam tanto para touch quanto mouse
-    let pumpHoldTimer = null;
-
-    function sendPumpCommand(cmd) {
-      const greenhouse = getActiveGreenhouse();
-      if (!greenhouse) return false;
-
-      if (!state.bluetooth.connected) {
-        showToast('Estufa desconectada. Selecione a Estufa Inteligente para conectar.', 'warning');
-        BluetoothManager.openDevicePicker();
-        return false;
-      }
-
-      // Trava de segurança: reservatório crítico
-      if (cmd === 'B1') {
-        const isWaterLow = (greenhouse.telemetria && (greenhouse.telemetria.nivel_agua <= 15 || greenhouse.telemetria.status_agua === 'BAIXO'));
-        if (isWaterLow) {
-          showToast('Trava de segurança: Reservatório vazio! A bomba não pode ser ligada.', 'error');
-          return false;
-        }
-      }
-
-      return BluetoothManager.sendCommand(cmd);
-    }
-
-    function startPumpIrrigation() {
-      if (dom.blockPump.classList.contains('active')) return; // já ligada
-      if (sendPumpCommand('B1')) {
-        dom.blockPump.classList.add('active');
-        dom.pumpStateBadge.textContent = 'IRRIGANDO';
-        dom.pumpStateBadge.style.color = 'var(--pump-blue)';
-      }
-    }
-
-    function stopPumpIrrigation() {
-      if (!dom.blockPump.classList.contains('active')) return; // já desligada
-      sendPumpCommand('B0');
-      dom.blockPump.classList.remove('active');
-      dom.pumpStateBadge.textContent = 'DESLIGADA';
-      dom.pumpStateBadge.style.color = '';
-    }
-
-    // Pointer events (funcionam para touch + mouse + pen)
-    // Usamos APENAS pointer events para evitar double-firing com touch events
-    let pumpPointerId = null;
-    let pumpPointerDownTime = 0;
-    const PUMP_MIN_HOLD_MS = 80; // tempo mínimo de hold para considerar válido (ms)
-
-    // Bloqueia click nativo do botão (evita toggle acidental no WebView)
-    dom.blockPump.addEventListener('click', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      console.log('[Pump] Click bloqueado (hold-to-run ativo)');
-    }, true); // capture phase
-
-    // Também bloqueia mousedown/mouseup para mouse (desktop debug)
-    dom.blockPump.addEventListener('mousedown', (e) => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      e.stopPropagation();
-    }, true);
-    dom.blockPump.addEventListener('mouseup', (e) => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      e.stopPropagation();
-    }, true);
-
-    dom.blockPump.addEventListener('pointerdown', (e) => {
-      // Ignora botão direito do mouse, só botão principal/touch
-      if (e.button !== 0 && e.pointerType !== 'touch') return;
-      e.preventDefault();
-      e.stopPropagation();
-      pumpPointerId = e.pointerId;
-      pumpPointerDownTime = Date.now();
-      dom.blockPump.setPointerCapture(pumpPointerId);
-      console.log('[Pump] pointerdown', e.pointerType, e.pointerId, 'time', pumpPointerDownTime);
-      startPumpIrrigation();
-    });
-
-    dom.blockPump.addEventListener('pointerup', (e) => {
-      if (e.pointerId !== pumpPointerId) return;
-      const holdDuration = Date.now() - pumpPointerDownTime;
-      console.log('[Pump] pointerup', 'holdDuration=', holdDuration, 'ms');
-      dom.blockPump.releasePointerCapture(pumpPointerId);
-      pumpPointerId = null;
-      // Só desliga se segurou pelo tempo mínimo (evita tap acidental)
-      if (holdDuration >= PUMP_MIN_HOLD_MS) {
-        stopPumpIrrigation();
-      } else {
-        console.log('[Pump] Tap muito curto ignorado');
-        // Reverte UI se ligou por engano
-        if (dom.blockPump.classList.contains('active')) {
-          dom.blockPump.classList.remove('active');
-          dom.pumpStateBadge.textContent = 'DESLIGADA';
-          dom.pumpStateBadge.style.color = '';
-        }
-      }
-    });
-
-    dom.blockPump.addEventListener('pointercancel', (e) => {
-      if (e.pointerId !== pumpPointerId) return;
-      console.log('[Pump] pointercancel');
-      dom.blockPump.releasePointerCapture(pumpPointerId);
-      pumpPointerId = null;
-      stopPumpIrrigation();
-    });
-
-    // pointerleave: só desliga se o pointer AINDA estiver capturado (dedo saiu da área)
-    // Em touch, pointerleave pode disparar espuriosamente, por isso checamos capture
-    dom.blockPump.addEventListener('pointerleave', (e) => {
-      if (e.pointerId !== pumpPointerId) return;
-      if (dom.blockPump.hasPointerCapture(pumpPointerId)) {
-        console.log('[Pump] pointerleave (com capture)');
-        stopPumpIrrigation();
-      }
     });
 
     // Chaves de Modo Automático
