@@ -900,8 +900,10 @@ void processCmd(char* buf, bool fromBT) {
 
   if (strcasecmp(p, "B1") == 0) { setBomba(true); if (fromBT) Serial1.println(F("OK Bomba ON")); return; }
   if (strcasecmp(p, "B0") == 0) { setBomba(false); if (fromBT) Serial1.println(F("OK Bomba OFF")); return; }
+  if (strcasecmp(p, "B") == 0) { if(!bombaOn){ if(!semAgua){ setBomba(true); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); Serial1.println(F("{\"ack\":\"bomba\",\"estado\":0,\"status\":\"bloqueado_sem_agua\"}")); } } else { setBomba(false); showMsg("Comando BT:","Bomba DESLIGADA"); } if(fromBT) Serial1.println(F("OK")); return; }
   if (strcasecmp(p, "V1") == 0) { setVent(true); if (fromBT) Serial1.println(F("OK Ventoinha ON")); return; }
   if (strcasecmp(p, "V0") == 0) { setVent(false); if (fromBT) Serial1.println(F("OK Ventoinha OFF")); return; }
+  if (strcasecmp(p, "V") == 0) { setVent(!ventOn); showMsg("Comando BT:", ventOn?"Ventoinha LIGADA":"Ventoinha DESL."); if(fromBT) Serial1.println(F("OK")); return; }
   if (strcasecmp(p, "A1") == 0) { autoBomba = true; if (fromBT) Serial1.println(F("OK Auto Bomba ON")); return; }
   if (strcasecmp(p, "A0") == 0) { autoBomba = false; if (fromBT) Serial1.println(F("OK Auto Bomba OFF")); return; }
   if (strcasecmp(p, "C1") == 0) { autoVent = true; if (fromBT) Serial1.println(F("OK Auto Ventoinha ON")); return; }
