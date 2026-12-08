@@ -109,6 +109,9 @@ html,body{ background:#e5e7eb; font-family:'Source Sans 3','Segoe UI',Arial,sans
 .fotos{ flex:1; min-height:var(--foto-min,170mm); display:flex; gap:12mm; }
 .fotos figure{ flex:1; min-width:0; display:flex; flex-direction:column; }
 .fotos img{ flex:1; min-height:0; width:100%; object-fit:cover; border-radius:2mm; background:#eef1f5; }
+/* ajuste de enquadramento das fotos */
+.fotos img.foto-1{ object-position:top center; }          /* protótipo: mostra a parte de cima */
+.fotos img.foto-3{ object-fit:contain; object-position:center center; background:#fff; } /* app: imagem inteira, sem zoom */
 .fotos figcaption{ margin-top:4mm; font-size:30pt; font-style:italic; color:var(--cinza); text-align:center; }
 .fotos figure.vazia img{ display:none; }
 .fotos figure.vazia::before{
@@ -231,15 +234,15 @@ html,body{ background:#e5e7eb; font-family:'Source Sans 3','Segoe UI',Arial,sans
         <h2>Registros do projeto</h2>
         <div class="fotos">
           <figure>
-            <img src="img/foto1.jpg" alt="">
+            <img src="img/foto1.jpg" alt="" class="foto-1">
             <figcaption>Montagem do protótipo</figcaption>
           </figure>
           <figure>
-            <img src="img/foto2.jpg" alt="">
+            <img src="img/foto2.jpg" alt="" class="foto-2">
             <figcaption>Display local e sensores</figcaption>
           </figure>
           <figure>
-            <img src="img/foto3.jpg" alt="">
+            <img src="img/foto3.jpg" alt="" class="foto-3">
             <figcaption>Aplicativo no celular</figcaption>
           </figure>
         </div>
