@@ -1,0 +1,3697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Apresentação - AgroLink Estufa Inteligente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 4px solid #10b981;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #10b981;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+
+        h2 {
+            color: #10b981;
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 5px solid #10b981;
+            padding-left: 15px;
+        }
+
+        h3 {
+            color: #059669;
+            font-size: 1.4em;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            color: #047857;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .box {
+            background: #f0fdf4;
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .box-warning {
+            background: #fff7ed;
+            border-left: 4px solid #f97316;
+        }
+
+        .box-info {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .box-important {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .highlight {
+            background: #fef08a;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .parte-numero {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #10b981;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9em;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            .box {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌱 AgroLink - Estufa Inteligente</h1>
+            <p class="subtitle">Guia de Estudo para Apresentação</p>
+            <p style="margin-top: 15px; color: #666;">Arduino Mega 2560 + Display GLCD + Sensores IoT</p>
+        </header>
+
+        <span class="parte-numero">PARTE 1 - ENTENDENDO O CÓDIGO DO ARDUINO MEGA 2560</span>
+
+        <div class="box-important">
+            <h4>⚠️ ATENÇÃO: Este guia explica APENAS o código do Arduino Mega 2560</h4>
+            <p>Nosso projeto usa o <strong>Arduino Mega 2560</strong>, que é mais potente que o Arduino Uno. Ele tem mais memória RAM (8 KB), mais pinos, e permite usar um display gráfico maior.</p>
+        </div>
+
+        <h2>1. O QUE O CÓDIGO FAZ NO GERAL?</h2>
+
+        <div class="box">
+            <h4>🎯 Resumo em Uma Frase:</h4>
+            <p>O código do Arduino lê os sensores da estufa (temperatura, umidade, nível de água), mostra tudo em um display gráfico, controla a bomba d'água e a ventoinha automaticamente, e se comunica com o celular via Bluetooth.</p>
+        </div>
+
+        <h3>1.1. Imagine o Arduino como o "Cérebro" da Estufa</h3>
+        <p>O Arduino Mega 2560 é como o cérebro de um robô que cuida da sua estufa. Ele:</p>
+
+        <ul>
+            <li><strong>Sente:</strong> Lê informações dos sensores (como você sente calor ou frio)</li>
+            <li><strong>Pensa:</strong> Decide o que fazer com essas informações (como você decide colocar um casaco se estiver frio)</li>
+            <li><strong>Age:</strong> Liga ou desliga dispositivos como bomba d'água e ventoinha</li>
+            <li><strong>Comunica:</strong> Fala com seu celular via Bluetooth para você ver tudo remotamente</li>
+            <li><strong>Mostra:</strong> Exibe tudo em um display gráfico para você acompanhar na estufa</li>
+        </ul>
+
+        <h3>1.2. O Que o Código Controla na Prática?</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>O Quê?</th>
+                    <th>Para Quê?</th>
+                    <th>Como Funciona?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Sensores</strong></td>
+                    <td>Sentir o ambiente</td>
+                    <td>DHT11 (temperatura e umidade do ar), sensor capacitivo (umidade do solo), HC-SR04 (nível da água)</td>
+                </tr>
+                <tr>
+                    <td><strong>Bomba d'Água</strong></td>
+                    <td>Regar as plantas</td>
+                    <td>Liga automaticamente quando o solo está seco (&lt;40%) e desliga quando está úmido (≥75%)</td>
+                </tr>
+                <tr>
+                    <td><strong>Ventoinha</strong></td>
+                    <td>Resfriar a estufa</td>
+                    <td>Liga quando a temperatura passa de 30°C e desliga quando cai para 27°C</td>
+                </tr>
+                <tr>
+                    <td><strong>Display GLCD</strong></td>
+                    <td>Mostrar informações</td>
+                    <td>Painel gráfico 128x64 pixels com 5 telas diferentes (Principal, Detalhes, Níveis, Diagnóstico, Legenda)</td>
+                </tr>
+                <tr>
+                    <td><strong>Bluetooth</strong></td>
+                    <td>Conectar com celular</td>
+                    <td>Envia dados em tempo real para o app Android e recebe comandos remotos</td>
+                </tr>
+                <tr>
+                    <td><strong>Buzzer</strong></td>
+                    <td>Avisos sonoros</td>
+                    <td>Faz "bip" quando conecta Bluetooth, quando muda configurações, ou quando a água está acabando</td>
+                </tr>
+                <tr>
+                    <td><strong>Botão Físico</strong></td>
+                    <td>Interação local</td>
+                    <td>Toque curto: troca tela do display / Segurar 3s: modo pareamento Bluetooth</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>2. SETUP E LOOP: O CORAÇÃO DO ARDUINO</h2>
+
+        <div class="box-info">
+            <h4>📚 CONCEITO BÁSICO: Todo código Arduino tem 2 partes principais</h4>
+            <ul>
+                <li><strong>setup():</strong> Roda UMA VEZ APENAS quando o Arduino liga</li>
+                <li><strong>loop():</strong> Roda INFINITAMENTE, milhares de vezes por segundo</li>
+            </ul>
+        </div>
+
+        <h3>2.1. O que acontece no SETUP() (quando liga o Arduino)</h3>
+
+        <p>Pense no setup como o "ritual da manhã" do Arduino. Quando você liga ele pela primeira vez, ele:</p>
+
+        <ol>
+            <li><strong>Acorda as portas de comunicação:</strong>
+                <ul>
+                    <li>Serial USB (115200 baud) → para você ver mensagens no computador</li>
+                    <li>Serial1 Bluetooth (9600 baud) → para falar com o celular</li>
+                </ul>
+            </li>
+            <li><strong>Configura os pinos (como conectar os fios):</strong>
+                <ul>
+                    <li>Pinos de entrada: sensores (DHT11, solo, ultrassônico, botão, Bluetooth STATE)</li>
+                    <li>Pinos de saída: bomba, ventoinha, buzzer</li>
+                </ul>
+            </li>
+            <li><strong>Garante que tudo começa desligado:</strong>
+                <ul>
+                    <li>Bomba: DESLIGADA (não queremos alagar a estufa ao ligar!)</li>
+                    <li>Ventoinha: DESLIGADA</li>
+                    <li>Buzzer: SILENCIOSO</li>
+                </ul>
+            </li>
+            <li><strong>Inicializa o sensor DHT11:</strong> prepara para ler temperatura e umidade</li>
+            <li><strong>Inicializa o Display GLCD:</strong>
+                <ul>
+                    <li>Liga o painel gráfico 128x64 pixels</li>
+                    <li>Mostra tela de boas-vindas: "AGROLINK Mega 2560 + GLCD"</li>
+                </ul>
+            </li>
+            <li><strong>Faz um "bip" de inicialização:</strong> para você saber que ligou</li>
+            <li><strong>Verifica se o Bluetooth está conectado:</strong> lê o pino STATE do módulo HC-05</li>
+            <li><strong>Liga o watchdog timer (WDT):</strong> proteção contra travamentos (se travar, reinicia automaticamente em 8 segundos)</li>
+        </ol>
+
+        <div class="box-warning">
+            <h4>🔧 DETALHE TÉCNICO: Por que Serial USB é 115200 e Bluetooth é 9600?</h4>
+            <p><strong>Serial USB (115200):</strong> Cabo USB aguenta velocidade alta, bom para debug detalhado.</p>
+            <p><strong>Bluetooth (9600):</strong> Módulo HC-05 funciona nessa velocidade padrão. Mais lento, mas suficiente para enviar dados JSON a cada 1,5 segundos.</p>
+        </div>
+
+        <h3>2.2. O que acontece no LOOP() (roda para sempre)</h3>
+
+        <p>O loop() é como o coração batendo. Ele roda centenas de vezes por segundo, sem parar, enquanto o Arduino estiver ligado. Mas o código é inteligente: <span class="highlight">não faz tudo de uma vez</span>.</p>
+
+        <div class="box">
+            <h4>🧠 CONCEITO IMPORTANTE: "Programação Não-Bloqueante"</h4>
+            <p>O código NÃO usa <code>delay()</code> para esperar. Se usasse, o Arduino ficaria "congelado" esperando, e não conseguiria fazer mais nada.</p>
+            <p><strong>Solução:</strong> Ele usa <code>millis()</code> (relógio interno) para saber "quanto tempo passou desde a última vez que fiz X?"</p>
+            <p><strong>Exemplo:</strong> "Já se passaram 1500ms desde a última leitura do DHT11? Se sim, leio de novo. Se não, pulo essa parte e faço outra coisa."</p>
+        </div>
+
+        <h4>Sequência do LOOP (o que acontece a cada ciclo):</h4>
+
+        <ol>
+            <li><strong>wdt_reset():</strong> Reseta o watchdog (avisa "estou vivo, não me reinicie")</li>
+            <li><strong>Verifica conexão Bluetooth:</strong>
+                <ul>
+                    <li>Lê o pino STATE do HC-05 (HIGH = conectado, LOW = desconectado)</li>
+                    <li>Se mudou de estado: faz "bip", mostra mensagem no display, inicia sincronização de dados offline</li>
+                </ul>
+            </li>
+            <li><strong>Verifica botão físico:</strong>
+                <ul>
+                    <li>Toque curto (&lt;3s): troca tela do display (1→2→3→4→5→1...)</li>
+                    <li>Segurar 3s: entra em modo pareamento (mostra nome "Estufa" e senha "6767" no display)</li>
+                </ul>
+            </li>
+            <li><strong>Lê comandos seriais:</strong>
+                <ul>
+                    <li>Via Bluetooth: app envia "B1" (liga bomba), "V0" (desliga ventoinha), etc.</li>
+                    <li>Via USB: você pode digitar comandos no Serial Monitor do PC</li>
+                </ul>
+            </li>
+            <li><strong>Atualiza periféricos não-bloqueantes:</strong>
+                <ul>
+                    <li>Buzzer: desliga automaticamente após o bip</li>
+                    <li>Ultrassônico: lê nível de água (máquina de estados: TRIG → ECHO → IDLE)</li>
+                    <li>Sincronização offline: envia lote de dados gravados enquanto estava sem Bluetooth</li>
+                </ul>
+            </li>
+            <li><strong>Lê sensores (cada um no seu tempo):</strong>
+                <ul>
+                    <li>Solo: a cada 600ms (0,6s)</li>
+                    <li>DHT11: a cada 1500ms (1,5s)</li>
+                    <li>Ultrassônico: a cada 2000ms (2s)</li>
+                </ul>
+            </li>
+            <li><strong>Controle automático:</strong>
+                <ul>
+                    <li><strong>Bomba:</strong> Se solo &lt;40% e tem água → LIGA / Se solo ≥75% → DESLIGA</li>
+                    <li><strong>Ventoinha:</strong> Se temp &gt;30°C → LIGA / Se temp ≤27°C → DESLIGA</li>
+                </ul>
+            </li>
+            <li><strong>Grava dados offline:</strong> Se Bluetooth desconectado, salva uma leitura a cada 5 minutos na memória RAM (buffer de 200 registros)</li>
+            <li><strong>Envia telemetria:</strong> Se Bluetooth conectado, envia JSON com todos os dados a cada 1,5s</li>
+            <li><strong>Atualiza display GLCD:</strong>
+                <ul>
+                    <li>Se trocou de tela: redesenha TUDO (ClearScreen)</li>
+                    <li>Se mesma tela: atualiza APENAS os valores que mudaram (sem piscar)</li>
+                </ul>
+            </li>
+        </ol>
+
+        <h2>3. AS PRINCIPAIS PARTES DO CÓDIGO (EXPLICADAS DE FORMA SIMPLES)</h2>
+
+        <h3>3.1. Sensores: Como o Arduino "Sente" o Ambiente</h3>
+
+        <h4>🌡️ Sensor DHT11 (Temperatura e Umidade do Ar)</h4>
+        <p><strong>O que é:</strong> Um sensor que mede temperatura (em °C) e umidade do ar (em %). É aquele sensor azul com furinhos.</p>
+        <p><strong>Como funciona no código:</strong></p>
+        <ul>
+            <li>O Arduino pergunta ao DHT11: "Qual a temperatura e umidade agora?"</li>
+            <li>O sensor responde: "25.4°C e 68%"</li>
+            <li>O código salva esses valores nas variáveis <code>temp</code> e <code>humAr</code></li>
+            <li>Se o sensor não responder (cabo solto, quebrado), o código mostra "--" no display</li>
+        </ul>
+        <div class="code-block">
+float t = dht.readTemperature();  // Lê temperatura
+float h = dht.readHumidity();     // Lê umidade
+if (!isnan(t)) temp = t;          // Se leu OK, salva
+if (!isnan(h)) humAr = h;         // Se leu OK, salva
+        </div>
+
+        <h4>💧 Sensor Capacitivo de Solo (Umidade do Solo)</h4>
+        <p><strong>O que é:</strong> Um sensor que você enterra no solo. Quanto mais molhado, menor o valor lido.</p>
+        <p><strong>Como funciona no código:</strong></p>
+        <ul>
+            <li>Arduino lê o pino A0 (valor de 0 a 1023)</li>
+            <li>Valor 300 = solo encharcado (100%)</li>
+            <li>Valor 750 = solo seco (0%)</li>
+            <li>Converte para porcentagem: 300→100%, 750→0%, qualquer valor entre é proporcional</li>
+        </ul>
+        <div class="code-block">
+int raw = analogRead(PIN_SOLO);              // Lê valor bruto (0-1023)
+humSolo = map(raw, 300, 750, 100, 0);       // Converte para % invertido
+if (humSolo < 0) humSolo = 0;               // Limita 0-100%
+else if (humSolo > 100) humSolo = 100;
+        </div>
+
+        <h4>📏 Sensor Ultrassônico HC-SR04 (Nível de Água no Reservatório)</h4>
+        <p><strong>O que é:</strong> Um sensor que mede distância usando ondas sonoras (como um morcego). Fica no topo do reservatório apontando para baixo.</p>
+        <p><strong>Como funciona no código:</strong></p>
+        <ul>
+            <li>Arduino envia um pulso sonoro de 10 microssegundos</li>
+            <li>O som bate na água e volta</li>
+            <li>Arduino calcula: quanto tempo levou = quão longe está a água</li>
+            <li>4 cm = reservatório cheio (100%)</li>
+            <li>25 cm = reservatório vazio (0%)</li>
+            <li>Converte distância em porcentagem de água</li>
+        </ul>
+        <div class="code-block">
+digitalWrite(PIN_TRIG, HIGH);       // Envia pulso
+// (espera 10 microssegundos)
+digitalWrite(PIN_TRIG, LOW);        // Para pulso
+unsigned long dur = pulseIn(PIN_ECHO, HIGH);  // Mede tempo de retorno
+int dist = (int)(dur * 0.017);     // Converte para cm
+nivAgua = map(dist, 4, 25, 100, 0); // 4cm=100%, 25cm=0%
+        </div>
+
+        <h3>3.2. Atuadores: Como o Arduino "Age" na Estufa</h3>
+
+        <h4>💦 Bomba d'Água (Relé Active LOW)</h4>
+        <p><strong>O que é:</strong> Um relé que liga/desliga a bomba elétrica que rega as plantas.</p>
+        <p><strong>Detalhe importante:</strong> É "Active LOW", ou seja, funciona invertido:</p>
+        <ul>
+            <li>Pino LOW (0V) → Bomba LIGA</li>
+            <li>Pino HIGH (5V) → Bomba DESLIGA</li>
+        </ul>
+        <div class="code-block">
+void setBomba(bool on) {
+  if (on && semAgua) return;  // TRAVA: não liga se não tem água!
+  bombaOn = on;
+  digitalWrite(PIN_BOMBA, on ? LOW : HIGH);  // Invertido!
+  if (btOn) sendTelem();  // Avisa o app
+}
+        </div>
+        <p><strong>Controle automático:</strong></p>
+        <ul>
+            <li>Se umidade do solo &lt; 40% e tem água → LIGA bomba</li>
+            <li>Se umidade do solo ≥ 75% → DESLIGA bomba (evita encharcar)</li>
+        </ul>
+
+        <h4>🌀 Ventoinha/Cooler (Relé Normal)</h4>
+        <p><strong>O que é:</strong> Um cooler de computador ou ventoinha que resfria a estufa.</p>
+        <p><strong>Funciona normal:</strong></p>
+        <ul>
+            <li>Pino HIGH (5V) → Ventoinha LIGA</li>
+            <li>Pino LOW (0V) → Ventoinha DESLIGA</li>
+        </ul>
+        <div class="code-block">
+void setVent(bool on) {
+  ventOn = on;
+  digitalWrite(PIN_VENTOINHA, on ? HIGH : LOW);  // Normal
+  if (btOn) sendTelem();
+}
+        </div>
+        <p><strong>Controle automático:</strong></p>
+        <ul>
+            <li>Se temperatura &gt; 30°C → LIGA ventoinha</li>
+            <li>Se temperatura ≤ 27°C → DESLIGA ventoinha</li>
+        </ul>
+
+        <h4>🔊 Buzzer (Avisos Sonoros)</h4>
+        <p><strong>O que faz:</strong> Emite sons para avisar sobre eventos importantes.</p>
+        <p><strong>Quando toca:</strong></p>
+        <ul>
+            <li>1 bip curto: Arduino ligou</li>
+            <li>2 bips rápidos: Bluetooth conectou</li>
+            <li>1 bip longo: Bluetooth desconectou</li>
+            <li>Bip repetido a cada 4,5s: Água do reservatório crítica (≤15%)</li>
+            <li>Bip curto: Comando recebido via Bluetooth</li>
+        </ul>
+
+        <h3>3.3. Display GLCD: Como o Arduino "Mostra" as Informações</h3>
+
+        <div class="box-info">
+            <h4>📺 O Que é o GLCD?</h4>
+            <p><strong>GLCD = Graphic LCD</strong> → Display de cristal líquido gráfico 128x64 pixels (128 de largura, 64 de altura).</p>
+            <p><strong>Modelo:</strong> JHD12864E com controlador ST7920 (mesmo dos displays de impressora 3D).</p>
+            <p><strong>Diferença do LCD 16x2:</strong> LCD comum só mostra texto (16 colunas x 2 linhas). GLCD desenha gráficos, ícones, barras, etc.</p>
+        </div>
+
+        <h4>As 5 Telas do Display (você troca com o botão)</h4>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tela</th>
+                    <th>Nome</th>
+                    <th>O Que Mostra</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Principal</td>
+                    <td>Resumo de tudo: temperatura, umidade ar e solo, nível água, estado bomba/ventoinha, status Bluetooth</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Detalhes</td>
+                    <td>Informações completas: todos os valores + distância até a água (cm) + estado dos modos automáticos</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Níveis (barras)</td>
+                    <td>Barras gráficas de texto mostrando temperatura (0-50°C), solo (0-100%), água (0-100%)</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Diagnóstico</td>
+                    <td>Informações técnicas: RAM livre, registros offline salvos, estado de todos os componentes</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Legenda</td>
+                    <td>Ajuda: explica o que significa cada abreviação (Temp, UAr, Solo, Reserv, Dist, etc.)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Como o Código Atualiza o Display Sem Piscar?</h4>
+        <p>Problema: Se apagar tudo e reescrever, o display fica piscando (irritante).</p>
+        <p><strong>Solução inteligente no código:</strong></p>
+        <ol>
+            <li><strong>Full Redraw:</strong> Só na primeira vez ou quando troca de tela → apaga tudo (ClearScreen) e desenha completo</li>
+            <li><strong>Partial Update:</strong> No resto do tempo → só atualiza os NÚMEROS que mudaram, sem apagar nada</li>
+            <li><strong>Cache:</strong> Guarda o último texto escrito. Se o novo valor é igual, NEM escreve (economiza tempo)</li>
+        </ol>
+        <div class="code-block">
+// Exemplo: atualizar temperatura no display
+sprintf(buf, "Temp: %s C", valTemp());    // Formata texto
+glcdField(0, 1, buf, 17, 1);              // Escreve APENAS se mudou
+        </div>
+
+        <h3>3.4. Bluetooth: Como o Arduino "Conversa" com o Celular</h3>
+
+        <h4>🔵 Módulo HC-05 (Bluetooth Clássico)</h4>
+        <p><strong>O que é:</strong> Um módulo que adiciona Bluetooth ao Arduino. Funciona como uma porta serial sem fio.</p>
+        <p><strong>Pinos importantes:</strong></p>
+        <ul>
+            <li><strong>TX → RX1 (pino 19):</strong> HC-05 envia dados → Arduino recebe</li>
+            <li><strong>RX → TX1 (pino 18):</strong> Arduino envia dados → HC-05 recebe</li>
+            <li><strong>STATE (pino 8):</strong> HIGH = conectado, LOW = desconectado (essencial!)</li>
+        </ul>
+
+        <h4>Protocolo de Comunicação (como Arduino e App falam)</h4>
+        <p><strong>Formato:</strong> JSON (JavaScript Object Notation) → texto estruturado fácil de ler</p>
+
+        <p><strong>Exemplo de telemetria enviada a cada 1,5s:</strong></p>
+        <div class="code-block">
+{
+  "temp": 25.4,
+  "umidade_ar": 68,
+  "umidade_solo": 72,
+  "nivel_agua": 85,
+  "status_agua": "OK",
+  "falta_agua": 0,
+  "dist_cm": 7,
+  "bomba": 0,
+  "ventoinha": 0,
+  "auto_bomba": 1,
+  "auto_ventoinha": 1,
+  "bt_online": 1
+}
+        </div>
+
+        <p><strong>Comandos que o App pode enviar:</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Comando</th>
+                    <th>O Que Faz</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>B1</td><td>Liga bomba</td></tr>
+                <tr><td>B0</td><td>Desliga bomba</td></tr>
+                <tr><td>V1</td><td>Liga ventoinha</td></tr>
+                <tr><td>V0</td><td>Desliga ventoinha</td></tr>
+                <tr><td>A1</td><td>Ativa modo automático da bomba</td></tr>
+                <tr><td>A0</td><td>Desativa modo automático da bomba</td></tr>
+                <tr><td>C1</td><td>Ativa modo automático da ventoinha</td></tr>
+                <tr><td>C0</td><td>Desativa modo automático da ventoinha</td></tr>
+                <tr><td>S</td><td>Pede sincronização de dados offline</td></tr>
+                <tr><td>T</td><td>Pede telemetria imediata</td></tr>
+                <tr><td>L</td><td>Troca tela do display</td></tr>
+            </tbody>
+        </table>
+
+        <h3>3.5. Sistema de Log Offline (Memória Inteligente)</h3>
+
+        <div class="box">
+            <h4>🧠 CONCEITO: O que é Log Offline?</h4>
+            <p>Imagine que você perde a conexão Bluetooth (celular longe, bateria acabou, etc.). A estufa continua funcionando, mas os dados não estão sendo enviados.</p>
+            <p><strong>Solução:</strong> O Arduino GRAVA os dados na memória RAM interna a cada 5 minutos. Quando o Bluetooth voltar, ele DESPEJA tudo de uma vez pro celular (como um smartwatch sincronizando passos).</p>
+        </div>
+
+        <h4>Como funciona:</h4>
+        <ol>
+            <li><strong>Buffer circular de 200 registros:</strong> Cada registro tem 6 bytes (temperatura, umidades, bomba/ventoinha ligada). Total: 1200 bytes (~15% da RAM)</li>
+            <li><strong>Gravação a cada 5 minutos offline:</strong> Se Bluetooth desconectado, salva uma "foto" das leituras</li>
+            <li><strong>Sincronização ao reconectar:</strong>
+                <ul>
+                    <li>Arduino: "Opa, voltou! Tenho 48 leituras guardadas, vou mandar"</li>
+                    <li>Envia JSON: <code>{"sync_start": 48}</code></li>
+                    <li>Envia cada item: <code>{"sync_item": {...}}</code></li>
+                    <li>Termina: <code>{"sync_end": true, "count": 48}</code></li>
+                </ul>
+            </li>
+            <li><strong>App processa:</strong> Calcula timestamp real de cada leitura e grava no IndexedDB local</li>
+        </ol>
+
+        <div class="box-warning">
+            <h4>⚠️ Limitação: RAM volátil</h4>
+            <p>Se o Arduino DESLIGAR (falta de energia), os dados offline somem. RAM perde tudo sem energia. Para guardar permanentemente, seria preciso um cartão SD ou EEPROM (não implementado no projeto atual).</p>
+        </div>
+
+        <h3>3.6. Watchdog Timer (Proteção Contra Travamento)</h3>
+
+        <p><strong>O que é:</strong> Um "cão de guarda" interno do Arduino que reseta o sistema se ele travar.</p>
+        <p><strong>Como funciona:</strong></p>
+        <ul>
+            <li>Arduino: "Oi Watchdog, estou vivo!" (chama <code>wdt_reset()</code>)</li>
+            <li>Watchdog: "Ok, resetei seu timer de 8 segundos"</li>
+            <li>Se o Arduino não chamar <code>wdt_reset()</code> por 8 segundos → Watchdog REINICIA o Arduino automaticamente</li>
+        </ul>
+        <p><strong>Por que é importante:</strong> Se o código travar (bug, sensor travado, loop infinito), o sistema se recupera sozinho em 8 segundos.</p>
+
+        <div class="footer">
+            <p><strong>AgroLink - Estufa Inteligente</strong> | Guia de Apresentação | Parte 1 de 5</p>
+            <p>Desenvolvido por: Tulio e Equipe | Data: 06/12/2026</p>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PARTE 2: HARDWARE E CONEXÕES FÍSICAS          -->
+        <!-- ============================================== -->
+
+        <div style="page-break-before: always; margin-top: 60px;"></div>
+
+        <span class="parte-numero">PARTE 2 - HARDWARE E CONEXÕES FÍSICAS (PINOS DO MEGA 2560)</span>
+
+        <div class="box-important">
+            <h4>🔌 ATENÇÃO: Esta parte explica como o Arduino está FISICAMENTE conectado aos componentes</h4>
+            <p>Vamos entender QUAL pino está conectado a QUAL componente e POR QUÊ foi escolhido aquele pino específico.</p>
+        </div>
+
+        <h2>4. ENTENDENDO OS PINOS DO ARDUINO MEGA 2560</h2>
+
+        <div class="box-info">
+            <h4>📚 CONCEITO BÁSICO: O que são "pinos" do Arduino?</h4>
+            <p>Pinos são os "furinhos metálicos" na placa do Arduino onde você conecta os fios. Cada pino tem uma função específica.</p>
+            <p><strong>Arduino Mega 2560 tem:</strong></p>
+            <ul>
+                <li><strong>54 pinos digitais</strong> (0 a 53) → podem ser INPUT (ler) ou OUTPUT (escrever)</li>
+                <li><strong>16 pinos analógicos</strong> (A0 a A15) → leem valores de 0 a 1023</li>
+                <li><strong>15 pinos PWM</strong> (marcados com ~) → podem controlar velocidade/intensidade</li>
+                <li><strong>4 portas seriais</strong> (Serial0, Serial1, Serial2, Serial3) → comunicação</li>
+            </ul>
+        </div>
+
+        <h3>4.1. Tipos de Pinos e Suas Funções</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tipo de Pino</th>
+                    <th>O Que Faz?</th>
+                    <th>Exemplo de Uso</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Digital INPUT</strong></td>
+                    <td>Lê estado: HIGH (5V, ligado) ou LOW (0V, desligado)</td>
+                    <td>Botão pressionado? Bluetooth conectado?</td>
+                </tr>
+                <tr>
+                    <td><strong>Digital OUTPUT</strong></td>
+                    <td>Escreve estado: HIGH (liga) ou LOW (desliga)</td>
+                    <td>Ligar bomba, acender LED, tocar buzzer</td>
+                </tr>
+                <tr>
+                    <td><strong>Analógico INPUT</strong></td>
+                    <td>Lê valores de 0 a 1023 (tensão de 0V a 5V)</td>
+                    <td>Sensor de solo (varia conforme umidade)</td>
+                </tr>
+                <tr>
+                    <td><strong>PWM OUTPUT</strong></td>
+                    <td>Liga/desliga rapidamente para simular valores intermediários</td>
+                    <td>Controlar velocidade de motor, brilho de LED</td>
+                </tr>
+                <tr>
+                    <td><strong>Serial (TX/RX)</strong></td>
+                    <td>Comunicação serial: TX envia, RX recebe</td>
+                    <td>Bluetooth, cabo USB, displays seriais</td>
+                </tr>
+                <tr>
+                    <td><strong>I2C (SDA/SCL)</strong></td>
+                    <td>Protocolo para múltiplos dispositivos no mesmo fio</td>
+                    <td>Display LCD I2C, sensores I2C</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>5. MAPEAMENTO COMPLETO DOS PINOS USADOS NO PROJETO</h2>
+
+        <div class="box">
+            <h4>🗺️ MAPA VISUAL: Todos os pinos conectados no nosso projeto</h4>
+            <p>Esta tabela mostra EXATAMENTE como o Arduino está conectado fisicamente aos componentes.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Pino</th>
+                    <th>Tipo</th>
+                    <th>Componente</th>
+                    <th>Função no Código</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background: #fef3c7;">
+                    <td><strong>18 (TX1)</strong></td>
+                    <td>Serial TX</td>
+                    <td>HC-05 RX (Bluetooth)</td>
+                    <td>Arduino ENVIA dados para o módulo Bluetooth</td>
+                </tr>
+                <tr style="background: #fef3c7;">
+                    <td><strong>19 (RX1)</strong></td>
+                    <td>Serial RX</td>
+                    <td>HC-05 TX (Bluetooth)</td>
+                    <td>Arduino RECEBE comandos do celular</td>
+                </tr>
+                <tr style="background: #dbeafe;">
+                    <td><strong>4</strong></td>
+                    <td>Digital OUT</td>
+                    <td>HC-SR04 TRIG</td>
+                    <td>Envia pulso sonoro (ultrassom)</td>
+                </tr>
+                <tr style="background: #dbeafe;">
+                    <td><strong>5</strong></td>
+                    <td>Digital IN</td>
+                    <td>HC-SR04 ECHO</td>
+                    <td>Recebe eco do som (mede distância)</td>
+                </tr>
+                <tr style="background: #fce7f3;">
+                    <td><strong>6</strong></td>
+                    <td>Digital IN</td>
+                    <td>DHT11 DATA</td>
+                    <td>Lê temperatura e umidade do ar</td>
+                </tr>
+                <tr style="background: #e0f2fe;">
+                    <td><strong>7</strong></td>
+                    <td>Digital IN (PULLUP)</td>
+                    <td>Botão Físico</td>
+                    <td>Troca tela / Modo pareamento</td>
+                </tr>
+                <tr style="background: #fef3c7;">
+                    <td><strong>8</strong></td>
+                    <td>Digital IN</td>
+                    <td>HC-05 STATE</td>
+                    <td>Detecta se Bluetooth está conectado</td>
+                </tr>
+                <tr style="background: #dcfce7;">
+                    <td><strong>10</strong></td>
+                    <td>Digital OUT</td>
+                    <td>Relé Bomba</td>
+                    <td>Liga/desliga bomba d'água (Active LOW)</td>
+                </tr>
+                <tr style="background: #fce7f3;">
+                    <td><strong>11</strong></td>
+                    <td>Digital OUT (PWM)</td>
+                    <td>Buzzer</td>
+                    <td>Emite sons de aviso</td>
+                </tr>
+                <tr style="background: #dcfce7;">
+                    <td><strong>13</strong></td>
+                    <td>Digital OUT</td>
+                    <td>Relé Ventoinha</td>
+                    <td>Liga/desliga cooler/ventoinha</td>
+                </tr>
+                <tr style="background: #fef3c7;">
+                    <td><strong>A0</strong></td>
+                    <td>Analog IN</td>
+                    <td>Sensor Capacitivo Solo</td>
+                    <td>Lê umidade do solo (0-1023)</td>
+                </tr>
+                <tr style="background: #e0e7ff;">
+                    <td><strong>22-36 (pares)</strong></td>
+                    <td>Digital OUT</td>
+                    <td>GLCD D0-D7 (8 bits)</td>
+                    <td>Barramento de dados do display</td>
+                </tr>
+                <tr style="background: #e0e7ff;">
+                    <td><strong>38</strong></td>
+                    <td>Digital OUT</td>
+                    <td>GLCD RS (A0)</td>
+                    <td>Seleção comando/dados do display</td>
+                </tr>
+                <tr style="background: #e0e7ff;">
+                    <td><strong>40</strong></td>
+                    <td>Digital OUT</td>
+                    <td>GLCD RW</td>
+                    <td>Read/Write do display</td>
+                </tr>
+                <tr style="background: #e0e7ff;">
+                    <td><strong>42</strong></td>
+                    <td>Digital OUT</td>
+                    <td>GLCD EN (E)</td>
+                    <td>Enable (clock) do display</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>6. EXPLICAÇÃO DETALHADA DE CADA CONEXÃO</h2>
+
+        <h3>6.1. Comunicação Bluetooth (Pinos 18 e 19)</h3>
+
+        <div class="box-info">
+            <h4>🔵 Por que usar Serial1 (pinos 18 e 19)?</h4>
+            <p>O Arduino Mega tem 4 portas seriais. Usamos Serial1 para o Bluetooth porque:</p>
+            <ul>
+                <li><strong>Serial0 (pinos 0 e 1):</strong> Já está ocupada com o cabo USB do computador</li>
+                <li><strong>Serial1 (pinos 18 e 19):</strong> Livre para o Bluetooth!</li>
+                <li><strong>Vantagem:</strong> Podemos debugar no computador (Serial0) E falar com Bluetooth (Serial1) ao mesmo tempo</li>
+            </ul>
+        </div>
+
+        <h4>Conexão Física do HC-05:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pino HC-05</th>
+                    <th>Conecta em</th>
+                    <th>Explicação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>VCC</td>
+                    <td>5V Arduino</td>
+                    <td>Alimentação do módulo</td>
+                </tr>
+                <tr>
+                    <td>GND</td>
+                    <td>GND Arduino</td>
+                    <td>Terra comum</td>
+                </tr>
+                <tr>
+                    <td>TX</td>
+                    <td>RX1 (pino 19)</td>
+                    <td>HC-05 transmite → Arduino recebe</td>
+                </tr>
+                <tr>
+                    <td>RX</td>
+                    <td>TX1 (pino 18) + divisor de tensão</td>
+                    <td>Arduino transmite → HC-05 recebe (ATENÇÃO: precisa divisor de tensão 5V→3.3V!)</td>
+                </tr>
+                <tr>
+                    <td>STATE</td>
+                    <td>Pino 8 Arduino</td>
+                    <td>HIGH = conectado, LOW = desconectado</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box-warning">
+            <h4>⚠️ CUIDADO: Divisor de Tensão no RX do HC-05</h4>
+            <p>O HC-05 funciona com 3.3V, mas o Arduino Mega envia 5V. Se conectar direto, pode QUEIMAR o módulo!</p>
+            <p><strong>Solução:</strong> Divisor de tensão com 2 resistores:</p>
+            <ul>
+                <li>TX1 (pino 18) → Resistor 1kΩ → RX do HC-05</li>
+                <li>RX do HC-05 → Resistor 2kΩ → GND</li>
+                <li>Resultado: 5V × (2kΩ / 3kΩ) = 3.3V ✅</li>
+            </ul>
+        </div>
+
+        <h4>Pino STATE (pino 8) - O Mais Importante!</h4>
+        <p><strong>O que faz:</strong> Informa se tem um celular conectado ao Bluetooth.</p>
+        <ul>
+            <li><strong>HIGH (5V):</strong> Celular conectado → enviar telemetria</li>
+            <li><strong>LOW (0V):</strong> Nenhum celular → gravar dados offline</li>
+        </ul>
+        <div class="code-block">
+bool btOn = (digitalRead(PIN_BT_STATE) == HIGH);  // Lê estado
+if (btOn) {
+  sendTelem();  // Conectado: envia dados
+} else {
+  saveOffline();  // Desconectado: salva na RAM
+}
+        </div>
+
+        <h3>6.2. Sensor Ultrassônico HC-SR04 (Pinos 4 e 5)</h3>
+
+        <div class="box-info">
+            <h4>📏 Como o Ultrassônico Mede Distância?</h4>
+            <p>Funciona como um morcego: envia som e mede quanto tempo leva para voltar.</p>
+            <ol>
+                <li>Arduino envia pulso de 10µs no pino TRIG (pino 4)</li>
+                <li>Sensor emite ultrassom (som que humano não ouve)</li>
+                <li>Som bate na água e volta</li>
+                <li>Pino ECHO (pino 5) fica HIGH enquanto espera o eco voltar</li>
+                <li>Arduino mede tempo: mais tempo = mais longe = menos água</li>
+            </ol>
+        </div>
+
+        <h4>Conexão Física:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pino HC-SR04</th>
+                    <th>Conecta em</th>
+                    <th>Função</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>VCC</td>
+                    <td>5V</td>
+                    <td>Alimentação</td>
+                </tr>
+                <tr>
+                    <td>GND</td>
+                    <td>GND</td>
+                    <td>Terra</td>
+                </tr>
+                <tr>
+                    <td>TRIG</td>
+                    <td>Pino 4 (OUT)</td>
+                    <td>Arduino manda pulso para disparar medição</td>
+                </tr>
+                <tr>
+                    <td>ECHO</td>
+                    <td>Pino 5 (IN)</td>
+                    <td>Sensor responde com pulso proporcional à distância</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Fórmula da Conversão:</h4>
+        <div class="code-block">
+// 1. Envia pulso TRIG
+digitalWrite(PIN_TRIG, HIGH);  // Liga
+delayMicroseconds(10);         // Espera 10µs
+digitalWrite(PIN_TRIG, LOW);   // Desliga
+
+// 2. Lê tempo do ECHO
+unsigned long duration = pulseIn(PIN_ECHO, HIGH);
+
+// 3. Converte para distância (cm)
+int distancia = duration * 0.017;  // Velocidade som = 343 m/s
+// 0.017 = 343 / 2 / 10000 (÷2 porque ida+volta)
+        </div>
+
+        <h3>6.3. Sensor DHT11 (Pino 6)</h3>
+
+        <div class="box">
+            <h4>🌡️ DHT11: Sensor "2 em 1"</h4>
+            <p>Um único sensor que mede temperatura E umidade do ar usando apenas 1 fio de dados.</p>
+        </div>
+
+        <h4>Conexão Física:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pino DHT11</th>
+                    <th>Conecta em</th>
+                    <th>Observação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>VCC (+)</td>
+                    <td>5V</td>
+                    <td>Alimentação</td>
+                </tr>
+                <tr>
+                    <td>GND (-)</td>
+                    <td>GND</td>
+                    <td>Terra</td>
+                </tr>
+                <tr>
+                    <td>DATA</td>
+                    <td>Pino 6 (IN)</td>
+                    <td><strong>Precisa resistor pull-up de 10kΩ entre DATA e VCC!</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box-warning">
+            <h4>⚠️ IMPORTANTE: Resistor Pull-Up de 10kΩ</h4>
+            <p>O DHT11 precisa de um resistor de 10kΩ entre o pino DATA e o 5V. Sem ele, a leitura fica instável.</p>
+            <p><strong>Por quê?</strong> O DHT11 usa um protocolo especial que precisa que o fio fique "puxado" para HIGH quando não está transmitindo.</p>
+        </div>
+
+        <h4>No código:</h4>
+        <div class="code-block">
+#include <DHT.h>
+#define DHTPIN 6
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+
+void setup() {
+  dht.begin();  // Inicializa sensor
+}
+
+void loop() {
+  float temp = dht.readTemperature();  // Lê °C
+  float hum = dht.readHumidity();      // Lê %
+  if (!isnan(temp)) Serial.println(temp);  // Verifica se leu OK
+}
+        </div>
+
+        <h3>6.4. Sensor Capacitivo de Solo (Pino A0)</h3>
+
+        <div class="box-info">
+            <h4>💧 Como Funciona o Sensor Capacitivo?</h4>
+            <p>Mede a "capacitância" do solo (capacidade de armazenar carga elétrica). Solo molhado conduz melhor = maior capacitância = menor valor lido.</p>
+            <p><strong>Diferença do sensor resistivo:</strong> Capacitivo não oxida com água, dura mais tempo.</p>
+        </div>
+
+        <h4>Por que usar pino analógico A0?</h4>
+        <p>Porque o sensor NÃO retorna só "molhado" ou "seco". Ele retorna um valor intermediário (ex: "72% úmido").</p>
+        <ul>
+            <li><strong>Pinos digitais:</strong> Só leem HIGH ou LOW (ligado/desligado)</li>
+            <li><strong>Pinos analógicos:</strong> Leem valores de 0 a 1023 (0V a 5V)</li>
+        </ul>
+
+        <h4>Conexão Física:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pino Sensor</th>
+                    <th>Conecta em</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>VCC</td>
+                    <td>5V ou 3.3V</td>
+                </tr>
+                <tr>
+                    <td>GND</td>
+                    <td>GND</td>
+                </tr>
+                <tr>
+                    <td>AOUT (Analog Out)</td>
+                    <td>A0</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Calibração no código:</h4>
+        <div class="code-block">
+const int SOLO_MOLHADO_VAL = 300;   // Sensor em copo d'água
+const int SOLO_SECO_VAL = 750;      // Sensor no ar seco
+
+int raw = analogRead(PIN_SOLO);     // Lê valor bruto (0-1023)
+// Converte: 300→100% (molhado), 750→0% (seco)
+int umidade = map(raw, 300, 750, 100, 0);
+        </div>
+
+        <div class="box-warning">
+            <h4>🔧 CALIBRAÇÃO NECESSÁRIA!</h4>
+            <p>Os valores 300 e 750 são exemplos. Você PRECISA calibrar com SEU sensor:</p>
+            <ol>
+                <li>Coloque o sensor em um copo d'água → anote o valor (ex: 285)</li>
+                <li>Seque o sensor completamente → anote o valor (ex: 780)</li>
+                <li>Use esses valores no código</li>
+            </ol>
+        </div>
+
+        <h3>6.5. Botão Físico (Pino 7)</h3>
+
+        <div class="box">
+            <h4>🔘 INPUT_PULLUP: O Que É Isso?</h4>
+            <p>É uma configuração especial que "puxa" o pino para HIGH (5V) internamente. Assim, você só precisa de um botão e um fio, sem resistor externo!</p>
+        </div>
+
+        <h4>Como funciona:</h4>
+        <ul>
+            <li><strong>Sem pressionar:</strong> Pino fica HIGH (puxado para 5V internamente)</li>
+            <li><strong>Pressionando:</strong> Botão conecta pino ao GND → pino vai para LOW</li>
+        </ul>
+
+        <h4>Conexão Física (MUITO SIMPLES):</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Terminal do Botão</th>
+                    <th>Conecta em</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Terminal 1</td>
+                    <td>Pino 7</td>
+                </tr>
+                <tr>
+                    <td>Terminal 2</td>
+                    <td>GND</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>Não precisa de resistor pull-up externo!</strong> O Arduino faz isso internamente.</p>
+
+        <h4>No código:</h4>
+        <div class="code-block">
+pinMode(PIN_BTN, INPUT_PULLUP);  // Ativa pull-up interno
+
+// Leitura INVERTIDA:
+bool pressionado = (digitalRead(PIN_BTN) == LOW);  // LOW = pressionado
+        </div>
+
+        <h3>6.6. Relés (Pinos 10 e 13)</h3>
+
+        <div class="box-info">
+            <h4>🔌 O Que é um Relé?</h4>
+            <p>Um relé é um "interruptor eletrônico". O Arduino (5V, corrente baixa) controla um circuito de ALTA potência (110V ou 220V, bomba/ventoinha).</p>
+            <p><strong>Analogia:</strong> Como um controle remoto (baixa potência) ligando a TV (alta potência).</p>
+        </div>
+
+        <h4>Por que a Bomba é "Active LOW" e a Ventoinha é "Normal"?</h4>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Componente</th>
+                    <th>Pino</th>
+                    <th>Lógica</th>
+                    <th>Explicação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Bomba</strong></td>
+                    <td>10</td>
+                    <td>Active LOW</td>
+                    <td>HIGH = desligado, LOW = ligado (módulo relé funciona assim)</td>
+                </tr>
+                <tr>
+                    <td><strong>Ventoinha</strong></td>
+                    <td>13</td>
+                    <td>Normal</td>
+                    <td>HIGH = ligado, LOW = desligado (lógica normal)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box-warning">
+            <h4>⚠️ IMPORTANTE: Relé Active LOW</h4>
+            <p>Muitos módulos relé comerciais são "Active LOW" por questão de segurança:</p>
+            <ul>
+                <li>Quando o Arduino LIGA (ou reseta), os pinos começam em LOW</li>
+                <li>Se a bomba fosse "Active HIGH", ela LIGARIA toda vez que resetasse o Arduino (perigoso!)</li>
+                <li>Com "Active LOW", ela fica DESLIGADA no reset (seguro!)</li>
+            </ul>
+        </div>
+
+        <h4>Conexão Física de um Relé:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Terminal Relé</th>
+                    <th>Conecta em</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>VCC</td>
+                    <td>5V Arduino</td>
+                </tr>
+                <tr>
+                    <td>GND</td>
+                    <td>GND Arduino</td>
+                </tr>
+                <tr>
+                    <td>IN (sinal)</td>
+                    <td>Pino 10 ou 13</td>
+                </tr>
+                <tr>
+                    <td>COM (comum)</td>
+                    <td>Fio da tomada (fase ou neutro)</td>
+                </tr>
+                <tr>
+                    <td>NO (normalmente aberto)</td>
+                    <td>Fio da bomba/ventoinha</td>
+                </tr>
+                <tr>
+                    <td>NC (normalmente fechado)</td>
+                    <td>Não usado</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>6.7. Buzzer (Pino 11 - PWM)</h3>
+
+        <h4>Por que usar pino PWM?</h4>
+        <p>Pino 11 tem o símbolo ~ (til) = suporta PWM (Pulse Width Modulation).</p>
+        <ul>
+            <li><strong>Vantagem:</strong> Pode usar <code>tone()</code> para tocar frequências diferentes</li>
+            <li><strong>Exemplo:</strong> <code>tone(11, 2000, 100)</code> → toca 2000 Hz por 100ms</li>
+        </ul>
+
+        <h4>Conexão Física:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Terminal Buzzer</th>
+                    <th>Conecta em</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>+ (positivo)</td>
+                    <td>Pino 11</td>
+                </tr>
+                <tr>
+                    <td>- (negativo)</td>
+                    <td>GND</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>6.8. Display GLCD JHD12864E (Pinos 22 a 42)</h3>
+
+        <div class="box-info">
+            <h4>📺 Protocolo Paralelo 8-bit</h4>
+            <p>O display usa 8 pinos para dados (D0-D7) + 3 pinos de controle (RS, RW, EN). É rápido mas usa muitos pinos.</p>
+            <p><strong>Por que tantos pinos?</strong> Envia 8 bits de dados de uma vez (paralelo) = mais rápido que serial.</p>
+        </div>
+
+        <h4>Mapeamento Completo:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Pino GLCD</th>
+                    <th>Pino Mega</th>
+                    <th>Função</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>D0</td>
+                    <td>22</td>
+                    <td rowspan="8">Barramento de dados (8 bits = 1 byte por vez)</td>
+                </tr>
+                <tr><td>D1</td><td>24</td></tr>
+                <tr><td>D2</td><td>26</td></tr>
+                <tr><td>D3</td><td>28</td></tr>
+                <tr><td>D4</td><td>30</td></tr>
+                <tr><td>D5</td><td>32</td></tr>
+                <tr><td>D6</td><td>34</td></tr>
+                <tr><td>D7</td><td>36</td></tr>
+                <tr>
+                    <td>RS (A0)</td>
+                    <td>38</td>
+                    <td>Register Select: 0=comando, 1=dados</td>
+                </tr>
+                <tr>
+                    <td>RW</td>
+                    <td>40</td>
+                    <td>Read/Write: 0=escrever, 1=ler</td>
+                </tr>
+                <tr>
+                    <td>EN (E)</td>
+                    <td>42</td>
+                    <td>Enable: pulso de clock para validar dados</td>
+                </tr>
+                <tr>
+                    <td>VCC</td>
+                    <td>5V</td>
+                    <td>Alimentação lógica</td>
+                </tr>
+                <tr>
+                    <td>GND</td>
+                    <td>GND</td>
+                    <td>Terra</td>
+                </tr>
+                <tr>
+                    <td>VEE</td>
+                    <td>Potenciômetro 10kΩ</td>
+                    <td>Controle de contraste do LCD</td>
+                </tr>
+                <tr>
+                    <td>PSB</td>
+                    <td>GND</td>
+                    <td>Modo: GND=paralelo, 5V=serial (usamos paralelo)</td>
+                </tr>
+                <tr>
+                    <td>RST</td>
+                    <td>5V</td>
+                    <td>Reset: sempre HIGH (nunca reseta)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box-warning">
+            <h4>🔧 DETALHE TÉCNICO: Rotação 180°</h4>
+            <p>Se o display aparecer de cabeça para baixo, a solução mais fácil é <strong>inverter a fiação do barramento de dados</strong>:</p>
+            <ul>
+                <li>Mega D22 ↔ GLCD D7 (era D0)</li>
+                <li>Mega D24 ↔ GLCD D6 (era D1)</li>
+                <li>... e assim por diante</li>
+            </ul>
+            <p>Isso espelha a imagem = rotação de 180° sem mexer no código!</p>
+        </div>
+
+        <h2>7. DIAGRAMA SIMPLIFICADO DE CONEXÕES</h2>
+
+        <div class="box">
+            <h4>🗺️ RESUMO VISUAL: Como está tudo conectado</h4>
+            <pre style="font-family: monospace; font-size: 0.85em; line-height: 1.4; background: #f8fafc; padding: 15px; border-radius: 5px; overflow-x: auto;">
+                    ┌───────────────────────────────────┐
+                    │   ARDUINO MEGA 2560               │
+                    │                                   │
+  HC-05 ────TX──────│ 19 (RX1)                          │
+  Bluetooth ──RX────│ 18 (TX1)                          │
+            STATE───│  8                                │
+                    │                                   │
+  HC-SR04 ──TRIG────│  4                                │
+  Ultrassom ─ECHO───│  5                                │
+                    │                                   │
+  DHT11 ────DATA────│  6                                │
+  Temp/Umid         │                                   │
+                    │                                   │
+  Solo ─────AOUT────│ A0                                │
+  Capacitivo        │                                   │
+                    │                                   │
+  Botão ────────────│  7  (INPUT_PULLUP)                │
+                    │                                   │
+  Relé Bomba ───────│ 10  (Active LOW)                  │
+  Relé Vent. ───────│ 13  (Normal)                      │
+  Buzzer ───────────│ 11  (PWM)                         │
+                    │                                   │
+  GLCD ──D0-D7──────│ 22,24,26,28,30,32,34,36           │
+       ──RS─────────│ 38                                │
+       ──RW─────────│ 40                                │
+       ──EN─────────│ 42                                │
+                    │                                   │
+  USB ──────────────│  0 (RX0), 1 (TX0)                 │
+                    │                                   │
+                    └───────────────────────────────────┘
+            </pre>
+        </div>
+
+        <h2>8. ALIMENTAÇÃO E ENERGIA</h2>
+
+        <div class="box-important">
+            <h4>⚡ CUIDADO: Não tire tudo do Arduino!</h4>
+            <p>O Arduino Mega aguenta no máximo 500mA total em todos os pinos juntos. Bomba e ventoinha consomem MUITO mais!</p>
+        </div>
+
+        <h3>8.1. O Que Pode Ligar Direto no Arduino (5V / GND):</h3>
+        <ul>
+            <li>✅ HC-05 Bluetooth (~40mA)</li>
+            <li>✅ DHT11 (~2.5mA)</li>
+            <li>✅ HC-SR04 (~15mA)</li>
+            <li>✅ Sensor de Solo (~5mA)</li>
+            <li>✅ GLCD Display (~100mA com backlight)</li>
+            <li>✅ Buzzer (~30mA)</li>
+            <li>✅ Módulos Relé (~70mA cada)</li>
+        </ul>
+        <p><strong>Total:</strong> ~335mA → OK! ✅</p>
+
+        <h3>8.2. O Que NÃO Pode Ligar Direto (precisa fonte externa):</h3>
+        <ul>
+            <li>❌ Bomba d'água (pode ser 12V, 500mA+)</li>
+            <li>❌ Ventoinha grande (12V, 200mA+)</li>
+        </ul>
+
+        <h4>Solução: Relés + Fonte Externa</h4>
+        <p>O Arduino controla o relé (baixa corrente). O relé liga/desliga a fonte externa (alta corrente).</p>
+
+        <div class="code-block" style="background: #f8fafc; color: #334155;">
+Arduino 5V → Módulo Relé (sinal)
+Fonte 12V → Relé COM → Bomba/Ventoinha → GND Fonte
+
+Quando Arduino manda HIGH/LOW no relé:
+  → Relé fecha contato interno
+  → 12V da fonte passa pela bomba
+  → Bomba liga!
+        </div>
+
+        <div class="box-warning">
+            <h4>⚠️ NUNCA CONECTE BOMBA DIRETO NO ARDUINO!</h4>
+            <p>Vai queimar o pino ou até a placa inteira. SEMPRE use relé com fonte externa.</p>
+        </div>
+
+        <h2>9. CHECKLIST DE MONTAGEM</h2>
+
+        <div class="box">
+            <h4>✅ Antes de ligar o Arduino, verifique:</h4>
+            <ol>
+                <li>Todos os GNDs estão conectados juntos (terra comum)</li>
+                <li>Nenhum pino está em curto (encostando onde não deve)</li>
+                <li>HC-05 RX tem divisor de tensão (5V→3.3V)</li>
+                <li>DHT11 tem resistor pull-up de 10kΩ</li>
+                <li>Bomba e ventoinha NÃO estão ligadas direto no Arduino</li>
+                <li>Relés estão com fonte externa separada</li>
+                <li>Display GLCD está com contraste ajustado (potenciômetro VEE)</li>
+                <li>Sensor de solo foi calibrado (testado em água e ar seco)</li>
+            </ol>
+        </div>
+
+        <div class="footer">
+            <p><strong>AgroLink - Estufa Inteligente</strong> | Guia de Apresentação | Parte 2 de 5</p>
+            <p>Desenvolvido por: Tulio e Equipe | Data: 06/12/2026</p>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PARTE 3: COMPONENTES FÍSICOS DO PROJETO       -->
+        <!-- ============================================== -->
+
+        <div style="page-break-before: always; margin-top: 60px;"></div>
+
+        <span class="parte-numero">PARTE 3 - COMPONENTES FÍSICOS DO PROJETO</span>
+
+        <div class="box-important">
+            <h4>🔧 OBJETIVO: Conhecer cada "peça" do sistema</h4>
+            <p>Agora vamos entender O QUE é cada componente físico, POR QUE ele existe no projeto e COMO ele trabalha junto com o Arduino.</p>
+        </div>
+
+        <h2>10. VISÃO GERAL: A "EQUIPE" DE COMPONENTES</h2>
+
+        <div class="box">
+            <h4>🎯 Pense no Sistema como uma Empresa:</h4>
+            <ul>
+                <li><strong>Arduino Mega 2560:</strong> O "gerente" que toma decisões</li>
+                <li><strong>Sensores:</strong> Os "olhos e ouvidos" que coletam informações</li>
+                <li><strong>Atuadores:</strong> As "mãos" que executam ações (bomba, ventoinha)</li>
+                <li><strong>Display GLCD:</strong> O "painel" que mostra tudo para você</li>
+                <li><strong>Bluetooth HC-05:</strong> O "telefone" que conecta com o celular</li>
+                <li><strong>Fonte de alimentação:</strong> A "energia" que mantém tudo funcionando</li>
+            </ul>
+        </div>
+
+        <h3>10.1. Lista Completa de Componentes</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Categoria</th>
+                    <th>Componente</th>
+                    <th>Quantidade</th>
+                    <th>Função Principal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background: #fef3c7;">
+                    <td rowspan="1"><strong>Controlador</strong></td>
+                    <td>Arduino Mega 2560</td>
+                    <td>1</td>
+                    <td>Cérebro do sistema</td>
+                </tr>
+                <tr style="background: #dbeafe;">
+                    <td rowspan="3"><strong>Sensores</strong></td>
+                    <td>DHT11</td>
+                    <td>1</td>
+                    <td>Temperatura e umidade do ar</td>
+                </tr>
+                <tr style="background: #dbeafe;">
+                    <td>Sensor Capacitivo de Solo</td>
+                    <td>1</td>
+                    <td>Umidade do solo</td>
+                </tr>
+                <tr style="background: #dbeafe;">
+                    <td>HC-SR04 Ultrassônico</td>
+                    <td>1</td>
+                    <td>Nível de água no reservatório</td>
+                </tr>
+                <tr style="background: #dcfce7;">
+                    <td rowspan="2"><strong>Atuadores</strong></td>
+                    <td>Bomba d'água submersa</td>
+                    <td>1</td>
+                    <td>Irrigação automática</td>
+                </tr>
+                <tr style="background: #dcfce7;">
+                    <td>Ventoinha/Cooler 12V</td>
+                    <td>1</td>
+                    <td>Ventilação e resfriamento</td>
+                </tr>
+                <tr style="background: #fce7f3;">
+                    <td rowspan="3"><strong>Interface</strong></td>
+                    <td>Display GLCD 128x64 (JHD12864E)</td>
+                    <td>1</td>
+                    <td>Visualização local</td>
+                </tr>
+                <tr style="background: #fce7f3;">
+                    <td>Módulo Bluetooth HC-05</td>
+                    <td>1</td>
+                    <td>Comunicação com celular</td>
+                </tr>
+                <tr style="background: #fce7f3;">
+                    <td>Botão Táctil (Push Button)</td>
+                    <td>1</td>
+                    <td>Interação local (troca tela)</td>
+                </tr>
+                <tr style="background: #e0e7ff;">
+                    <td rowspan="2"><strong>Controle</strong></td>
+                    <td>Módulo Relé 5V (2 canais)</td>
+                    <td>1</td>
+                    <td>Liga/desliga bomba e ventoinha</td>
+                </tr>
+                <tr style="background: #e0e7ff;">
+                    <td>Buzzer Ativo 5V</td>
+                    <td>1</td>
+                    <td>Avisos sonoros</td>
+                </tr>
+                <tr style="background: #fef2f2;">
+                    <td rowspan="4"><strong>Alimentação</strong></td>
+                    <td>Fonte 12V 2A</td>
+                    <td>1</td>
+                    <td>Alimenta bomba e ventoinha</td>
+                </tr>
+                <tr style="background: #fef2f2;">
+                    <td>Fonte 5V 3A (USB ou adaptor)</td>
+                    <td>1</td>
+                    <td>Alimenta Arduino e periféricos</td>
+                </tr>
+                <tr style="background: #fef2f2;">
+                    <td>Regulador de tensão LM7805</td>
+                    <td>1 (opcional)</td>
+                    <td>Converte 12V→5V se usar fonte única</td>
+                </tr>
+                <tr style="background: #fef2f2;">
+                    <td>Capacitores 100µF e 10µF</td>
+                    <td>2</td>
+                    <td>Estabilização de tensão</td>
+                </tr>
+                <tr style="background: #fff7ed;">
+                    <td rowspan="4"><strong>Componentes Passivos</strong></td>
+                    <td>Resistor 10kΩ</td>
+                    <td>1</td>
+                    <td>Pull-up do DHT11</td>
+                </tr>
+                <tr style="background: #fff7ed;">
+                    <td>Resistor 1kΩ</td>
+                    <td>1</td>
+                    <td>Divisor de tensão HC-05 (parte 1)</td>
+                </tr>
+                <tr style="background: #fff7ed;">
+                    <td>Resistor 2kΩ</td>
+                    <td>1</td>
+                    <td>Divisor de tensão HC-05 (parte 2)</td>
+                </tr>
+                <tr style="background: #fff7ed;">
+                    <td>Potenciômetro 10kΩ</td>
+                    <td>1</td>
+                    <td>Ajuste de contraste do GLCD</td>
+                </tr>
+                <tr style="background: #f3f4f6;">
+                    <td rowspan="2"><strong>Estrutura</strong></td>
+                    <td>Protoboard 830 pontos</td>
+                    <td>1-2</td>
+                    <td>Montagem dos circuitos</td>
+                </tr>
+                <tr style="background: #f3f4f6;">
+                    <td>Jumpers macho-macho/fêmea</td>
+                    <td>~50</td>
+                    <td>Conexões</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>11. SENSORES: OS "OLHOS E OUVIDOS" DA ESTUFA</h2>
+
+        <h3>11.1. Sensor DHT11 - Temperatura e Umidade do Ar</h3>
+
+        <div class="box-info">
+            <h4>🌡️ O QUE É?</h4>
+            <p>Um sensor digital que mede temperatura (0°C a 50°C) e umidade relativa do ar (20% a 90%). É aquele sensor azul com furinhos que parece uma casinha pequena.</p>
+        </div>
+
+        <h4>Por que existe no projeto?</h4>
+        <ul>
+            <li>Plantas precisam de temperatura ideal para crescer (20°C a 30°C para maioria)</li>
+            <li>Umidade do ar muito baixa desidrata as plantas</li>
+            <li>Umidade do ar muito alta favorece fungos e doenças</li>
+            <li><strong>Decisão automática:</strong> Se temp > 30°C → liga ventoinha</li>
+        </ul>
+
+        <h4>Especificações Técnicas:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Tensão de operação</td><td>3.3V a 5V</td></tr>
+                <tr><td>Faixa de temperatura</td><td>0°C a 50°C</td></tr>
+                <tr><td>Precisão temperatura</td><td>±2°C</td></tr>
+                <tr><td>Faixa de umidade</td><td>20% a 90% RH</td></tr>
+                <tr><td>Precisão umidade</td><td>±5%</td></tr>
+                <tr><td>Tempo de resposta</td><td>1 a 2 segundos</td></tr>
+                <tr><td>Protocolo</td><td>1-Wire (1 fio de dados)</td></tr>
+                <tr><td>Consumo</td><td>~2.5mA</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Como funciona internamente?</h4>
+        <ol>
+            <li><strong>Elemento sensor:</strong> Polímero que muda propriedades elétricas com umidade</li>
+            <li><strong>Termistor NTC:</strong> Resistor que muda com temperatura</li>
+            <li><strong>Chip interno:</strong> Converte resistências em dados digitais</li>
+            <li><strong>Protocolo 1-Wire:</strong> Envia dados em sequência de pulsos HIGH/LOW</li>
+        </ol>
+
+        <div class="box-warning">
+            <h4>⚠️ LIMITAÇÕES DO DHT11:</h4>
+            <ul>
+                <li>Lê apenas a cada 2 segundos (se tentar ler mais rápido, retorna NaN)</li>
+                <li>Precisa resistor pull-up de 10kΩ obrigatório</li>
+                <li>Cabo não pode passar de 20 metros (sinal degrada)</li>
+                <li>Não funciona em ambientes com condensação de água direta</li>
+            </ul>
+        </div>
+
+        <h4>Montagem Correta:</h4>
+        <div class="code-block" style="background: #f8fafc; color: #334155;">
+DHT11 (frente, pinos para baixo):
+  Pino 1 (esquerda) → 5V
+  Pino 2            → Pino 6 Arduino + Resistor 10kΩ para 5V (pull-up)
+  Pino 3            → Não conectado
+  Pino 4 (direita)  → GND
+        </div>
+
+        <h3>11.2. Sensor Capacitivo de Umidade do Solo</h3>
+
+        <div class="box-info">
+            <h4>💧 O QUE É?</h4>
+            <p>Um sensor que mede quanta água tem no solo usando capacitância (capacidade de armazenar carga elétrica). Parece uma "régua verde" com dois traços dourados.</p>
+        </div>
+
+        <h4>Por que existe no projeto?</h4>
+        <ul>
+            <li>É o sensor MAIS IMPORTANTE da estufa inteligente!</li>
+            <li>Decide quando regar: solo seco (&lt;40%) = liga bomba</li>
+            <li>Evita desperdício: solo úmido (≥75%) = desliga bomba</li>
+            <li>Previne encharcamento (mata raízes por falta de oxigênio)</li>
+        </ul>
+
+        <h4>Especificações Técnicas:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Tensão de operação</td><td>3.3V a 5V</td></tr>
+                <tr><td>Saída analógica</td><td>0V a 3V (varia com umidade)</td></tr>
+                <tr><td>Profundidade de medição</td><td>Até 7cm enterrado</td></tr>
+                <tr><td>Tempo de resposta</td><td>Instantâneo (&lt;100ms)</td></tr>
+                <tr><td>Consumo</td><td>~5mA</td></tr>
+                <tr><td>Vantagem</td><td>Não oxida (revestimento protetor)</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Capacitivo vs Resistivo - Por que escolhemos capacitivo?</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Sensor Resistivo</th>
+                    <th>Sensor Capacitivo ✅</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Durabilidade</td>
+                    <td>❌ Oxida em 1-3 meses</td>
+                    <td>✅ Dura anos</td>
+                </tr>
+                <tr>
+                    <td>Precisão</td>
+                    <td>❌ Degrada com tempo</td>
+                    <td>✅ Mantém precisão</td>
+                </tr>
+                <tr>
+                    <td>Preço</td>
+                    <td>✅ Muito barato (R$2-5)</td>
+                    <td>⚠️ Mais caro (R$15-25)</td>
+                </tr>
+                <tr>
+                    <td>Consumo</td>
+                    <td>✅ ~1mA</td>
+                    <td>⚠️ ~5mA</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Como funciona internamente?</h4>
+        <ol>
+            <li><strong>Capacitor variável:</strong> Dois traços dourados formam um capacitor</li>
+            <li><strong>Solo como dielétrico:</strong> Solo molhado aumenta capacitância</li>
+            <li><strong>Circuito oscilador:</strong> Frequência varia com capacitância</li>
+            <li><strong>Conversor F→V:</strong> Converte frequência em tensão analógica (0-3V)</li>
+            <li><strong>Arduino lê A0:</strong> Tensão vira número de 0 a 1023</li>
+        </ol>
+
+        <div class="box-warning">
+            <h4>🔧 CALIBRAÇÃO OBRIGATÓRIA!</h4>
+            <p>Cada sensor é diferente. VOCÊ PRECISA calibrar antes de usar:</p>
+            <ol>
+                <li><strong>Solo saturado (100%):</strong> Mergulhe em copo d'água → anote valor (ex: 285)</li>
+                <li><strong>Ar seco (0%):</strong> Seque completamente → anote valor (ex: 780)</li>
+                <li><strong>Ajuste no código:</strong> Use esses valores no <code>map()</code></li>
+            </ol>
+        </div>
+
+        <h4>Dica de Instalação:</h4>
+        <ul>
+            <li>Enterre verticalmente até 5-7cm de profundidade</li>
+            <li>Coloque perto das raízes das plantas (não na borda do vaso)</li>
+            <li>Não deixe os conectores/circuito tocarem água (só a "régua" entra no solo)</li>
+            <li>Use cabo de no máximo 1 metro (evita interferência)</li>
+        </ul>
+
+        <h3>11.3. Sensor Ultrassônico HC-SR04 - Nível de Água</h3>
+
+        <div class="box-info">
+            <h4>📏 O QUE É?</h4>
+            <p>Um sensor que mede distância usando ondas sonoras de alta frequência (ultrassom). Parece dois "olhos" azuis lado a lado (emissor e receptor).</p>
+        </div>
+
+        <h4>Por que existe no projeto?</h4>
+        <ul>
+            <li><strong>Segurança:</strong> Evita ligar bomba sem água (queimaria a seco)</li>
+            <li><strong>Aviso:</strong> Alerta quando água está acabando (≤15%)</li>
+            <li><strong>Monitoramento:</strong> Você vê no app e no display quanto tem de água</li>
+            <li><strong>Trava automática:</strong> Se água crítica → bomba não liga (nem manual)</li>
+        </ul>
+
+        <h4>Especificações Técnicas:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Tensão de operação</td><td>5V</td></tr>
+                <tr><td>Faixa de medição</td><td>2cm a 400cm</td></tr>
+                <tr><td>Precisão</td><td>±3mm</td></tr>
+                <tr><td>Ângulo de medição</td><td>15° (cone)</td></tr>
+                <tr><td>Frequência ultrassom</td><td>40 kHz (inaudível)</td></tr>
+                <tr><td>Consumo</td><td>~15mA</td></tr>
+                <tr><td>Tempo de resposta</td><td>~30ms por medição</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Como funciona internamente?</h4>
+        <ol>
+            <li><strong>Arduino envia pulso TRIG:</strong> 10 microssegundos em HIGH</li>
+            <li><strong>Emissor dispara 8 pulsos ultrassônicos:</strong> 40 kHz (humano não ouve)</li>
+            <li><strong>Som viaja pelo ar:</strong> Velocidade = 343 m/s (0,0343 cm/µs)</li>
+            <li><strong>Som bate na água e volta:</strong> Eco refletido</li>
+            <li><strong>Receptor detecta eco:</strong> Pino ECHO fica HIGH durante o tempo de viagem</li>
+            <li><strong>Arduino mede tempo:</strong> <code>pulseIn(ECHO, HIGH)</code> retorna microssegundos</li>
+            <li><strong>Calcula distância:</strong> <code>dist = tempo × 0,0343 / 2</code> (÷2 porque ida+volta)</li>
+        </ol>
+
+        <div class="code-block">
+// Exemplo de cálculo real:
+// Tempo medido: 1200 µs
+// Distância = 1200 × 0.0343 / 2 = 20.58 cm
+
+// No código simplificado:
+int dist = duration * 0.017;  // 0.017 = 0.0343/2
+        </div>
+
+        <h4>Instalação no Reservatório:</h4>
+        <div class="box">
+            <ul>
+                <li>Fixe o sensor NO TOPO do reservatório, apontando para BAIXO</li>
+                <li>Distância mínima: 4cm = reservatório cheio (100%)</li>
+                <li>Distância máxima: 25cm = reservatório vazio (0%)</li>
+                <li>Mantenha sensor SECO (não pode molhar os componentes eletrônicos)</li>
+                <li>Evite objetos no caminho do som (cria eco falso)</li>
+            </ul>
+        </div>
+
+        <div class="box-warning">
+            <h4>⚠️ CUIDADOS IMPORTANTES:</h4>
+            <ul>
+                <li>Não funciona bem com superfícies absorventes (espuma, tecido)</li>
+                <li>Água agitada (ondas) pode causar leituras instáveis</li>
+                <li>Temperatura afeta velocidade do som (erro de ~±2% entre 0°C e 40°C)</li>
+                <li>Ângulo de 15°: se reservatório for muito largo, pode não detectar as bordas</li>
+            </ul>
+        </div>
+
+        <h2>12. ATUADORES: AS "MÃOS" DA ESTUFA</h2>
+
+        <h3>12.1. Bomba d'Água Submersa</h3>
+
+        <div class="box-info">
+            <h4>💦 O QUE É?</h4>
+            <p>Uma bomba elétrica pequena que fica DENTRO do reservatório de água. Quando liga, puxa água e joga para as plantas através de um cano/mangueira.</p>
+        </div>
+
+        <h4>Por que existe no projeto?</h4>
+        <ul>
+            <li><strong>Irrigação automática:</strong> Rega as plantas sem você precisar fazer nada</li>
+            <li><strong>Economia de água:</strong> Rega apenas quando necessário (solo &lt;40%)</li>
+            <li><strong>Precisão:</strong> Desliga quando solo atinge 75% (evita encharcamento)</li>
+            <li><strong>Conveniência:</strong> Pode estar fora de casa, a estufa se cuida sozinha</li>
+        </ul>
+
+        <h4>Especificações Típicas:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Valor Típico</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Tensão</td><td>12V DC (ou 5V para bombas pequenas)</td></tr>
+                <tr><td>Corrente</td><td>300mA a 1A</td></tr>
+                <tr><td>Vazão</td><td>2 a 5 litros/minuto</td></tr>
+                <tr><td>Altura máxima</td><td>80cm a 2m (varia por modelo)</td></tr>
+                <tr><td>Tipo</td><td>Submersa (fica dentro d'água)</td></tr>
+                <tr><td>Consumo</td><td>3.6W a 12W</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Como funciona internamente?</h4>
+        <ol>
+            <li><strong>Motor DC:</strong> Gira quando recebe 12V</li>
+            <li><strong>Hélice/turbina:</strong> Gira e empurra a água</li>
+            <li><strong>Entrada na base:</strong> Água entra por baixo (com filtro)</li>
+            <li><strong>Saída no topo:</strong> Água sai com pressão pela mangueira</li>
+        </ol>
+
+        <h4>Controle via Relé (IMPORTANTE!):</h4>
+        <div class="box-important">
+            <h4>⚡ NUNCA LIGUE BOMBA DIRETO NO ARDUINO!</h4>
+            <p>Bomba consome 300mA+, Arduino aguenta só 40mA por pino. Vai queimar!</p>
+            <p><strong>Solução:</strong> Usar relé que aguenta alta corrente:</p>
+        </div>
+
+        <div class="code-block" style="background: #f8fafc; color: #334155;">
+Circuito correto:
+  Arduino pino 10 → Relé IN (sinal 5V, baixa corrente)
+  Fonte 12V (+)   → Relé COM
+  Relé NO         → Bomba (+)
+  Bomba (-)       → Fonte 12V GND
+        </div>
+
+        <h4>Lógica Active LOW explicada:</h4>
+        <ul>
+            <li><strong>Pino 10 = HIGH (5V):</strong> Relé aberto → bomba DESLIGADA</li>
+            <li><strong>Pino 10 = LOW (0V):</strong> Relé fecha contato → bomba LIGADA</li>
+            <li><strong>Por que invertido?</strong> Segurança: ao resetar Arduino, pinos começam LOW, mas o relé precisa de corrente para fechar → bomba fica desligada no reset</li>
+        </ul>
+
+        <h4>Sistema de Segurança Anti-Queima:</h4>
+        <div class="code-block">
+// No código:
+void setBomba(bool on) {
+  if (on && semAgua) {
+    // TRAVA: Não liga se água crítica!
+    return;
+  }
+  digitalWrite(PIN_BOMBA, on ? LOW : HIGH);
+}
+        </div>
+
+        <h3>12.2. Ventoinha/Cooler 12V</h3>
+
+        <div class="box-info">
+            <h4>🌀 O QUE É?</h4>
+            <p>Um ventilador de computador (cooler) que circula ar dentro da estufa. Pode ser um cooler de gabinete de PC ou uma miniventoinha 12V.</p>
+        </div>
+
+        <h4>Por que existe no projeto?</h4>
+        <ul>
+            <li><strong>Controle de temperatura:</strong> Liga quando temp &gt; 30°C</li>
+            <li><strong>Circulação de ar:</strong> Evita ar parado (favorece fungos)</li>
+            <li><strong>Reduz umidade local:</strong> Ar parado + umidade alta = mofo</li>
+            <li><strong>Transpira plantas:</strong> Movimento de ar estimula trocas gasosas</li>
+        </ul>
+
+        <h4>Especificações Típicas:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Valor Típico</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Tensão</td><td>12V DC</td></tr>
+                <tr><td>Corrente</td><td>100mA a 300mA</td></tr>
+                <tr><td>Tamanho</td><td>80mm x 80mm (cooler PC) ou 40mm x 40mm (mini)</td></tr>
+                <tr><td>Velocidade</td><td>1500 a 2500 RPM</td></tr>
+                <tr><td>Fluxo de ar</td><td>20 a 50 CFM</td></tr>
+                <tr><td>Consumo</td><td>1.2W a 3.6W</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Controle via Relé:</h4>
+        <div class="code-block" style="background: #f8fafc; color: #334155;">
+Circuito:
+  Arduino pino 13 → Relé IN
+  Fonte 12V (+)   → Relé COM
+  Relé NO         → Cooler (+, fio vermelho)
+  Cooler (-)      → Fonte 12V GND (fio preto)
+        </div>
+
+        <h4>Lógica Normal (não invertida):</h4>
+        <ul>
+            <li><strong>Pino 13 = HIGH:</strong> Relé fecha → ventoinha LIGADA</li>
+            <li><strong>Pino 13 = LOW:</strong> Relé abre → ventoinha DESLIGADA</li>
+        </ul>
+
+        <h4>Dica de Instalação:</h4>
+        <ul>
+            <li>Posicione para SOPRAR ar de fora para dentro da estufa</li>
+            <li>Não aponte direto nas plantas (vento forte estressa)</li>
+            <li>Coloque na parte superior (ar quente sobe)</li>
+            <li>Deixe uma saída de ar (abertura) no lado oposto</li>
+        </ul>
+
+        <h2>13. INTERFACE E COMUNICAÇÃO</h2>
+
+        <h3>13.1. Display GLCD 128x64 (JHD12864E)</h3>
+
+        <div class="box-info">
+            <h4>📺 O QUE É?</h4>
+            <p>Um display gráfico de cristal líquido com 128 colunas × 64 linhas de pixels (8192 pixels total). Controlador ST7920 (mesmo de impressoras 3D).</p>
+        </div>
+
+        <h4>Por que existe no projeto?</h4>
+        <ul>
+            <li><strong>Visualização local:</strong> Ver dados sem precisar do celular</li>
+            <li><strong>5 telas diferentes:</strong> Principal, Detalhes, Níveis (barras), Diagnóstico, Legenda</li>
+            <li><strong>Independência:</strong> Funciona mesmo sem Bluetooth conectado</li>
+            <li><strong>Feedback imediato:</strong> Vê mudanças em tempo real</li>
+        </ul>
+
+        <h4>Especificações:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Resolução</td><td>128 x 64 pixels</td></tr>
+                <tr><td>Tamanho</td><td>~7cm x 4cm (área ativa)</td></tr>
+                <tr><td>Cor</td><td>Monocromático (azul/verde backlight)</td></tr>
+                <tr><td>Controlador</td><td>ST7920</td></tr>
+                <tr><td>Interface</td><td>Paralela 8-bit (8 pinos dados + 3 controle)</td></tr>
+                <tr><td>Tensão</td><td>5V</td></tr>
+                <tr><td>Consumo</td><td>~100mA com backlight</td></tr>
+                <tr><td>Caracteres</td><td>21 colunas × 8 linhas (fonte 5x7)</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Vantagens vs LCD 16x2:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>LCD 16x2</th>
+                    <th>GLCD 128x64 ✅</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Capacidade</td>
+                    <td>32 caracteres (16×2)</td>
+                    <td>168 caracteres (21×8) + gráficos</td>
+                </tr>
+                <tr>
+                    <td>Gráficos</td>
+                    <td>❌ Só texto</td>
+                    <td>✅ Ícones, barras, desenhos</td>
+                </tr>
+                <tr>
+                    <td>Informação</td>
+                    <td>Muito limitado</td>
+                    <td>5 telas completas de dados</td>
+                </tr>
+                <tr>
+                    <td>Pinos usados</td>
+                    <td>6 pinos (I2C: 2 pinos)</td>
+                    <td>11 pinos (paralelo)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Ajuste de Contraste (IMPORTANTE!):</h4>
+        <div class="box-warning">
+            <h4>🔧 Se o display não aparecer nada:</h4>
+            <ol>
+                <li>Verifique se o backlight está aceso (luz azul/verde atrás)</li>
+                <li>Ajuste o potenciômetro 10kΩ conectado no pino VEE</li>
+                <li>Gire até aparecerem os caracteres (contraste ideal)</li>
+                <li>Se girar demais, fica tudo preto</li>
+                <li>Se girar de menos, não aparece nada</li>
+            </ol>
+        </div>
+
+        <h3>13.2. Módulo Bluetooth HC-05</h3>
+
+        <div class="box-info">
+            <h4>🔵 O QUE É?</h4>
+            <p>Um módulo que adiciona conectividade Bluetooth Clássico 2.0 ao Arduino. Permite comunicação serial sem fio até ~10 metros.</p>
+        </div>
+
+        <h4>Por que existe no projeto?</h4>
+        <ul>
+            <li><strong>Controle remoto:</strong> Liga/desliga bomba e ventoinha do celular</li>
+            <li><strong>Monitoramento em tempo real:</strong> Vê temperatura, umidade, nível de água no app</li>
+            <li><strong>Gráficos históricos:</strong> App salva dados e mostra gráficos de 24h/30 dias</li>
+            <li><strong>Notificações:</strong> App avisa quando água está baixa, solo seco, etc.</li>
+        </ul>
+
+        <h4>Especificações:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Versão Bluetooth</td><td>2.0 + EDR (Classic)</td></tr>
+                <tr><td>Alcance</td><td>10 metros (ambiente aberto)</td></tr>
+                <tr><td>Tensão lógica</td><td>3.3V (RX) / 5V (VCC)</td></tr>
+                <tr><td>Baud rate</td><td>9600 bps (padrão, configurável)</td></tr>
+                <tr><td>Protocolo</td><td>Serial SPP (Serial Port Profile)</td></tr>
+                <tr><td>Consumo</td><td>~40mA conectado, ~8mA standby</td></tr>
+                <tr><td>Pino STATE</td><td>HIGH = conectado, LOW = desconectado</td></tr>
+            </tbody>
+        </table>
+
+        <h4>HC-05 vs HC-06 - Por que escolhemos HC-05?</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>HC-05 ✅</th>
+                    <th>HC-06</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Modo</td>
+                    <td>Mestre OU Escravo</td>
+                    <td>Apenas Escravo</td>
+                </tr>
+                <tr>
+                    <td>Pino STATE</td>
+                    <td>✅ Sim (essencial!)</td>
+                    <td>❌ Não tem</td>
+                </tr>
+                <tr>
+                    <td>Configuração</td>
+                    <td>Modo AT completo</td>
+                    <td>AT simplificado</td>
+                </tr>
+                <tr>
+                    <td>Preço</td>
+                    <td>~R$25-35</td>
+                    <td>~R$15-20</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box-important">
+            <h4>⚡ CUIDADO: RX do HC-05 é 3.3V!</h4>
+            <p>Arduino TX1 (pino 18) envia 5V, mas HC-05 RX aguenta só 3.3V. <strong>PRECISA divisor de tensão!</strong></p>
+            <div class="code-block" style="background: #fff7ed; color: #9a3412; padding: 15px; border-left: 4px solid #f97316;">
+Divisor de tensão obrigatório:
+  TX1 (pino 18) → Resistor 1kΩ → RX do HC-05
+  RX do HC-05   → Resistor 2kΩ → GND
+
+  Resultado: 5V × (2kΩ / 3kΩ) = 3.3V ✅
+
+  SEM divisor: HC-05 pode queimar! ⚠️
+            </div>
+        </div>
+
+        <h4>Pino STATE - O Mais Importante:</h4>
+        <p>O pino STATE (conectado no pino 8 do Arduino) é essencial para:</p>
+        <ul>
+            <li>Detectar se tem celular conectado</li>
+            <li>Decidir se envia telemetria ou salva offline</li>
+            <li>Mostrar status correto no display</li>
+            <li>Iniciar sincronização quando reconecta</li>
+        </ul>
+
+        <h3>13.3. As 5 Telas do Display GLCD (Detalhadas)</h3>
+
+        <div class="box">
+            <h4>📺 NAVEGAÇÃO: Botão Físico Troca as Telas</h4>
+            <p>O display tem 5 telas diferentes que você pode alternar com o botão físico (pino 7). Cada tela mostra informações específicas da estufa.</p>
+        </div>
+
+        <h4>Tela 1: PRINCIPAL (Resumo Completo)</h4>
+        <div class="box-info">
+            <p><strong>Para que serve:</strong> Visão geral de tudo em uma tela só. É a tela padrão que aparece ao ligar.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Linha</th>
+                    <th>O Que Mostra</th>
+                    <th>Exemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>L0 (Header)</td><td>Ícone de planta + "Estufa Inteligente"</td><td>🌱 Estufa Inteligente</td></tr>
+                <tr><td>L1</td><td>Temperatura do ar</td><td>Temp: 25.4 C</td></tr>
+                <tr><td>L2</td><td>Umidade do ar</td><td>Umid Ar: 68%</td></tr>
+                <tr><td>L3</td><td>Umidade do solo</td><td>Umid Solo: 72%</td></tr>
+                <tr><td>L4</td><td>Nível do reservatório</td><td>Reservat: 85%</td></tr>
+                <tr><td>L5</td><td>Estado da ventoinha e bomba</td><td>Vent: OFF  Bomba: ON</td></tr>
+                <tr><td>L6</td><td>Status da água</td><td>Agua: OK (ou AGUA CRITICA!)</td></tr>
+                <tr><td>L7 (Rodapé)</td><td>Sistema + Status Bluetooth</td><td>Sistema OK    Online</td></tr>
+            </tbody>
+        </table>
+
+        <div class="code-block" style="background: #f8fafc; color: #334155; font-family: monospace; font-size: 0.75em; line-height: 1.4;">
+┌─────────────────────┐
+│🌱 Estufa Inteligente│  ← Header com ícone
+├─────────────────────┤
+│Temp: 25.4 C         │  ← Temperatura ar
+│Umid Ar: 68%         │  ← Umidade ar
+│Umid Solo: 72%       │  ← Umidade solo
+│Reservat: 85%        │  ← Nível água
+│Vent: OFF  Bomba: ON │  ← Atuadores
+│Agua: OK             │  ← Status água
+│Sistema OK    Online │  ← Rodapé com BT
+└─────────────────────┘
+        </div>
+
+        <h4>Tela 2: DETALHES (Informações Expandidas)</h4>
+        <div class="box-info">
+            <p><strong>Para que serve:</strong> Mostra TUDO com mais detalhes, incluindo distância até a água em cm e estado dos modos automáticos.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Linha</th>
+                    <th>O Que Mostra</th>
+                    <th>Exemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>L0</td><td>Ícone + título</td><td>🌱 Detalhes</td></tr>
+                <tr><td>L1</td><td>Temperatura</td><td>Temp: 25.4 C</td></tr>
+                <tr><td>L2</td><td>Umidade ar</td><td>Umid Ar: 68%</td></tr>
+                <tr><td>L3</td><td>Umidade solo</td><td>Umid Solo: 72%</td></tr>
+                <tr><td>L4</td><td>Nível água (%)</td><td>Reservat: 85%</td></tr>
+                <tr><td>L5</td><td>Distância até água (cm)</td><td>Dist: 7cm</td></tr>
+                <tr><td>L6</td><td>Status água</td><td>Agua: OK</td></tr>
+                <tr><td>L7</td><td>Modos automáticos</td><td>Auto Bomba: ON  V:ON</td></tr>
+            </tbody>
+        </table>
+
+        <div class="code-block" style="background: #f8fafc; color: #334155; font-family: monospace; font-size: 0.75em; line-height: 1.4;">
+┌─────────────────────┐
+│🌱 Detalhes          │
+├─────────────────────┤
+│Temp: 25.4 C         │
+│Umid Ar: 68%         │
+│Umid Solo: 72%       │
+│Reservat: 85%        │
+│Dist: 7cm            │  ← Distância real!
+│Agua: OK             │
+│Auto Bomba:ON  V:ON  │  ← Modos automáticos
+└─────────────────────┘
+        </div>
+
+        <h4>Tela 3: NÍVEIS (Barras Gráficas de Texto)</h4>
+        <div class="box-info">
+            <p><strong>Para que serve:</strong> Visualização gráfica dos níveis usando barras de texto (#=preenchido, .=vazio). Fácil de ver de longe!</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Linha</th>
+                    <th>O Que Mostra</th>
+                    <th>Exemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>L0</td><td>Título</td><td>🌱 Niveis</td></tr>
+                <tr><td>L1</td><td>Label temperatura</td><td>Temp: 25C</td></tr>
+                <tr><td>L2</td><td>Barra temperatura (0-50°C)</td><td>##########........... (50%)</td></tr>
+                <tr><td>L3</td><td>Label solo</td><td>Solo: 72%</td></tr>
+                <tr><td>L4</td><td>Barra solo (0-100%)</td><td>###############...... (72%)</td></tr>
+                <tr><td>L5</td><td>Label água</td><td>Agua: 85%</td></tr>
+                <tr><td>L6</td><td>Barra água (0-100%)</td><td>#################.... (85%)</td></tr>
+                <tr><td>L7</td><td>Rodapé</td><td>Sistema: OK    Online</td></tr>
+            </tbody>
+        </table>
+
+        <div class="code-block" style="background: #f8fafc; color: #334155; font-family: monospace; font-size: 0.75em; line-height: 1.4;">
+┌─────────────────────┐
+│🌱 Niveis            │
+├─────────────────────┤
+│Temp: 25C            │
+│##########...........│  ← Barra temp (25/50)
+│Solo: 72%            │
+│###############......│  ← Barra solo (72%)
+│Agua: 85%            │
+│#################....│  ← Barra água (85%)
+│Sistema: OK    Online│
+└─────────────────────┘
+        </div>
+
+        <h4>Tela 4: DIAGNÓSTICO (Sistema e Memória)</h4>
+        <div class="box-info">
+            <p><strong>Para que serve:</strong> Informações técnicas para debug e manutenção. Mostra RAM livre, quantos dados offline guardados, estado de todos os componentes.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Linha</th>
+                    <th>O Que Mostra</th>
+                    <th>Exemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>L0</td><td>Título</td><td>🌱 Diagnostico</td></tr>
+                <tr><td>L1</td><td>Memória RAM livre</td><td>RAM: 6234 B</td></tr>
+                <tr><td>L2</td><td>Registros offline salvos</td><td>Regs offline: 12</td></tr>
+                <tr><td>L3</td><td>Status Bluetooth</td><td>Bluetooth: Online</td></tr>
+                <tr><td>L4</td><td>Status água</td><td>Agua: OK</td></tr>
+                <tr><td>L5</td><td>Estado bomba</td><td>Bomba: DESLIGADA</td></tr>
+                <tr><td>L6</td><td>Estado ventoinha</td><td>Ventoinha: DESLIGADA</td></tr>
+                <tr><td>L7</td><td>Modos auto</td><td>Auto Bomba: ON  V:ON</td></tr>
+            </tbody>
+        </table>
+
+        <div class="code-block" style="background: #f8fafc; color: #334155; font-family: monospace; font-size: 0.75em; line-height: 1.4;">
+┌─────────────────────┐
+│🌱 Diagnostico       │
+├─────────────────────┤
+│RAM: 6234 B          │  ← Memória livre
+│Regs offline: 12     │  ← Dados guardados
+│Bluetooth: Online    │
+│Agua: OK             │
+│Bomba: DESLIGADA     │
+│Ventoinha: DESLIGADA │
+│Auto Bomba:ON  V:ON  │
+└─────────────────────┘
+        </div>
+
+        <h4>Tela 5: LEGENDA (Ajuda e Explicação)</h4>
+        <div class="box-info">
+            <p><strong>Para que serve:</strong> Explica o que significa cada abreviação das outras telas. Útil para quem nunca usou o sistema!</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Linha</th>
+                    <th>O Que Mostra</th>
+                    <th>Exemplo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>L0</td><td>Título</td><td>🌱 Legenda dos dados</td></tr>
+                <tr><td>L1</td><td>Explicação Temp</td><td>Temp  -> temp. ar (C)</td></tr>
+                <tr><td>L2</td><td>Explicação UAr</td><td>UAr   -> umid. ar (%)</td></tr>
+                <tr><td>L3</td><td>Explicação Solo</td><td>Solo  -> umid. solo %</td></tr>
+                <tr><td>L4</td><td>Explicação Reserv</td><td>Reserv-> nivel agua %</td></tr>
+                <tr><td>L5</td><td>Explicação Dist</td><td>Dist  -> ate agua cm</td></tr>
+                <tr><td>L6</td><td>Explicação V</td><td>V:    -> vent. auto</td></tr>
+                <tr><td>L7</td><td>Regra crítica</td><td>Agua<15=bomba travada</td></tr>
+            </tbody>
+        </table>
+
+        <div class="code-block" style="background: #f8fafc; color: #334155; font-family: monospace; font-size: 0.75em; line-height: 1.4;">
+┌─────────────────────┐
+│🌱 Legenda dos dados │
+├─────────────────────┤
+│Temp  -> temp. ar (C)│  ← O que é "Temp"
+│UAr   -> umid. ar (%)│  ← O que é "UAr"
+│Solo  -> umid. solo %│  ← O que é "Solo"
+│Reserv-> nivel agua %│  ← O que é "Reserv"
+│Dist  -> ate agua cm │  ← O que é "Dist"
+│V:    -> vent. auto  │  ← O que é "V:"
+│Agua<15=bomba travada│  ← Regra importante
+└─────────────────────┘
+        </div>
+
+        <h4>Resumo das 5 Telas:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Tela</th>
+                    <th>Nome</th>
+                    <th>Quando Usar</th>
+                    <th>Informação Principal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1</strong></td>
+                    <td>Principal</td>
+                    <td>Uso diário normal</td>
+                    <td>Resumo de tudo: sensores + atuadores + status BT</td>
+                </tr>
+                <tr>
+                    <td><strong>2</strong></td>
+                    <td>Detalhes</td>
+                    <td>Quando quer saber TUDO</td>
+                    <td>Inclui distância em cm e modos automáticos</td>
+                </tr>
+                <tr>
+                    <td><strong>3</strong></td>
+                    <td>Níveis</td>
+                    <td>Ver de longe rapidamente</td>
+                    <td>Barras gráficas visuais (fácil de ler sem número)</td>
+                </tr>
+                <tr>
+                    <td><strong>4</strong></td>
+                    <td>Diagnóstico</td>
+                    <td>Debug, manutenção, técnico</td>
+                    <td>RAM livre, dados offline, estados de sistema</td>
+                </tr>
+                <tr>
+                    <td><strong>5</strong></td>
+                    <td>Legenda</td>
+                    <td>Primeira vez usando, treinamento</td>
+                    <td>Explica todas as abreviações das outras telas</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box-warning">
+            <h4>🔄 NAVEGAÇÃO CÍCLICA:</h4>
+            <p>Toque curto no botão (pino 7) troca as telas em ciclo:</p>
+            <p style="text-align: center; font-size: 1.1em; margin: 15px 0;">
+                <strong>1 → 2 → 3 → 4 → 5 → 1 → 2 → ...</strong>
+            </p>
+            <p>Segurar o botão por 3 segundos = Entra no <strong>MODO PAREAMENTO</strong> (tela especial mostrando nome "Estufa_Inteligente" e senha "6767").</p>
+        </div>
+
+        <h3>13.4. Botão Táctil (Push Button)</h3>
+
+        <div class="box-info">
+            <h4>🔘 O QUE É?</h4>
+            <p>Um botão simples de 4 pinos (2 pares internamente conectados) que fecha um contato quando pressionado.</p>
+        </div>
+
+        <h4>Por que existe no projeto?</h4>
+        <ul>
+            <li><strong>Interação local:</strong> Controlar sem celular</li>
+            <li><strong>Toque curto:</strong> Troca tela do display (5 telas ciclando 1→2→3→4→5→1)</li>
+            <li><strong>Segurar 3s:</strong> Ativa modo pareamento Bluetooth (mostra senha no display)</li>
+            <li><strong>Simplicidade:</strong> Não precisa touchscreen complexo</li>
+        </ul>
+
+        <h4>Montagem com INPUT_PULLUP (sem resistor!):</h4>
+        <div class="code-block" style="background: #f8fafc; color: #334155;">
+Conexão super simples:
+  Botão terminal 1 → Pino 7
+  Botão terminal 2 → GND
+
+  Nada mais! Arduino faz pull-up interno.
+        </div>
+
+        <h3>13.4. Buzzer Ativo 5V</h3>
+
+        <div class="box-info">
+            <h4>🔊 O QUE É?</h4>
+            <p>Um buzzer com oscilador interno. Basta aplicar 5V que ele toca sozinho. Diferente do buzzer passivo que precisa de sinal PWM.</p>
+        </div>
+
+        <h4>Por que existe no projeto?</h4>
+        <ul>
+            <li><strong>Feedback sonoro:</strong> Confirma ações (bip ao conectar BT, ao receber comando)</li>
+            <li><strong>Alerta crítico:</strong> Bip repetido quando água acaba</li>
+            <li><strong>Inicialização:</strong> Bip ao ligar (sabe que Arduino iniciou)</li>
+        </ul>
+
+        <h4>Ativo vs Passivo:</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Característica</th>
+                    <th>Buzzer Ativo ✅</th>
+                    <th>Buzzer Passivo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Uso</td>
+                    <td>Liga com HIGH, desliga com LOW</td>
+                    <td>Precisa PWM (tone)</td>
+                </tr>
+                <tr>
+                    <td>Som</td>
+                    <td>Frequência fixa (~2kHz)</td>
+                    <td>Qualquer frequência</td>
+                </tr>
+                <tr>
+                    <td>Complexidade</td>
+                    <td>Muito fácil</td>
+                    <td>Mais complexo</td>
+                </tr>
+                <tr>
+                    <td>Preço</td>
+                    <td>~R$2-5</td>
+                    <td>~R$1-3</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box">
+            <h4>🎵 No nosso projeto: Usamos PWM mesmo com buzzer ativo!</h4>
+            <p>O código usa <code>tone()</code> para tocar frequências diferentes (1200Hz, 2000Hz, etc.). Isso funciona tanto com ativo quanto passivo, dando mais controle.</p>
+        </div>
+
+        <h2>14. ALIMENTAÇÃO E DISTRIBUIÇÃO DE ENERGIA</h2>
+
+        <h3>14.1. Por que Duas Fontes?</h3>
+
+        <div class="box-info">
+            <h4>⚡ O PROBLEMA: Diferentes Níveis de Tensão</h4>
+            <p>Arduino e sensores: 5V / Bomba e ventoinha: 12V</p>
+            <p><strong>Solução A:</strong> Duas fontes separadas (mais seguro)</p>
+            <p><strong>Solução B:</strong> Uma fonte 12V + regulador de tensão para 5V</p>
+        </div>
+
+        <h3>14.2. Opção A: Duas Fontes (Mais Simples)</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Fonte</th>
+                    <th>Tensão</th>
+                    <th>Corrente</th>
+                    <th>Alimenta</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Fonte 1</td>
+                    <td>5V</td>
+                    <td>3A</td>
+                    <td>Arduino Mega (via USB ou Vin), sensores, display, HC-05</td>
+                </tr>
+                <tr>
+                    <td>Fonte 2</td>
+                    <td>12V</td>
+                    <td>2A</td>
+                    <td>Bomba, ventoinha (via relés)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="box-warning">
+            <h4>⚠️ IMPORTANTE: GND Comum!</h4>
+            <p>As duas fontes PRECISAM ter o GND conectado junto! Senão o Arduino não consegue controlar os relés corretamente.</p>
+        </div>
+
+        <h3>14.3. Opção B: Uma Fonte 12V + Regulador LM7805</h3>
+
+        <div class="box">
+            <h4>Circuito com Regulador de Tensão:</h4>
+            <div class="code-block" style="background: #f8fafc; color: #334155;">
+Fonte 12V (+) ──┬──→ Bomba/Ventoinha (via relés)
+                │
+                ├──→ LM7805 IN
+                │    LM7805 OUT ──→ Arduino 5V
+                │    LM7805 GND ──┬→ GND comum
+                │                 │
+Fonte 12V (-)  ─┴─────────────────┘
+            </div>
+        </div>
+
+        <h4>Especificações do LM7805:</h4>
+        <ul>
+            <li><strong>Entrada:</strong> 7V a 35V (use 12V)</li>
+            <li><strong>Saída:</strong> 5V regulado</li>
+            <li><strong>Corrente máxima:</strong> 1A (suficiente para Arduino + periféricos)</li>
+            <li><strong>Precisa dissipador de calor!</strong> (12V→5V = 7V×1A = 7W de calor!)</li>
+            <li><strong>Capacitores:</strong> 100µF na entrada + 10µF na saída (estabiliza tensão)</li>
+        </ul>
+
+        <div class="box-warning">
+            <h4>🔥 CUIDADO: LM7805 Esquenta!</h4>
+            <p>Com 12V na entrada e 1A de consumo, o regulador dissipa ~7W de calor. PRECISA de dissipador de alumínio!</p>
+        </div>
+
+        <h3>14.4. Consumo Total do Sistema</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Componente</th>
+                    <th>Tensão</th>
+                    <th>Corrente</th>
+                    <th>Potência</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Arduino Mega 2560</td><td>5V</td><td>~200mA</td><td>1W</td></tr>
+                <tr><td>Display GLCD (backlight ON)</td><td>5V</td><td>~100mA</td><td>0.5W</td></tr>
+                <tr><td>HC-05 Bluetooth</td><td>5V</td><td>~40mA</td><td>0.2W</td></tr>
+                <tr><td>DHT11</td><td>5V</td><td>~3mA</td><td>0.015W</td></tr>
+                <tr><td>Sensor Solo</td><td>5V</td><td>~5mA</td><td>0.025W</td></tr>
+                <tr><td>HC-SR04</td><td>5V</td><td>~15mA</td><td>0.075W</td></tr>
+                <tr><td>Buzzer</td><td>5V</td><td>~30mA</td><td>0.15W</td></tr>
+                <tr><td>Módulo Relé (2 canais)</td><td>5V</td><td>~140mA</td><td>0.7W</td></tr>
+                <tr style="background: #fef3c7;"><td><strong>Subtotal 5V</strong></td><td></td><td><strong>~533mA</strong></td><td><strong>2.665W</strong></td></tr>
+                <tr><td>Bomba d'água</td><td>12V</td><td>~500mA</td><td>6W</td></tr>
+                <tr><td>Ventoinha/Cooler</td><td>12V</td><td>~200mA</td><td>2.4W</td></tr>
+                <tr style="background: #fef3c7;"><td><strong>Subtotal 12V</strong></td><td></td><td><strong>~700mA</strong></td><td><strong>8.4W</strong></td></tr>
+                <tr style="background: #dcfce7;"><td><strong>TOTAL SISTEMA</strong></td><td></td><td></td><td><strong>~11W</strong></td></tr>
+            </tbody>
+        </table>
+
+        <div class="box">
+            <h4>💡 Dimensionamento das Fontes:</h4>
+            <ul>
+                <li><strong>Fonte 5V:</strong> Precisa 533mA, use fonte de 2A ou 3A (margem de segurança)</li>
+                <li><strong>Fonte 12V:</strong> Precisa 700mA, use fonte de 2A (bomba e ventoinha não ligam juntas sempre)</li>
+                <li><strong>Consumo mensal:</strong> 11W × 24h × 30 dias = 7.92 kWh/mês (~R$6-8 de luz)</li>
+            </ul>
+        </div>
+
+        <h2>15. MÓDULO RELÉ - O INTERRUPTOR ELETRÔNICO</h2>
+
+        <div class="box-info">
+            <h4>🔌 O QUE É UM RELÉ?</h4>
+            <p>Um relé é um interruptor controlado eletronicamente. Permite que o Arduino (5V, baixa corrente) controle dispositivos de ALTA potência (12V, 220V, alta corrente).</p>
+        </div>
+
+        <h3>15.1. Como Funciona Internamente?</h3>
+
+        <ol>
+            <li><strong>Bobina eletromagnética:</strong> Quando recebe 5V, cria campo magnético</li>
+            <li><strong>Alavanca magnética:</strong> Campo magnético puxa a alavanca</li>
+            <li><strong>Contato fecha:</strong> Conecta COM com NO (Normally Open)</li>
+            <li><strong>Circuito de potência liga:</strong> 12V passa pela bomba/ventoinha</li>
+        </ol>
+
+        <h3>15.2. Terminais do Relé</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Terminal</th>
+                    <th>Nome</th>
+                    <th>Função</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>VCC</td>
+                    <td>Alimentação</td>
+                    <td>5V do Arduino (alimenta circuito do relé)</td>
+                </tr>
+                <tr>
+                    <td>GND</td>
+                    <td>Terra</td>
+                    <td>GND comum</td>
+                </tr>
+                <tr>
+                    <td>IN1, IN2</td>
+                    <td>Sinal</td>
+                    <td>Pinos 10 e 13 do Arduino (controla cada relé)</td>
+                </tr>
+                <tr>
+                    <td>COM</td>
+                    <td>Comum</td>
+                    <td>Fio que vai para a fonte de 12V</td>
+                </tr>
+                <tr>
+                    <td>NO</td>
+                    <td>Normalmente Aberto</td>
+                    <td>Fio que vai para bomba/ventoinha</td>
+                </tr>
+                <tr>
+                    <td>NC</td>
+                    <td>Normalmente Fechado</td>
+                    <td>Não usado no projeto</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>15.3. Especificações Típicas (Módulo 2 Canais):</h3>
+
+        <ul>
+            <li><strong>Tensão bobina:</strong> 5V DC</li>
+            <li><strong>Corrente bobina:</strong> ~70mA por relé</li>
+            <li><strong>Tensão contato:</strong> Até 250V AC ou 30V DC</li>
+            <li><strong>Corrente contato:</strong> Até 10A (nosso projeto usa ~1A)</li>
+            <li><strong>Isolamento ótico:</strong> Sim (protege Arduino de picos)</li>
+            <li><strong>LED indicador:</strong> Acende quando relé ativa</li>
+        </ul>
+
+        <div class="box-warning">
+            <h4>⚠️ NUNCA USE RELÉ COM 220V SEM CONHECIMENTO!</h4>
+            <p>Nosso projeto usa 12V DC (seguro). Se quiser controlar 110V/220V AC (bomba grande, ventilador de teto), CONTRATE UM ELETRICISTA. Risco de choque fatal!</p>
+        </div>
+
+        <h2>16. CHECKLIST FINAL DE COMPONENTES</h2>
+
+        <div class="box">
+            <h4>✅ Antes de Comprar/Montar, Verifique:</h4>
+
+            <h4 style="margin-top: 15px;">Sensores:</h4>
+            <ul>
+                <li>☐ DHT11 com resistor pull-up 10kΩ</li>
+                <li>☐ Sensor capacitivo de solo (não resistivo!)</li>
+                <li>☐ HC-SR04 ultrassônico</li>
+            </ul>
+
+            <h4 style="margin-top: 15px;">Atuadores:</h4>
+            <ul>
+                <li>☐ Bomba d'água 12V submersa (ou 5V se pequena)</li>
+                <li>☐ Ventoinha/cooler 12V</li>
+                <li>☐ Buzzer ativo 5V</li>
+            </ul>
+
+            <h4 style="margin-top: 15px;">Interface:</h4>
+            <ul>
+                <li>☐ Display GLCD 128x64 JHD12864E (ST7920)</li>
+                <li>☐ Módulo Bluetooth HC-05 (não HC-06!)</li>
+                <li>☐ Botão táctil 4 pinos</li>
+            </ul>
+
+            <h4 style="margin-top: 15px;">Controle:</h4>
+            <ul>
+                <li>☐ Módulo relé 5V de 2 canais (isolamento ótico)</li>
+            </ul>
+
+            <h4 style="margin-top: 15px;">Alimentação:</h4>
+            <ul>
+                <li>☐ Fonte 5V 3A (USB ou adaptador)</li>
+                <li>☐ Fonte 12V 2A</li>
+                <li>☐ OU: Fonte 12V 2A + Regulador LM7805 + dissipador</li>
+                <li>☐ Capacitores 100µF e 10µF</li>
+            </ul>
+
+            <h4 style="margin-top: 15px;">Componentes Passivos:</h4>
+            <ul>
+                <li>☐ Resistor 10kΩ (pull-up DHT11)</li>
+                <li>☐ Resistor 1kΩ (divisor tensão HC-05)</li>
+                <li>☐ Resistor 2kΩ (divisor tensão HC-05)</li>
+                <li>☐ Potenciômetro 10kΩ (contraste GLCD)</li>
+            </ul>
+
+            <h4 style="margin-top: 15px;">Estrutura:</h4>
+            <ul>
+                <li>☐ Arduino Mega 2560 (original ou compatível)</li>
+                <li>☐ Protoboard 830 pontos (1 ou 2)</li>
+                <li>☐ Jumpers macho-macho (~30 unidades)</li>
+                <li>☐ Jumpers macho-fêmea (~20 unidades)</li>
+                <li>☐ Cabo USB tipo A-B (para programar Arduino)</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><strong>AgroLink - Estufa Inteligente</strong> | Guia de Apresentação | Parte 3 de 5</p>
+            <p>Desenvolvido por: Tulio e Equipe | Data: 06/12/2026</p>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PARTE 4: APLICATIVO ANDROID E INTEGRAÇÃO      -->
+        <!-- ============================================== -->
+
+        <div style="page-break-before: always; margin-top: 60px;"></div>
+
+        <span class="parte-numero">PARTE 4 - APLICATIVO ANDROID E INTEGRAÇÃO DO SISTEMA</span>
+
+        <div class="box-important">
+            <h4>📱 OBJETIVO: Entender como o App conversa com o Arduino</h4>
+            <p>Agora vamos ver como TUDO se conecta: Arduino → Bluetooth → Celular → Interface bonita que você vê.</p>
+        </div>
+
+        <h2>17. VISÃO GERAL DO APLICATIVO AGROLINK</h2>
+
+        <div class="box">
+            <h4>🎯 O Que é o App AgroLink?</h4>
+            <p>É um aplicativo Android desenvolvido com tecnologias web (HTML, CSS, JavaScript) empacotado como APK. Funciona como uma "interface remota" para controlar e monitorar a estufa via Bluetooth.</p>
+        </div>
+
+        <h3>17.1. Tecnologias Usadas</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Tecnologia</th>
+                    <th>O Que Faz?</th>
+                    <th>Por Que Usamos?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>HTML5</strong></td>
+                    <td>Estrutura da interface</td>
+                    <td>Linguagem base para apps web/híbridos</td>
+                </tr>
+                <tr>
+                    <td><strong>CSS3</strong></td>
+                    <td>Visual bonito e responsivo</td>
+                    <td>Design moderno, animações, cores</td>
+                </tr>
+                <tr>
+                    <td><strong>JavaScript</strong></td>
+                    <td>Lógica do app e comunicação</td>
+                    <td>Controla tudo: recebe dados, envia comandos, gráficos</td>
+                </tr>
+                <tr>
+                    <td><strong>Android WebView</strong></td>
+                    <td>Navegador embutido no app</td>
+                    <td>Roda HTML/CSS/JS dentro do Android</td>
+                </tr>
+                <tr>
+                    <td><strong>Bridge JavaScript</strong></td>
+                    <td>Liga JS com código nativo Android</td>
+                    <td>Permite JS acessar Bluetooth nativo</td>
+                </tr>
+                <tr>
+                    <td><strong>IndexedDB</strong></td>
+                    <td>Banco de dados local no celular</td>
+                    <td>Salva histórico de leituras (até 90 dias)</td>
+                </tr>
+                <tr>
+                    <td><strong>Canvas API</strong></td>
+                    <td>Desenha gráficos</td>
+                    <td>Gráficos de temperatura, umidade, solo (24h e 30 dias)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>17.2. Arquitetura do Sistema Completo</h3>
+
+        <div class="box">
+            <pre style="font-family: monospace; font-size: 0.8em; line-height: 1.4; background: #f8fafc; padding: 15px; border-radius: 5px; overflow-x: auto;">
+┌─────────────────────────────────────────────────────────────────┐
+│                    ESTUFA FÍSICA (Hardware)                     │
+│                                                                 │
+│  Sensores ──→ Arduino Mega 2560 ──→ Atuadores                  │
+│  (DHT11,         (Código C++)        (Bomba, Ventoinha)        │
+│   Solo,                                                         │
+│   HC-SR04)        Display GLCD                                  │
+│                   (Visualização Local)                          │
+│                                                                 │
+│                        ↕ Bluetooth HC-05                        │
+└─────────────────────────────────────────────────────────────────┘
+                             ↕
+                     (Serial SPP 9600 baud)
+                             ↕
+┌─────────────────────────────────────────────────────────────────┐
+│                   CELULAR ANDROID (App)                         │
+│                                                                 │
+│  ┌────────────────────────────────────────────────────┐        │
+│  │          Interface HTML/CSS/JavaScript             │        │
+│  │                                                     │        │
+│  │  • Painel de controle visual                       │        │
+│  │  • Cards de sensores animados                      │        │
+│  │  • Botões de controle (bomba, ventoinha)          │        │
+│  │  • Gráficos históricos (Canvas)                    │        │
+│  │  • Notificações inteligentes                       │        │
+│  │                                                     │        │
+│  └────────────────────────────────────────────────────┘        │
+│                        ↕                                        │
+│            JavaScript Bridge (AndroidBluetooth)                │
+│                        ↕                                        │
+│      Código Nativo Android (MainActivity.java)                 │
+│      • BluetoothAdapter                                        │
+│      • BluetoothSocket (conexão serial)                        │
+│      • Leitura/escrita de dados                                │
+│                                                                 │
+│  IndexedDB (AgroLink_IoT_DB)                                   │
+│  • Tabela: telemetry_logs                                      │
+│  • Armazena: temperatura, umidade, solo, água                  │
+│  • Retenção: 90 dias                                           │
+└─────────────────────────────────────────────────────────────────┘
+            </pre>
+        </div>
+
+        <h2>18. FLUXO DE COMUNICAÇÃO BLUETOOTH</h2>
+
+        <h3>18.1. Como o App se Conecta ao Arduino?</h3>
+
+        <div class="box-info">
+            <h4>🔵 Passo a Passo da Conexão:</h4>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Passo</th>
+                    <th>O Que Acontece</th>
+                    <th>Onde?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Pareamento</strong></td>
+                    <td>Usuário pareia módulo HC-05 nas Configurações do Android (nome: "Estufa_Inteligente", senha: 6767)</td>
+                    <td>Android nativo</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Abrir App</strong></td>
+                    <td>App carrega interface HTML e lista dispositivos Bluetooth pareados</td>
+                    <td>WebView + JS</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Selecionar Estufa</strong></td>
+                    <td>Usuário clica em "Conectar Estufa" e escolhe "Estufa_Inteligente" da lista</td>
+                    <td>JavaScript UI</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Conectar Socket</strong></td>
+                    <td>MainActivity.java cria BluetoothSocket e conecta ao endereço MAC do HC-05</td>
+                    <td>Android nativo</td>
+                </tr>
+                <tr>
+                    <td><strong>5. Abrir Stream</strong></td>
+                    <td>Abre InputStream (recebe) e OutputStream (envia) no socket serial</td>
+                    <td>Android nativo</td>
+                </tr>
+                <tr>
+                    <td><strong>6. Handshake</strong></td>
+                    <td>Arduino detecta conexão (pino STATE HIGH) e envia telemetria inicial</td>
+                    <td>Arduino</td>
+                </tr>
+                <tr>
+                    <td><strong>7. Loop Contínuo</strong></td>
+                    <td>Arduino envia JSON a cada 1.5s, app recebe e atualiza interface</td>
+                    <td>Ambos</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>18.2. Formato dos Dados (Protocolo JSON)</h3>
+
+        <h4>Telemetria Arduino → App (a cada 1.5 segundos):</h4>
+        <div class="code-block">
+{
+  "temp": 25.4,              // Temperatura em °C
+  "umidade_ar": 68,          // Umidade do ar em %
+  "umidade_solo": 72,        // Umidade do solo em %
+  "nivel_agua": 85,          // Nível de água em %
+  "status_agua": "OK",       // "OK" ou "BAIXO"
+  "falta_agua": 0,           // 0=OK, 1=Crítico
+  "dist_cm": 7,              // Distância até água em cm
+  "bomba": 0,                // 0=OFF, 1=ON
+  "ventoinha": 0,            // 0=OFF, 1=ON
+  "auto_bomba": 1,           // 0=Manual, 1=Automático
+  "auto_ventoinha": 1,       // 0=Manual, 1=Automático
+  "bt_online": 1             // Sempre 1 (confirmação)
+}
+        </div>
+
+        <h4>Comandos App → Arduino (quando usuário clica em botão):</h4>
+        <div class="code-block">
+// Ligar/desligar bomba
+"B1\n"  // Liga bomba
+"B0\n"  // Desliga bomba
+
+// Ligar/desligar ventoinha
+"V1\n"  // Liga ventoinha
+"V0\n"  // Desliga ventoinha
+
+// Modos automáticos
+"A1\n"  // Ativa auto bomba
+"A0\n"  // Desativa auto bomba
+"C1\n"  // Ativa auto ventoinha
+"C0\n"  // Desativa auto ventoinha
+
+// Outros comandos
+"S\n"   // Solicita sincronização offline
+"T\n"   // Solicita telemetria imediata
+"L\n"   // Alterna tela do display GLCD
+        </div>
+
+        <h3>18.3. Sincronização de Dados Offline (Estilo Smartwatch)</h3>
+
+        <div class="box">
+            <h4>💾 O Que é Sincronização Offline?</h4>
+            <p>Quando o celular está longe, o Arduino continua funcionando e GRAVA os dados na RAM interna a cada 5 minutos. Quando o Bluetooth reconecta, o Arduino "despeja" tudo de uma vez para o app.</p>
+        </div>
+
+        <h4>Fluxo de Sincronização:</h4>
+
+        <ol>
+            <li><strong>Bluetooth desconecta:</strong> Arduino detecta (pino STATE = LOW) e começa a gravar na RAM</li>
+            <li><strong>Buffer circular de 200 registros:</strong> Cada registro = 6 bytes (temp, umidades, estados)</li>
+            <li><strong>Bluetooth reconecta:</strong> Arduino detecta (STATE = HIGH) e verifica: "Tenho 48 leituras guardadas"</li>
+            <li><strong>Inicia sincronização:</strong> Envia <code>{"sync_start": 48}</code></li>
+            <li><strong>Envia cada item:</strong> <code>{"sync_item": {t_offset: 300, temp: 24.5, ...}}</code> (t_offset = segundos atrás)</li>
+            <li><strong>Finaliza:</strong> <code>{"sync_end": true, "count": 48}</code></li>
+            <li><strong>App processa:</strong> Calcula timestamp real de cada leitura e salva no IndexedDB</li>
+            <li><strong>Gráfico atualiza:</strong> Mostra as leituras offline preenchendo os "buracos"</li>
+        </ol>
+
+        <div class="code-block">
+// Exemplo de item sincronizado:
+{
+  "sync_item": {
+    "t_offset": 300,        // 300s atrás (5 minutos)
+    "temp": 24.5,
+    "umidade_ar": 67,
+    "umidade_solo": 71,
+    "nivel_agua": 84,
+    "bomba": 0,
+    "ventoinha": 0,
+    "falta_agua": 0
+  }
+}
+
+// App calcula timestamp real:
+// timestamp_real = Date.now() - (300 * 1000)
+        </div>
+
+        <h2>19. INTERFACE DO APLICATIVO (TELAS E FUNCIONALIDADES)</h2>
+
+        <h3>19.1. Tela Principal - Gerenciador de Estufas</h3>
+
+        <div class="box-info">
+            <h4>🏠 Inspirado no Smart Life / Alexa</h4>
+            <p>Interface tipo "home" com cards de cada estufa cadastrada. Suporta múltiplas estufas!</p>
+        </div>
+
+        <h4>Elementos da Tela:</h4>
+        <ul>
+            <li><strong>Header:</strong> Logo AgroLink + botão tutorial + notificações + adicionar estufa (+)</li>
+            <li><strong>Banner "Minhas Estufas":</strong> Contador de estufas online</li>
+            <li><strong>Grid de Cards:</strong> Cada estufa tem:
+                <ul>
+                    <li>Ícone de estufa (genérico)</li>
+                    <li>Nome personalizado</li>
+                    <li>Status online/offline (bolinha verde/cinza)</li>
+                    <li>Resumo: temperatura, solo, água</li>
+                    <li>Botão "⋮" para opções (editar, excluir)</li>
+                </ul>
+            </li>
+            <li><strong>Interação:</strong> Toque = abre detalhe / Segurar (long press) = abre menu de opções</li>
+        </ul>
+
+        <h3>19.2. Tela de Detalhes - Painel de Controle da Estufa</h3>
+
+        <div class="box">
+            <h4>📊 Visão Completa de Uma Estufa</h4>
+            <p>Tela cheia com todos os dados em tempo real + controles manuais.</p>
+        </div>
+
+        <h4>Seções da Tela:</h4>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Seção</th>
+                    <th>O Que Mostra</th>
+                    <th>Interação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Barra Superior</strong></td>
+                    <td>Nome da estufa + status Bluetooth (conectado/desconectado) + botão voltar</td>
+                    <td>Voltar para lista</td>
+                </tr>
+                <tr>
+                    <td><strong>Card Bluetooth</strong></td>
+                    <td>Status da conexão + botão "Conectar/Desconectar" + botão sincronizar</td>
+                    <td>Gerenciar conexão</td>
+                </tr>
+                <tr>
+                    <td><strong>Solo & Irrigação</strong></td>
+                    <td>Card de umidade do solo (com barra visual 0-100%) + Bloco interativo da bomba (animação de água saindo) + chave automático</td>
+                    <td>Toque no card solo = gráfico histórico / Toque na bomba = liga/desliga manual / Chave = ativa/desativa automático</td>
+                </tr>
+                <tr>
+                    <td><strong>Clima & Ventilação</strong></td>
+                    <td>Cards de temperatura e umidade do ar lado a lado + Bloco da ventoinha (animação girando) + chave automático</td>
+                    <td>Toque nos cards = gráfico / Toque na ventoinha = liga/desliga / Chave = automático</td>
+                </tr>
+                <tr>
+                    <td><strong>Reservatório</strong></td>
+                    <td>Nível de água em % + distância em cm + tanque visual animado + status (OK/CRÍTICO)</td>
+                    <td>Visual apenas</td>
+                </tr>
+                <tr>
+                    <td><strong>Banner de Sincronização</strong></td>
+                    <td>Aparece APENAS quando está recebendo lote offline (spinner + "Sincronizando X de Y leituras...")</td>
+                    <td>Informativo</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>19.3. Modal de Gráficos Históricos</h3>
+
+        <div class="box-info">
+            <h4>📈 Gráficos Profissionais com Canvas</h4>
+            <p>Quando você clica em um card de sensor, abre um modal fullscreen com gráfico histórico interativo.</p>
+        </div>
+
+        <h4>Funcionalidades do Gráfico:</h4>
+
+        <ul>
+            <li><strong>Filtros de tempo:</strong>
+                <ul>
+                    <li>"Dia" → Últimas 24 horas (escala de 3 em 3 horas)</li>
+                    <li>"Mês" → Últimos 30 dias (agregação diária com médias)</li>
+                </ul>
+            </li>
+            <li><strong>Valor atual grande:</strong> Mostra última leitura em destaque</li>
+            <li><strong>Estatísticas:</strong> Mínima, Média, Máxima do período + Faixa Ideal agronômica</li>
+            <li><strong>Faixa ideal visual:</strong> Sombreamento verde mostrando zona ideal (ex: solo 60%-80%)</li>
+            <li><strong>Detecção de períodos offline:</strong> Lacunas no gráfico (sem inventar dados falsos!)</li>
+            <li><strong>Tooltip interativo:</strong> Arraste o dedo sobre a linha para ver valor exato de cada ponto</li>
+            <li><strong>Tempo real:</strong> Gráfico atualiza automaticamente a cada nova leitura</li>
+            <li><strong>Badge "Tempo Real":</strong> Pulsando quando conectado</li>
+        </ul>
+
+        <h4>Faixas Ideais Agronômicas (mostradas no gráfico):</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>Métrica</th>
+                    <th>Faixa Ideal</th>
+                    <th>Cor no Gráfico</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Umidade do Solo</td><td>60% a 80%</td><td>Verde claro</td></tr>
+                <tr><td>Temperatura</td><td>20°C a 30°C</td><td>Verde claro</td></tr>
+                <tr><td>Umidade do Ar</td><td>60% a 80%</td><td>Verde claro</td></tr>
+            </tbody>
+        </table>
+
+        <h3>19.4. Sistema de Notificações Inteligentes</h3>
+
+        <div class="box">
+            <h4>🔔 Alertas Automáticos Baseados em Regras</h4>
+            <p>O app monitora os dados e cria alertas quando algo precisa de atenção.</p>
+        </div>
+
+        <h4>Tipos de Notificações:</h4>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Evento</th>
+                    <th>Condição</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>🌱 Solo Seco Crítico</td>
+                    <td>Umidade solo &lt; 40% e bomba ligou</td>
+                    <td>Notificação no app + badge vermelho</td>
+                </tr>
+                <tr>
+                    <td>💧 Água Crítica</td>
+                    <td>Nível água ≤ 15%</td>
+                    <td>Alerta vermelho + push nativo Android (se implementado)</td>
+                </tr>
+                <tr>
+                    <td>🌡️ Temperatura Excessiva</td>
+                    <td>Temp &gt; 30°C</td>
+                    <td>Aviso amarelo + sugestão de ligar ventoinha</td>
+                </tr>
+                <tr>
+                    <td>🔵 Bluetooth Desconectado</td>
+                    <td>Conexão perdida involuntariamente</td>
+                    <td>Aviso + "Dados sendo gravados offline"</td>
+                </tr>
+                <tr>
+                    <td>⚠️ Falha na Bomba</td>
+                    <td>Tentativa de ligar bomba sem água</td>
+                    <td>Alerta vermelho + "Reservatório vazio!"</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>Gaveta de Notificações:</h4>
+        <ul>
+            <li>Clique no ícone de sino → Abre drawer lateral</li>
+            <li>Lista todas as notificações com timestamp</li>
+            <li>Badge numérico mostra quantas não lidas</li>
+            <li>Botão "Limpar Avisos" para resetar</li>
+        </ul>
+
+        <h2>20. BANCO DE DADOS LOCAL (IndexedDB)</h2>
+
+        <div class="box-info">
+            <h4>💾 Por Que Banco de Dados Local?</h4>
+            <p>O app NÃO usa internet ou servidor remoto. Tudo fica salvo NO CELULAR usando IndexedDB (banco de dados do navegador).</p>
+        </div>
+
+        <h3>20.1. Estrutura do Banco</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Descrição</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>id</td><td>auto-increment</td><td>Chave primária única</td></tr>
+                <tr><td>greenhouse_id</td><td>string</td><td>ID da estufa (ex: "estufa_01")</td></tr>
+                <tr><td>timestamp</td><td>number</td><td>Momento da leitura (ms desde 1970)</td></tr>
+                <tr><td>temp</td><td>float</td><td>Temperatura em °C</td></tr>
+                <tr><td>hum</td><td>integer</td><td>Umidade do ar em %</td></tr>
+                <tr><td>soil</td><td>integer</td><td>Umidade do solo em %</td></tr>
+                <tr><td>water</td><td>integer</td><td>Nível de água em %</td></tr>
+            </tbody>
+        </table>
+
+        <h3>20.2. Índices para Performance</h3>
+
+        <ul>
+            <li><strong>greenhouse_id:</strong> Buscar todas as leituras de uma estufa</li>
+            <li><strong>timestamp:</strong> Buscar leituras em um período de tempo</li>
+            <li><strong>gh_time (composto):</strong> Combinação dos dois para queries rápidas</li>
+        </ul>
+
+        <h3>20.3. Retenção e Limpeza Automática</h3>
+
+        <ul>
+            <li><strong>Retenção:</strong> 90 dias (após isso, dados são deletados automaticamente)</li>
+            <li><strong>Limpeza:</strong> Roda a cada inicialização do app</li>
+            <li><strong>Vantagem:</strong> Não enche memória do celular infinitamente</li>
+            <li><strong>Desvantagem:</strong> Se desinstalar app, perde histórico (não tem backup na nuvem)</li>
+        </ul>
+
+        <h3>20.4. Resiliência (Fallback para LocalStorage)</h3>
+
+        <div class="box-warning">
+            <h4>🛡️ Segurança Contra Falhas:</h4>
+            <p>Se IndexedDB falhar (raro, mas pode acontecer em Android antigo), o app:</p>
+            <ol>
+                <li>Detecta falha</li>
+                <li>Ativa modo de resiliência</li>
+                <li>Salva últimas 500 leituras no LocalStorage (mais simples, mas menor capacidade)</li>
+                <li>Funcionalidade básica continua funcionando</li>
+            </ol>
+        </div>
+
+        <h2>21. RESUMO: COMO TUDO FUNCIONA JUNTO</h2>
+
+        <div class="box">
+            <h4>🔄 CICLO COMPLETO DE FUNCIONAMENTO:</h4>
+        </div>
+
+        <h3>Cenário 1: Usuário Abre o App e Conecta</h3>
+
+        <ol>
+            <li><strong>Usuário abre app AgroLink</strong> → Carrega interface HTML</li>
+            <li><strong>Clica em card da estufa</strong> → Abre tela de detalhes</li>
+            <li><strong>Clica "Conectar Estufa"</strong> → JavaScript chama AndroidBluetooth.connect()</li>
+            <li><strong>Android nativo conecta via Bluetooth</strong> → Socket serial estabelecido</li>
+            <li><strong>Arduino detecta conexão</strong> → Pino STATE vai para HIGH</li>
+            <li><strong>Arduino toca 2 bips</strong> → Confirmação sonora</li>
+            <li><strong>Arduino envia telemetria</strong> → JSON com todos os dados</li>
+            <li><strong>App recebe via onBluetoothDataReceived()</strong> → Parseia JSON</li>
+            <li><strong>Interface atualiza</strong> → Valores aparecem nos cards, gráficos, animações</li>
+            <li><strong>Loop contínuo</strong> → A cada 1.5s Arduino envia, app atualiza</li>
+        </ol>
+
+        <h3>Cenário 2: Usuário Clica para Ligar a Bomba</h3>
+
+        <ol>
+            <li><strong>Usuário toca no bloco da bomba</strong> → Evento de clique no JavaScript</li>
+            <li><strong>JavaScript verifica trava de segurança</strong> → Tem água? (nivel_agua &gt; 15%)</li>
+            <li><strong>Se OK, envia comando</strong> → <code>AndroidBluetooth.send("B1\n")</code></li>
+            <li><strong>Android nativo escreve no socket</strong> → Envia bytes via Bluetooth</li>
+            <li><strong>Arduino recebe "B1"</strong> → Parser identifica comando</li>
+            <li><strong>Arduino executa setBomba(true)</strong> → Pino 10 vai para LOW (Active LOW)</li>
+            <li><strong>Relé fecha contato</strong> → Bomba recebe 12V e liga</li>
+            <li><strong>Arduino envia ACK</strong> → <code>{"ack":"bomba", "estado":1, "status":"ok"}</code></li>
+            <li><strong>App recebe confirmação</strong> → Remove animação "piscando", mostra bomba LIGADA</li>
+            <li><strong>Interface atualiza</strong> → Animação de água saindo da torneira começa</li>
+        </ol>
+
+        <h3>Cenário 3: Celular Sai de Alcance (Offline)</h3>
+
+        <ol>
+            <li><strong>Usuário sai com celular</strong> → Bluetooth perde sinal</li>
+            <li><strong>Arduino detecta desconexão</strong> → Pino STATE vai para LOW</li>
+            <li><strong>Arduino toca 1 bip longo</strong> → Confirmação de desconexão</li>
+            <li><strong>Arduino inicia modo offline</strong> → Para de enviar telemetria</li>
+            <li><strong>A cada 5 minutos</strong> → Salva uma "foto" dos dados na RAM (buffer circular 200 registros)</li>
+            <li><strong>Estufa continua funcionando</strong> → Bomba e ventoinha automáticas ainda funcionam</li>
+            <li><strong>Display GLCD mostra "BT: Offline"</strong> → Usuário vê no display local</li>
+        </ol>
+
+        <h3>Cenário 4: Celular Volta e Sincroniza</h3>
+
+        <ol>
+            <li><strong>Usuário volta com celular</strong> → Bluetooth reconecta automaticamente</li>
+            <li><strong>Arduino detecta reconexão</strong> → STATE HIGH, toca 2 bips</li>
+            <li><strong>Arduino verifica buffer offline</strong> → "Tenho 36 leituras guardadas!"</li>
+            <li><strong>Inicia sincronização</strong> → Envia <code>{"sync_start": 36}</code></li>
+            <li><strong>App mostra banner</strong> → "Sincronizando dados offline... 0 de 36"</li>
+            <li><strong>Arduino envia cada item</strong> → 36 pacotes JSON a 5ms de intervalo (180ms total)</li>
+            <li><strong>App processa em tempo real</strong> → Calcula timestamp, salva no IndexedDB</li>
+            <li><strong>Arduino finaliza</strong> → <code>{"sync_end": true, "count": 36}</code></li>
+            <li><strong>App fecha banner</strong> → "Sincronização concluída! 36 leituras recuperadas"</li>
+            <li><strong>Gráficos atualizam</strong> → "Buracos" são preenchidos com dados offline</li>
+        </ol>
+
+        <h2>22. VANTAGENS E LIMITAÇÕES DO SISTEMA</h2>
+
+        <h3>22.1. Vantagens ✅</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Vantagem</th>
+                    <th>Por Quê?</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Funciona offline</td><td>Não precisa de internet ou Wi-Fi, Bluetooth é local</td></tr>
+                <tr><td>Baixo custo</td><td>HC-05 custa R$25-35, sem mensalidade de servidor/nuvem</td></tr>
+                <tr><td>Tempo real</td><td>Dados a cada 1.5s, controle instantâneo</td></tr>
+                <tr><td>Privacidade</td><td>Dados ficam APENAS no celular, nada vai para internet</td></tr>
+                <tr><td>Autonomia</td><td>Estufa funciona sozinha sem celular conectado</td></tr>
+                <tr><td>Log offline</td><td>Não perde dados quando celular está longe</td></tr>
+                <tr><td>Display local</td><td>Vê status sem precisar do celular</td></tr>
+                <tr><td>Escalável</td><td>App suporta múltiplas estufas</td></tr>
+                <tr><td>Interface bonita</td><td>Visual moderno tipo Smart Life/Alexa</td></tr>
+                <tr><td>Gráficos profissionais</td><td>Histórico de até 90 dias com estatísticas</td></tr>
+            </tbody>
+        </table>
+
+        <h3>22.2. Limitações ⚠️</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Limitação</th>
+                    <th>Impacto</th>
+                    <th>Possível Solução Futura</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Alcance 10m</td>
+                    <td>Celular precisa estar perto</td>
+                    <td>Adicionar Wi-Fi/MQTT ou LoRa para longa distância</td>
+                </tr>
+                <tr>
+                    <td>Apenas Android</td>
+                    <td>iPhone não funciona</td>
+                    <td>Criar versão iOS ou usar Wi-Fi (funciona em qualquer celular)</td>
+                </tr>
+                <tr>
+                    <td>Log offline limitado</td>
+                    <td>Apenas 200 registros na RAM (desliga = perde)</td>
+                    <td>Adicionar cartão SD no Arduino</td>
+                </tr>
+                <tr>
+                    <td>Sem backup nuvem</td>
+                    <td>Desinstala app = perde histórico</td>
+                    <td>Adicionar sincronização opcional com Google Drive/Firebase</td>
+                </tr>
+                <tr>
+                    <td>Conexão instável</td>
+                    <td>Paredes grossas, interferência 2.4GHz</td>
+                    <td>Usar Bluetooth 5.0 (maior alcance) ou Wi-Fi</td>
+                </tr>
+                <tr>
+                    <td>Mono-usuário</td>
+                    <td>Apenas 1 celular conecta por vez</td>
+                    <td>Adicionar servidor central com multi-usuário</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <p><strong>AgroLink - Estufa Inteligente</strong> | Guia de Apresentação | Parte 4 de 5</p>
+            <p>Desenvolvido por: Tulio e Equipe | Data: 06/12/2026</p>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- PARTE 5: RESUMO PARA APRESENTAÇÃO             -->
+        <!-- ============================================== -->
+
+        <div style="page-break-before: always; margin-top: 60px;"></div>
+
+        <span class="parte-numero">PARTE 5 - RESUMO RÁPIDO PARA APRESENTAÇÃO (COLE NO BOLSO!)</span>
+
+        <div class="box-important">
+            <h4>🎤 OBJETIVO: Respostas Prontas para a Apresentação</h4>
+            <p>Use esta parte para responder QUALQUER pergunta rapidamente. Leia antes da apresentação e tenha como "cola"!</p>
+        </div>
+
+        <h2>23. ELEVATOR PITCH (30 SEGUNDOS)</h2>
+
+        <div class="box" style="background: #dcfce7; border-left: 4px solid #10b981;">
+            <p style="font-size: 1.1em; line-height: 1.8;">
+                <strong>"AgroLink é uma estufa inteligente que se cuida sozinha."</strong><br><br>
+
+                Ela monitora temperatura, umidade do ar e do solo, e nível de água em tempo real. Quando o solo seca, a bomba rega automaticamente. Quando esquenta, a ventoinha liga. Tudo isso SEM precisar de internet — funciona via Bluetooth com um app Android.<br><br>
+
+                Você pode controlar tudo pelo celular (a até 10 metros) OU deixar no automático. Se você sair de casa, a estufa continua funcionando sozinha e guarda os dados na memória. Quando você voltar, sincroniza tudo automaticamente.<br><br>
+
+                <strong>É agricultura de precisão ao alcance de qualquer pessoa.</strong>
+            </p>
+        </div>
+
+        <h2>24. PERGUNTAS FREQUENTES (RESPOSTAS PRONTAS)</h2>
+
+        <h3>24.1. Sobre o Projeto em Geral</h3>
+
+        <div class="box-info">
+            <h4>❓ Por que criar uma estufa inteligente?</h4>
+            <p><strong>Resposta:</strong> Porque plantar em casa é difícil — você esquece de regar, não sabe se está muito quente, não controla a umidade. Nossa estufa resolve tudo isso automaticamente. É como ter um "jardineiro robô" 24 horas cuidando das plantas pra você.</p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Qual o diferencial do AgroLink?</h4>
+            <p><strong>Resposta:</strong> <strong>Três coisas:</strong></p>
+            <ol>
+                <li><strong>Funciona offline:</strong> Não precisa de Wi-Fi ou internet (barato e funciona em qualquer lugar)</li>
+                <li><strong>Log offline inteligente:</strong> Guarda dados na memória quando você está longe e sincroniza depois (tipo smartwatch)</li>
+                <li><strong>Interface linda:</strong> App visual moderno com gráficos profissionais (não é só texto no terminal)</li>
+            </ol>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Quanto custa montar uma?</h4>
+            <p><strong>Resposta:</strong> Aproximadamente <strong>R$ 350 a R$ 500</strong> (componentes novos). Detalhe:</p>
+            <ul>
+                <li>Arduino Mega 2560: R$ 80-120</li>
+                <li>Sensores (DHT11, solo, ultrassom): R$ 50-80</li>
+                <li>Display GLCD 128x64: R$ 60-80</li>
+                <li>Bluetooth HC-05: R$ 25-35</li>
+                <li>Bomba + ventoinha + relés: R$ 60-100</li>
+                <li>Fontes + componentes passivos: R$ 40-60</li>
+                <li>Estrutura (protoboard, fios, etc.): R$ 35-50</li>
+            </ul>
+            <p><em>Consumo de energia: ~11W = R$6-8/mês de luz</em></p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Dá para usar em estufa comercial grande?</h4>
+            <p><strong>Resposta:</strong> Dá! Mas precisa de adaptações:</p>
+            <ul>
+                <li>Bomba e ventoinha maiores (ex: 220V com relés apropriados)</li>
+                <li>Múltiplos sensores de solo (estufa grande tem solo heterogêneo)</li>
+                <li>Troca Bluetooth por Wi-Fi ou LoRa (alcance maior)</li>
+                <li>Adiciona bateria backup (estufa comercial não pode parar)</li>
+            </ul>
+            <p><em>Nosso protótipo é para estufa doméstica/didática (até 5m²).</em></p>
+        </div>
+
+        <h3>24.2. Sobre o Arduino e Hardware</h3>
+
+        <div class="box-info">
+            <h4>❓ Por que Arduino Mega 2560 e não Uno?</h4>
+            <p><strong>Resposta:</strong></p>
+            <ul>
+                <li><strong>Mais RAM:</strong> 8 KB vs 2 KB (Uno) → guardamos 200 leituras offline vs 20</li>
+                <li><strong>Mais pinos:</strong> 54 digitais vs 14 → conseguimos conectar display GLCD (11 pinos) + sensores + atuadores</li>
+                <li><strong>4 portas seriais:</strong> Serial1 para Bluetooth, Serial0 para USB (debug simultâneo)</li>
+            </ul>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Por que Bluetooth e não Wi-Fi?</h4>
+            <p><strong>Resposta:</strong></p>
+            <ul>
+                <li><strong>Mais barato:</strong> HC-05 custa R$25, ESP8266 (Wi-Fi) custa R$30+ e precisa internet</li>
+                <li><strong>Mais simples:</strong> Bluetooth pareia direto, Wi-Fi precisa configurar rede/senha</li>
+                <li><strong>Privacidade:</strong> Dados ficam SÓ no celular, não vão para internet</li>
+                <li><strong>Funciona em qualquer lugar:</strong> Não depende de roteador/provedor</li>
+            </ul>
+            <p><em>Desvantagem: alcance só 10m. Para controlar de longe, Wi-Fi seria melhor.</em></p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Como o Arduino mede o nível de água?</h4>
+            <p><strong>Resposta:</strong> Com sensor ultrassônico HC-SR04 (mesmo princípio de radar/morcego):</p>
+            <ol>
+                <li>Arduino envia pulso de som de 10 microssegundos</li>
+                <li>Som viaja, bate na água, e volta (eco)</li>
+                <li>Arduino mede tempo: mais tempo = mais longe = menos água</li>
+                <li>Converte: 4cm = tanque cheio (100%), 25cm = vazio (0%)</li>
+            </ol>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Por que a bomba é "Active LOW" (invertida)?</h4>
+            <p><strong>Resposta:</strong> Segurança! Quando o Arduino LIGA ou RESETA, todos os pinos começam em LOW. Se a bomba fosse "Active HIGH", ela ligaria sozinha toda vez que resetasse o Arduino (perigoso — pode alagar). Com "Active LOW", ela fica DESLIGADA no reset.</p>
+        </div>
+
+        <h3>24.3. Sobre Sensores</h3>
+
+        <div class="box-info">
+            <h4>❓ Por que sensor de solo capacitivo e não resistivo?</h4>
+            <p><strong>Resposta:</strong> Sensor resistivo OXIDA em 1-3 meses (os dois pedaços metálicos sofrem corrosão galvânica). Sensor capacitivo tem revestimento protetor e dura ANOS. Vale a diferença de preço (R$5 vs R$20).</p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Como calibrar o sensor de solo?</h4>
+            <p><strong>Resposta:</strong> Em 2 passos:</p>
+            <ol>
+                <li><strong>Solo saturado (100%):</strong> Mergulha em copo d'água → anota valor no Serial Monitor (ex: 285)</li>
+                <li><strong>Ar seco (0%):</strong> Seca completamente → anota valor (ex: 780)</li>
+                <li><strong>Ajusta no código:</strong> Usa esses valores no <code>map(raw, 285, 780, 100, 0)</code></li>
+            </ol>
+            <p>Cada sensor é diferente, PRECISA calibrar!</p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ DHT11 precisa daquele resistor de 10kΩ?</h4>
+            <p><strong>Resposta:</strong> SIM! É resistor "pull-up" obrigatório. O DHT11 usa protocolo especial onde o fio de dados precisa ficar "puxado" para HIGH quando não está transmitindo. Sem o resistor, leituras ficam instáveis ou retornam NaN (erro).</p>
+        </div>
+
+        <h3>24.4. Sobre o App e Software</h3>
+
+        <div class="box-info">
+            <h4>❓ Por que app Android e não iOS (iPhone)?</h4>
+            <p><strong>Resposta:</strong> iOS não deixa apps de terceiros acessarem Bluetooth Classic (SPP) facilmente — Apple restringe isso por segurança. Só Bluetooth Low Energy (BLE) funciona fácil no iOS. Teríamos que usar HC-08/HM-10 (BLE) em vez de HC-05, e reescrever todo o protocolo.</p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Como o app salva os dados?</h4>
+            <p><strong>Resposta:</strong> Usa IndexedDB (banco de dados do navegador embutido no Android). Salva localmente NO CELULAR cada leitura com timestamp. Capacidade: até 90 dias de histórico. Depois de 90 dias, apaga automaticamente para não encher memória.</p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Dá para acessar de vários celulares?</h4>
+            <p><strong>Resposta:</strong> NÃO ao mesmo tempo. Bluetooth Classic só conecta 1 dispositivo por vez (limitação do protocolo). Mas você pode parear vários celulares com o HC-05 e alternar (desconecta um, conecta outro). Para multi-usuário simultâneo, precisaria Wi-Fi + servidor central.</p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Como funciona o "log offline"?</h4>
+            <p><strong>Resposta:</strong> Quando o celular está longe:</p>
+            <ol>
+                <li>Arduino detecta desconexão (pino STATE do HC-05 vai para LOW)</li>
+                <li>Para de enviar telemetria via Bluetooth</li>
+                <li>A cada 5 minutos, grava uma "foto" dos dados na RAM (buffer circular de 200 registros)</li>
+                <li>Quando celular volta, Arduino detecta e "despeja" tudo de uma vez (tipo smartwatch)</li>
+                <li>App calcula timestamp real de cada leitura e preenche os "buracos" do gráfico</li>
+            </ol>
+            <p><em>Limitação: Se Arduino DESLIGAR (falta energia), perde dados offline (RAM é volátil).</em></p>
+        </div>
+
+        <h3>24.5. Sobre Funcionalidades</h3>
+
+        <div class="box-info">
+            <h4>❓ Como funciona o modo automático?</h4>
+            <p><strong>Resposta:</strong> São 2 modos independentes:</p>
+            <ul>
+                <li><strong>Bomba automática:</strong> Se solo &lt;40% E tem água → LIGA bomba / Se solo ≥75% → DESLIGA (evita encharcar)</li>
+                <li><strong>Ventoinha automática:</strong> Se temp &gt;30°C → LIGA ventoinha / Se temp ≤27°C → DESLIGA</li>
+            </ul>
+            <p>Você pode desativar e controlar manualmente pelo app ou deixar no automático.</p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ O que acontece se a água acabar?</h4>
+            <p><strong>Resposta:</strong> <strong>Trava de segurança!</strong></p>
+            <ol>
+                <li>Sensor ultrassônico detecta nível ≤15% → flag <code>semAgua = true</code></li>
+                <li>Arduino BLOQUEIA comando de ligar bomba (manual OU automático)</li>
+                <li>Display GLCD mostra "ÁGUA CRÍTICA!"</li>
+                <li>App mostra alerta vermelho + notificação</li>
+                <li>Buzzer toca a cada 4.5 segundos (alerta sonoro)</li>
+            </ol>
+            <p><em>Por quê? Bomba ligada sem água queima a seco!</em></p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Quantas estufas o app suporta?</h4>
+            <p><strong>Resposta:</strong> MÚLTIPLAS! O app tem gerenciador tipo Smart Life — você adiciona várias estufas, cada uma com seu próprio módulo HC-05. Clica no card para abrir detalhes e conectar. Mas só conecta em 1 por vez (limitação Bluetooth).</p>
+        </div>
+
+        <h3>24.6. Questões Técnicas Avançadas</h3>
+
+        <div class="box-info">
+            <h4>❓ Por que usar IndexedDB e não LocalStorage?</h4>
+            <p><strong>Resposta:</strong></p>
+            <ul>
+                <li><strong>LocalStorage:</strong> Limite de ~5MB, síncrono (trava UI), só guarda strings</li>
+                <li><strong>IndexedDB:</strong> Limite de ~50MB+, assíncrono (não trava), suporta índices (queries rápidas)</li>
+            </ul>
+            <p>Com 90 dias de leituras a cada 1.5s, dá ~5.2 milhões de registros. LocalStorage não aguenta!</p>
+            <p><em>Mas o app tem fallback: se IndexedDB falhar, usa LocalStorage para últimas 500 leituras.</em></p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Por que o gráfico mostra "lacunas" em vez de inventar dados?</h4>
+            <p><strong>Resposta:</strong> <strong>Transparência agronômica!</strong> Se a estufa ficou sem energia ou celular nunca voltou para sincronizar, o gráfico mostra claramente o "buraco" com linha tracejada. Assim você sabe: "das 2h às 5h não tenho dados, estufa estava offline". Inventar dados (interpolar) seria mentir.</p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Por que usar Watchdog Timer (WDT)?</h4>
+            <p><strong>Resposta:</strong> Proteção contra travamentos. Se o código travar (loop infinito, sensor travado, bug), o Arduino para de chamar <code>wdt_reset()</code>. Após 8 segundos, o Watchdog força um reset automático. Sistema se recupera sozinho — ZERO intervenção humana!</p>
+        </div>
+
+        <div class="box-info">
+            <h4>❓ Como o display GLCD atualiza sem "piscar"?</h4>
+            <p><strong>Resposta:</strong> Estratégia inteligente:</p>
+            <ul>
+                <li><strong>Full Redraw:</strong> Só na primeira vez ou troca de tela → ClearScreen + desenha tudo</li>
+                <li><strong>Partial Update:</strong> Depois → SÓ reescreve números que mudaram (sem apagar antes)</li>
+                <li><strong>Cache:</strong> Guarda último texto. Se novo valor é igual, nem escreve (economiza tempo)</li>
+            </ul>
+            <p>Resultado: números atualizam suavemente, sem "apagar-reescrever" que causa flicker.</p>
+        </div>
+
+        <h2>25. PONTOS FORTES PARA DESTACAR NA APRESENTAÇÃO</h2>
+
+        <div class="box" style="background: #fef3c7; border-left: 4px solid #f59e0b;">
+            <h4>🌟 MENCIONE ESTES DIFERENCIAIS:</h4>
+            <ol style="line-height: 2;">
+                <li><strong>Sistema completo end-to-end:</strong> Hardware + firmware + app + interface bonita</li>
+                <li><strong>Funciona offline:</strong> Não precisa de Wi-Fi, servidor ou internet (barato e privado)</li>
+                <li><strong>Resiliência inteligente:</strong> Log offline automático estilo smartwatch</li>
+                <li><strong>Segurança embarcada:</strong> Trava de água, Watchdog Timer, código não-bloqueante</li>
+                <li><strong>Interface profissional:</strong> Gráficos tipo aplicativo comercial, não terminal de engenheiro</li>
+                <li><strong>Escalável:</strong> Suporta múltiplas estufas no mesmo app</li>
+                <li><strong>Agricultura de precisão acessível:</strong> Tecnologia cara democratizada (R$350-500)</li>
+                <li><strong>Código limpo:</strong> Zero alocação dinâmica, zero String, zero delay() — otimizado ao extremo</li>
+                <li><strong>Display local:</strong> Funciona sem celular (5 telas com informações completas)</li>
+                <li><strong>Protocolo robusto:</strong> JSON estruturado, ACKs de confirmação, retry lógico</li>
+            </ol>
+        </div>
+
+        <h2>26. POSSÍVEIS MELHORIAS FUTURAS (SE PERGUNTAREM)</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Melhoria</th>
+                    <th>O Que Adiciona</th>
+                    <th>Complexidade</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Wi-Fi (ESP32)</strong></td>
+                    <td>Controle remoto de qualquer lugar + app iOS</td>
+                    <td>Média (trocar HC-05 por ESP32)</td>
+                </tr>
+                <tr>
+                    <td><strong>Cartão SD</strong></td>
+                    <td>Log offline permanente (não perde ao desligar)</td>
+                    <td>Baixa (módulo SD + biblioteca)</td>
+                </tr>
+                <tr>
+                    <td><strong>Painel Solar</strong></td>
+                    <td>Funciona sem tomada (autônomo)</td>
+                    <td>Média (painel + controlador de carga + bateria)</td>
+                </tr>
+                <tr>
+                    <td><strong>Câmera</strong></td>
+                    <td>Timelapse do crescimento das plantas</td>
+                    <td>Alta (ESP32-CAM + servidor)</td>
+                </tr>
+                <tr>
+                    <td><strong>Sensor de Luz</strong></td>
+                    <td>Ajusta iluminação artificial automaticamente</td>
+                    <td>Baixa (LDR + LED grow)</td>
+                </tr>
+                <tr>
+                    <td><strong>Sensor pH</strong></td>
+                    <td>Monitora acidez do solo/água</td>
+                    <td>Média (sensor pH analógico + calibração)</td>
+                </tr>
+                <tr>
+                    <td><strong>Multi-usuário</strong></td>
+                    <td>Vários celulares controlam ao mesmo tempo</td>
+                    <td>Alta (servidor central + autenticação)</td>
+                </tr>
+                <tr>
+                    <td><strong>IA/ML</strong></td>
+                    <td>Aprende padrões e prevê necessidades</td>
+                    <td>Muito Alta (TensorFlow Lite + treinamento)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>27. CHECKLIST FINAL ANTES DA APRESENTAÇÃO</h2>
+
+        <div class="box" style="background: #dcfce7; border-left: 4px solid #10b981;">
+            <h4>✅ VERIFIQUE ANTES DE APRESENTAR:</h4>
+
+            <h4 style="margin-top: 15px;">Demonstração Física:</h4>
+            <ul>
+                <li>☐ Arduino ligado e funcionando</li>
+                <li>☐ Display GLCD mostrando dados (contraste ajustado)</li>
+                <li>☐ Sensores conectados (DHT11, solo, ultrassônico)</li>
+                <li>☐ Bomba e ventoinha com fontes (12V) ligadas</li>
+                <li>☐ Reservatório com água (nível visível)</li>
+                <li>☐ Bluetooth pareado no celular</li>
+            </ul>
+
+            <h4 style="margin-top: 15px;">App Demonstração:</h4>
+            <ul>
+                <li>☐ App instalado e funcionando</li>
+                <li>☐ Estufa cadastrada e conectada</li>
+                <li>☐ Gráficos com dados (seed data visível)</li>
+                <li>☐ Testar ligar bomba e ventoinha manualmente</li>
+                <li>☐ Testar modo automático (ativar/desativar)</li>
+                <li>☐ Mostrar troca de telas no GLCD (botão físico)</li>
+            </ul>
+
+            <h4 style="margin-top: 15px;">Conhecimento da Equipe:</h4>
+            <ul>
+                <li>☐ Todos leram o guia completo</li>
+                <li>☐ Cada membro sabe explicar UMA parte (dividir tarefas)</li>
+                <li>☐ Testaram responder perguntas frequentes entre vocês</li>
+                <li>☐ Sabem valores: custo (~R$400), consumo (~11W), alcance (10m)</li>
+            </ul>
+
+            <h4 style="margin-top: 15px;">Materiais Extras:</h4>
+            <ul>
+                <li>☐ Este guia impresso ou no tablet (para consultar)</li>
+                <li>☐ Fotos/vídeos do funcionamento (backup se demo falhar)</li>
+                <li>☐ Diagrama de conexões impresso (mostrar hardware)</li>
+                <li>☐ Código-fonte disponível (mostrar no notebook se pedirem)</li>
+            </ul>
+        </div>
+
+        <h2>28. DICAS DE OURO PARA A APRESENTAÇÃO</h2>
+
+        <div class="box-warning">
+            <h4>🎤 COMO APRESENTAR BEM:</h4>
+            <ul>
+                <li><strong>Comece com demonstração:</strong> "Vou ligar a bomba pelo celular" → impressiona logo de cara</li>
+                <li><strong>Use analogias:</strong> "Arduino é o cérebro, sensores são os olhos..." → facilita entendimento</li>
+                <li><strong>Conte números:</strong> "R$400 de custo, R$6/mês de luz, 10m de alcance" → dados concretos convencem</li>
+                <li><strong>Seja honesto sobre limitações:</strong> "Só Android, não iOS" → mostra maturidade técnica</li>
+                <li><strong>Mostre gráficos:</strong> Visual bonito impressiona (não fica só falando)</li>
+                <li><strong>Divida tarefas:</strong> Um explica hardware, outro software, outro demonstra</li>
+                <li><strong>Tenha backup:</strong> Se Bluetooth falhar, mostre vídeo gravado</li>
+                <li><strong>Responda "não sei, mas...":</strong> Se não souber algo, diga "não testamos isso, mas acredito que..." (honestidade > inventar)</li>
+            </ul>
+        </div>
+
+        <h2>29. FRASE DE FECHAMENTO</h2>
+
+        <div class="box" style="background: #dcfce7; border-left: 4px solid #10b981; padding: 30px;">
+            <p style="font-size: 1.2em; line-height: 2; text-align: center;">
+                <strong>"O AgroLink não é só um projeto de escola."</strong><br>
+                É uma solução real que qualquer pessoa pode construir em casa por menos de R$ 500.<br><br>
+                Agricultura urbana, produção local, tecnologia acessível.<br>
+                <strong>É o futuro da agricultura começando hoje, na sua varanda.</strong><br><br>
+                🌱 <em>Obrigado!</em> 🌱
+            </p>
+        </div>
+
+        <div class="footer" style="margin-top: 50px; padding-top: 30px; border-top: 3px solid #10b981;">
+            <p style="font-size: 1.1em;"><strong>AgroLink - Estufa Inteligente</strong> | Guia de Apresentação COMPLETO</p>
+            <p><strong>Desenvolvido por:</strong> Tulio e Equipe</p>
+            <p><strong>Data:</strong> 06 de Dezembro de 2026</p>
+            <p style="margin-top: 15px; color: #10b981;"><strong>BOA SORTE NA APRESENTAÇÃO! 🚀</strong></p>
+        </div>
+
+    </div>
+</body>
+</html>

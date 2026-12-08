@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banner – II GUIOT – EEEP Guiomar Belchior Aguiar</title>
+
+<!--
+  MODELO DE BANNER – II GUIOT · Mostra de Robótica
+  EEEP Guiomar Belchior Aguiar · 2º ano – Desenvolvimento de Sistemas
+
+  COMO USAR
+  1. Abra este arquivo no VS Code.
+  2. Procure por  ✏️  (Ctrl+F) e troque só os TEXTOS entre as tags.
+  3. Fotos: salve na pasta img como foto1.jpg, foto2.jpg e foto3.jpg.
+  4. Abra no navegador para conferir. Textos e fotos se ajustam sozinhos.
+  5. Imprimir: Ctrl+P → Margens: Nenhuma → Escala: 100%
+     → marque "Gráficos de segundo plano".
+     Cada folha A4 sai com marcas de corte e a posição (linha/coluna).
+-->
+
+<!-- ⚙️ CONFIGURAÇÃO (opcional) -->
+<script>
+  const CONFIG = {
+    COLUNAS: 4,            // folhas A4 na horizontal  (4 x 4 ≈ 78 x 112 cm)
+    LINHAS: 4,             // folhas A4 na vertical    (3 x 4 ≈ 58 x 112 cm)
+    MARGEM_MM: 8,          // borda branca de cada folha (a impressora não imprime na beirada)
+    IMPRESSAO: 'a4',       // 'a4' = várias folhas  |  'inteiro' = uma página só (para gráfica)
+    MOSTRAR_FOLHAS: false, // true = mostra na tela onde cada folha será cortada
+    FOTO_MIN_MM: 170,      // altura mínima da faixa de fotos
+    FONTE_MAX_PT: 46,
+    FONTE_MIN_PT: 16
+  };
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --verde:        #1F8A55;   /* verde do brasão / Governo do Ceará */
+  --verde-escuro: #166B42;
+  --verde-claro:  #EAF4EE;
+  --azul:         #12305F;   /* azul do curso de Desenvolvimento de Sistemas */
+  --amarelo:      #F2B33D;
+  --fundo-claro:  #F3F6FA;
+  --texto:        #222;
+  --cinza:        #646b76;
+  --linha:        #d9dde3;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+*{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+html,body{ background:#e5e7eb; font-family:'Source Sans 3','Segoe UI',Arial,sans-serif; color:var(--texto); }
+
+.palco{ padding:30px; display:flex; justify-content:center; }
+.escala{ position:relative; flex:none; }
+.escala > .banner{ transform-origin:top left; box-shadow:0 4px 24px rgba(0,0,0,.18); }
+
+/* ======================= BANNER ======================= */
+.banner{ position:relative; background:#fff; overflow:hidden; display:flex; flex-direction:column; }
+
+/* cabeçalho */
+.cabecalho{
+  display:flex; align-items:center; gap:16mm;
+  padding:20mm 40mm 16mm; border-top:6mm solid var(--azul);
+}
+.cabecalho .brasao{ height:100mm; flex:none; }
+.cabecalho .orgao{ flex:1; line-height:1.2; }
+.cabecalho .orgao .gov{ font-size:40pt; font-weight:600; color:var(--verde); }
+.cabecalho .orgao .sec{ font-size:34pt; color:var(--cinza); }
+.cabecalho .orgao .escola{ font-size:64pt; font-weight:800; color:var(--azul); margin-top:3mm; }
+.cabecalho .curso{
+  flex:none; text-align:right; font-size:34pt; line-height:1.2; color:var(--cinza);
+  padding-left:14mm; border-left:1mm solid var(--linha);
+}
+.cabecalho .curso b{ display:block; font-size:44pt; color:var(--azul); font-weight:700; }
+.faixa{ height:4mm; display:flex; }
+.faixa i{ flex:6; background:var(--verde); }
+.faixa i + i{ flex:1; background:var(--amarelo); }
+
+/* título */
+.area-titulo{ padding:18mm 40mm 18mm; text-align:center; background:var(--fundo-claro); border-bottom:1mm solid var(--linha); }
+.evento{ font-size:36pt; font-weight:700; color:var(--verde-escuro); text-transform:uppercase; letter-spacing:4pt; margin-bottom:4mm; }
+.titulo-box{ height:110mm; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.titulo{ font-weight:800; color:var(--azul); line-height:1.1; font-size:120pt; }
+.subtitulo{ margin-top:4mm; font-size:42pt; font-style:italic; color:var(--cinza); }
+.equipe{ margin-top:10mm; font-size:34pt; line-height:1.45; }
+.equipe b{ font-weight:700; }
+
+/* corpo: seções uma abaixo da outra */
+.corpo{ flex:1; min-height:0; overflow:hidden; padding:16mm 40mm 16mm; }
+.pilha{ height:100%; display:flex; flex-direction:column; gap:12mm; }
+.secao{ display:flex; flex-direction:column; }
+.secao.cresce{ flex:1; min-height:0; }
+.secao h2{
+  font-size:54pt; font-weight:700; color:var(--azul); line-height:1.1;
+  padding:1mm 0 1mm 8mm; margin-bottom:7mm; border-left:4mm solid var(--verde);
+}
+.secao.destaque{ background:var(--verde-claro); padding:10mm 12mm; border-radius:3mm; }
+.conteudo{ font-size:var(--fs,30pt); line-height:1.45; }
+.conteudo p + p{ margin-top:.55em; }
+.conteudo ul, .conteudo ol{ padding-left:1.1em; }
+.conteudo li{ margin:.2em 0; }
+.conteudo li::marker{ color:var(--verde); }
+.conteudo b, .conteudo strong{ font-weight:700; color:var(--azul); }
+
+/* fotos */
+.fotos{ flex:1; min-height:var(--foto-min,170mm); display:flex; gap:12mm; }
+.fotos figure{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.fotos img{ flex:1; min-height:0; width:100%; object-fit:cover; border-radius:2mm; background:#eef1f5; }
+.fotos figcaption{ margin-top:4mm; font-size:30pt; font-style:italic; color:var(--cinza); text-align:center; }
+.fotos figure.vazia img{ display:none; }
+.fotos figure.vazia::before{
+  content:"Foto: " attr(data-arquivo); flex:1; min-height:0; display:flex; align-items:center; justify-content:center;
+  border:1.2mm dashed #b8c0cc; border-radius:2mm; background:#f6f8fb; color:#8a94a3; font-size:28pt; text-align:center; padding:10mm;
+}
+/* durante a medição as fotos ficam no tamanho mínimo */
+.medindo .pilha{ height:auto; }
+.medindo .secao.cresce{ flex:none; }
+.medindo .fotos{ flex:none; height:var(--foto-min,170mm); }
+
+/* rodapé */
+.rodape{
+  background:var(--azul); color:#fff; border-top:3mm solid var(--verde);
+  display:flex; align-items:center; justify-content:space-between; gap:12mm;
+  padding:14mm 40mm; font-size:38pt;
+}
+.rodape b{ font-weight:700; }
+
+/* guias e aviso (só tela) */
+.guias{ position:absolute; inset:0; pointer-events:none; }
+.guias div{ position:absolute; border:0.6mm dashed rgba(200,40,40,.7); }
+.guias span{ position:absolute; left:3mm; top:2mm; font:700 14pt Arial; color:#c82828; background:#fff; padding:0 2mm; }
+.aviso{ position:fixed; right:16px; bottom:16px; display:none; z-index:5;
+  background:#b42318; color:#fff; font:600 14px Arial,sans-serif; padding:10px 14px; border-radius:6px; }
+
+/* ======================= IMPRESSÃO ======================= */
+#impressao{ display:none; }
+@media print{
+  html,body{ background:#fff; }
+  .palco, .aviso{ display:none !important; }
+  #impressao{ display:block; }
+  .folha{ position:relative; overflow:hidden; break-after:page; page-break-after:always; }
+  .folha:last-child{ break-after:auto; page-break-after:auto; }
+  .janela{ position:absolute; overflow:hidden; }
+  .janela .banner{ position:absolute; left:0; top:0; }
+  .marca{ position:absolute; background:#000; }
+  .rotulo{ position:absolute; font:8pt Arial,sans-serif; color:#666; }
+}
+</style>
+<style id="estilo-pagina"></style>
+</head>
+<body>
+
+<div class="palco"><div class="escala" id="escala">
+
+<!-- ███████████████  INÍCIO DO BANNER  ███████████████ -->
+<div class="banner" id="banner">
+
+  <header class="cabecalho">
+    <img class="brasao" src="img/brasao-ceara.png" alt="Brasão do Ceará">
+    <div class="orgao">
+      <div class="gov">Governo do Estado do Ceará</div>
+      <div class="sec">Secretaria da Educação</div>
+      <!-- ✏️ NOME DA ESCOLA -->
+      <div class="escola">EEEP Guiomar Belchior Aguiar</div>
+    </div>
+    <div class="curso">
+      Curso Técnico em
+      <b>Desenvolvimento de Sistemas</b>
+    </div>
+  </header>
+  <div class="faixa"><i></i><i></i></div>
+
+  <section class="area-titulo">
+    <!-- ✏️ EVENTO -->
+    <div class="evento">II GUIOT · Mostra de Robótica</div>
+    <div class="titulo-box">
+      <!-- ✏️ TÍTULO DO PROJETO -->
+      <h1 class="titulo">AgroLink — Estufa Inteligente</h1>
+    </div>
+    <!-- ✏️ SUBTÍTULO (pode apagar a linha se não usar) -->
+    <p class="subtitulo">Monitoramento e automação agronômica via Bluetooth</p>
+    <!-- ✏️ EQUIPE -->
+    <p class="equipe">
+      <b>Alunos:</b> Túlio Bastos Santos Alcântara, Thiago Nascimento Viana, Antonio Artur Cordeiro Evangelista, Felipe Lima Parente e Maria Evelyn Martins de Lima<br>
+      <b>Orientador(a):</b> Prof. Renner Aguiar &nbsp;·&nbsp; <b>Turma:</b> 2º ano – Desenvolvimento de Sistemas
+    </p>
+  </section>
+
+  <!-- Dica: <p>...</p> = parágrafo   <ul><li>...</li></ul> = lista   <b>...</b> = negrito -->
+  <main class="corpo">
+    <div class="pilha" id="pilha">
+
+      <!-- ✏️ INTRODUÇÃO -->
+      <section class="secao">
+        <h2>Introdução</h2>
+        <div class="conteudo">
+          <p>Cuidar de plantas em casa é trabalhoso: é preciso lembrar de regar, vigiar a temperatura e saber quanto água ainda tem no reservatório. O <b>AgroLink</b> transforma a estufa em um sistema autônomo, que mede o ambiente e age sozinho, sem depender de internet ou de alguém por perto.</p>
+          <p>A ideia é unir sensores, eletrônica e programação em uma solução completa: o <b>Arduino Mega 2560</b> coleta as medições, os atuadores cuidam das plantas e um aplicativo Android mostra tudo em tempo real.</p>
+        </div>
+      </section>
+
+      <!-- ✏️ OBJETIVO -->
+      <section class="secao">
+        <h2>Objetivo</h2>
+        <div class="conteudo">
+          <p>Desenvolver uma estufa inteligente que monitore automaticamente temperatura, umidade do ar, umidade do solo e nível de água, acionando a irrigação e a ventilação conforme limites agronômicos, com controle remoto por Bluetooth.</p>
+        </div>
+      </section>
+
+      <!-- ✏️ METODOLOGIA -->
+      <section class="secao">
+        <h2>Metodologia</h2>
+        <div class="conteudo">
+          <ul>
+            <li><b>Pesquisa:</b> estudo de sensores e escolha dos componentes (DHT11, capacitivo de solo, HC-SR04, HC-05);</li>
+            <li><b>Montagem:</b> Arduino Mega 2560, relés, display GLCD 128×64 e módulos de comunicação;</li>
+            <li><b>Programação:</b> firmware em C++ (não-bloqueante, watchdog timer) e aplicativo Android em HTML/CSS/JavaScript;</li>
+            <li><b>Testes:</b> calibração dos sensores, validação das regras automáticas e testes de sincronização offline.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ✏️ FOTOS
+           1. Salve as fotos na pasta img com estes nomes (ou troque os nomes aqui).
+           2. Quer só 2 fotos? Apague um bloco <figure>...</figure>.
+           3. Se a foto não existir, aparece um quadro tracejado no lugar.          -->
+      <section class="secao cresce">
+        <h2>Registros do projeto</h2>
+        <div class="fotos">
+          <figure>
+            <img src="img/foto1.jpg" alt="">
+            <figcaption>Montagem do protótipo</figcaption>
+          </figure>
+          <figure>
+            <img src="img/foto2.jpg" alt="">
+            <figcaption>Display local e sensores</figcaption>
+          </figure>
+          <figure>
+            <img src="img/foto3.jpg" alt="">
+            <figcaption>Aplicativo no celular</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ✏️ CONCLUSÃO -->
+      <section class="secao destaque">
+        <h2>Conclusão</h2>
+        <div class="conteudo">
+          <p>O objetivo foi alcançado: a estufa opera de forma autônoma, com irrigação e ventilação automáticas, trava de segurança contra reservatório vazio e registro local de dados quando o Bluetooth desconecta. A equipe integrou hardware, firmware e aplicativo em um único sistema funcional — hoje a evolução natural é trocar o Bluetooth por Wi-Fi e guardar o histórico em cartão SD.</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <!-- ✏️ RODAPÉ -->
+    <div><b>EEEP Guiomar Belchior Aguiar</b> · Curso Técnico em Desenvolvimento de Sistemas</div>
+    <div><b>II GUIOT</b> · 2026</div>
+  </footer>
+
+</div>
+<!-- ███████████████  FIM DO BANNER  ███████████████ -->
+
+</div></div>
+
+<div class="aviso" id="aviso">Texto demais para caber no banner. Resuma os blocos.</div>
+<div id="impressao"></div>
+
+<!-- ================= JavaScript – não precisa mexer ================= -->
+<script>
+const A4_L = 210, A4_A = 297, M = CONFIG.MARGEM_MM;
+const PASSO_L = A4_L - 2*M, PASSO_A = A4_A - 2*M;
+const LARG = CONFIG.COLUNAS * PASSO_L, ALT = CONFIG.LINHAS * PASSO_A;
+const PX_MM = 96/25.4;
+
+const banner = document.getElementById('banner');
+banner.style.width = LARG + 'mm';
+banner.style.height = ALT + 'mm';
+banner.style.setProperty('--foto-min', CONFIG.FOTO_MIN_MM + 'mm');
+
+// fotos que não existem viram um quadro tracejado
+banner.querySelectorAll('.fotos figure').forEach(f=>{
+  const img = f.querySelector('img'); if(!img) return;
+  f.dataset.arquivo = img.getAttribute('src');
+  const marcar = ()=> f.classList.toggle('vazia', !img.naturalWidth);
+  if(img.complete) marcar();
+  img.addEventListener('load', marcar); img.addEventListener('error', marcar);
+});
+
+function ajustarTitulo(){
+  const box = banner.querySelector('.titulo-box'), t = banner.querySelector('.titulo');
+  let lo = 30, hi = 130;
+  for(let i=0;i<18;i++){
+    const mid=(lo+hi)/2; t.style.fontSize = mid+'pt';
+    (t.scrollHeight <= box.clientHeight && t.scrollWidth <= box.clientWidth) ? lo=mid : hi=mid;
+  }
+  t.style.fontSize = lo+'pt';
+}
+
+function ajustarBlocos(){
+  const corpo = banner.querySelector('.corpo'), pilha = document.getElementById('pilha');
+  const cs = getComputedStyle(corpo);
+  const disp = corpo.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  banner.classList.add('medindo');
+  const cabe = fs => { pilha.style.setProperty('--fs', fs+'pt'); return pilha.scrollHeight <= disp; };
+  let lo = CONFIG.FONTE_MIN_PT, hi = CONFIG.FONTE_MAX_PT;
+  const ok = cabe(lo);
+  document.getElementById('aviso').style.display = ok ? 'none' : 'block';
+  if(ok) for(let i=0;i<18;i++){ const mid=(lo+hi)/2; cabe(mid) ? lo=mid : hi=mid; }
+  pilha.style.setProperty('--fs', lo.toFixed(1)+'pt');
+  banner.classList.remove('medindo');   // as fotos crescem para ocupar o espaço que sobrou
+}
+
+function desenharGuias(){
+  banner.querySelector('.guias')?.remove();
+  if(!CONFIG.MOSTRAR_FOLHAS) return;
+  const g = document.createElement('div'); g.className = 'guias';
+  for(let l=0;l<CONFIG.LINHAS;l++) for(let c=0;c<CONFIG.COLUNAS;c++){
+    const d = document.createElement('div');
+    Object.assign(d.style,{left:c*PASSO_L+'mm',top:l*PASSO_A+'mm',width:PASSO_L+'mm',height:PASSO_A+'mm'});
+    d.innerHTML = `<span>L${l+1}-C${c+1}</span>`; g.appendChild(d);
+  }
+  banner.appendChild(g);
+}
+
+function escalarTela(){
+  const esc = document.getElementById('escala');
+  const w = LARG*PX_MM, h = ALT*PX_MM, s = Math.min((window.innerWidth-60)/w, 1);
+  banner.style.transform = `scale(${s})`;
+  esc.style.width = w*s+'px'; esc.style.height = h*s+'px';
+}
+
+function atualizar(){ ajustarTitulo(); ajustarBlocos(); desenharGuias(); escalarTela(); }
+
+function copiaLimpa(){
+  const c = banner.cloneNode(true);
+  c.removeAttribute('id'); c.style.transform = 'none'; c.querySelector('.guias')?.remove();
+  return c;
+}
+
+function montarImpressao(){
+  const area = document.getElementById('impressao'); area.innerHTML = '';
+  const estilo = document.getElementById('estilo-pagina');
+
+  if(CONFIG.IMPRESSAO === 'inteiro'){
+    estilo.textContent = `@page{size:${LARG}mm ${ALT}mm;margin:0} .folha{width:${LARG}mm;height:${ALT}mm}`;
+    const f = document.createElement('div'); f.className = 'folha';
+    f.appendChild(copiaLimpa()); area.appendChild(f); return;
+  }
+
+  estilo.textContent = '@page{size:A4 portrait;margin:0} .folha{width:210mm;height:297mm}';
+  const marca = (f,x,y,w,h)=>{ const m=document.createElement('div'); m.className='marca';
+    Object.assign(m.style,{left:x+'mm',top:y+'mm',width:w+'mm',height:h+'mm'}); f.appendChild(m); };
+  const k = Math.max(M-2,3);
+  for(let l=0;l<CONFIG.LINHAS;l++) for(let c=0;c<CONFIG.COLUNAS;c++){
+    const folha = document.createElement('div'); folha.className = 'folha';
+    const jan = document.createElement('div'); jan.className = 'janela';
+    Object.assign(jan.style,{left:M+'mm',top:M+'mm',width:PASSO_L+'mm',height:PASSO_A+'mm'});
+    const copia = copiaLimpa();
+    copia.style.left = (-c*PASSO_L)+'mm'; copia.style.top = (-l*PASSO_A)+'mm';
+    jan.appendChild(copia); folha.appendChild(jan);
+    [[M,0],[A4_L-M,0],[M,A4_A-k],[A4_L-M,A4_A-k]].forEach(([x,y])=>marca(folha,x-0.1,y,0.2,k));
+    [[0,M],[0,A4_A-M],[A4_L-k,M],[A4_L-k,A4_A-M]].forEach(([x,y])=>marca(folha,x,y-0.1,k,0.2));
+    const r = document.createElement('div'); r.className = 'rotulo';
+    r.style.left = (M+2)+'mm'; r.style.top = (A4_A-M+1)+'mm';
+    r.textContent = `Linha ${l+1} · Coluna ${c+1} (folha ${l*CONFIG.COLUNAS+c+1} de ${CONFIG.COLUNAS*CONFIG.LINHAS})`;
+    folha.appendChild(r); area.appendChild(folha);
+  }
+}
+
+window.addEventListener('beforeprint', montarImpressao);
+window.addEventListener('afterprint', ()=>{ document.getElementById('impressao').innerHTML = ''; });
+window.addEventListener('resize', escalarTela);
+
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(()=>{
+  banner.querySelectorAll('img').forEach(img=>{ if(!img.complete) img.addEventListener('load', atualizar); });
+  atualizar();
+});
+</script>
+</body>
+</html>

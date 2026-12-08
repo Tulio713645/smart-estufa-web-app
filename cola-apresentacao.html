@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COLA RÁPIDA - AgroLink Apresentação</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.4;
+            padding: 20px;
+            background: #f5f5f5;
+            font-size: 14px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #10b981;
+            font-size: 2em;
+            margin-bottom: 10px;
+            text-align: center;
+            border-bottom: 3px solid #10b981;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #10b981;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-left: 4px solid #10b981;
+            padding-left: 10px;
+        }
+        h3 {
+            color: #059669;
+            font-size: 1.1em;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+        .box {
+            background: #f0fdf4;
+            border-left: 3px solid #10b981;
+            padding: 12px;
+            margin: 10px 0;
+        }
+        .box-red {
+            background: #fef2f2;
+            border-left: 3px solid #ef4444;
+        }
+        .box-blue {
+            background: #eff6ff;
+            border-left: 3px solid #3b82f6;
+        }
+        .box-yellow {
+            background: #fef3c7;
+            border-left: 3px solid #f59e0b;
+        }
+        ul, ol { margin-left: 25px; margin-bottom: 10px; }
+        li { margin-bottom: 5px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background: #10b981;
+            color: white;
+        }
+        tr:nth-child(even) { background: #f9fafb; }
+        .destaque {
+            background: #fef08a;
+            padding: 2px 5px;
+            font-weight: bold;
+        }
+        .pitch {
+            background: #dcfce7;
+            border: 2px solid #10b981;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 1.1em;
+            text-align: center;
+            line-height: 1.6;
+        }
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌱 COLA RÁPIDA - APRESENTAÇÃO AGROLINK</h1>
+        <p style="text-align: center; color: #666; margin-bottom: 20px;">
+            <strong>Versão Resumida</strong> | Leia em 30 minutos | Decore até Quarta
+        </p>
+
+        <div class="pitch">
+            <strong>🎤 PITCH DE 30 SEGUNDOS (DECORE ISSO!):</strong><br><br>
+            "AgroLink é uma estufa inteligente desenvolvida como projeto acadêmico. Monitora temperatura, umidade do ar e solo, e nível de água em tempo real. Quando o solo seca, irriga automaticamente. Quando esquenta, liga a ventoinha. Funciona via Bluetooth com app Android, sem precisar de internet. Você controla pelo celular (até 10m) ou deixa no automático. Tem display local com 5 telas mostrando todos os dados. <strong>IoT aplicado à agricultura urbana.</strong>"
+        </div>
+
+        <h2>1. O QUE É O PROJETO (3 PONTOS PRINCIPAIS)</h2>
+        <ol>
+            <li><strong>Hardware:</strong> Arduino Mega + sensores (DHT11, solo, ultrassom) + atuadores (bomba, ventoinha)</li>
+            <li><strong>Software:</strong> Firmware Arduino em C++ + App Android (HTML/JS/CSS)</li>
+            <li><strong>Comunicação:</strong> Bluetooth HC-05 (sem internet, alcance 10m)</li>
+        </ol>
+
+        <h2>2. COMPONENTES PRINCIPAIS</h2>
+        <table>
+            <tr><th>Componente</th><th>Função</th></tr>
+            <tr><td>Arduino Mega 2560</td><td>Cérebro do sistema - processa tudo</td></tr>
+            <tr><td>DHT11</td><td>Mede temperatura e umidade do ar</td></tr>
+            <tr><td>Sensor Solo Capacitivo</td><td>Mede umidade do solo (decide quando regar)</td></tr>
+            <tr><td>HC-SR04 Ultrassônico</td><td>Mede nível de água no reservatório</td></tr>
+            <tr><td>Display GLCD 128x64</td><td>Tela local com 5 telas de informações</td></tr>
+            <tr><td>Bluetooth HC-05</td><td>Comunicação sem fio com celular</td></tr>
+            <tr><td>Bomba d'água + Ventoinha</td><td>Atuadores - irrigação e ventilação</td></tr>
+            <tr><td>Módulo Relé 2 canais</td><td>Liga/desliga bomba e ventoinha com segurança</td></tr>
+        </table>
+        <p><strong>Consumo de energia:</strong> 11W (baixo consumo)</p>
+
+        <h2>3. COMO FUNCIONA (EXPLICAÇÃO RÁPIDA)</h2>
+
+        <h3>Arduino faz 3 coisas o tempo todo:</h3>
+        <ol>
+            <li><strong>LÊ sensores:</strong> A cada 1-2 segundos pega temp, umidade ar/solo, nível água</li>
+            <li><strong>DECIDE automático:</strong> Solo &lt;40%? Liga bomba. Temp &gt;30°C? Liga ventoinha</li>
+            <li><strong>ENVIA dados:</strong> Via Bluetooth manda JSON pro app a cada 1.5s</li>
+        </ol>
+
+        <h3>App faz 3 coisas:</h3>
+        <ol>
+            <li><strong>MOSTRA dados:</strong> Interface bonita com gráficos (24h e 30 dias)</li>
+            <li><strong>CONTROLA manual:</strong> Botões para ligar/desligar bomba e ventoinha</li>
+            <li><strong>SALVA histórico:</strong> IndexedDB guarda 90 dias de dados no celular</li>
+        </ol>
+
+        <h2>4. PERGUNTAS QUE VÃO FAZER (RESPOSTAS PRONTAS)</h2>
+
+        <div class="box">
+            <strong>❓ Por que Arduino Mega e não Uno?</strong><br>
+            <strong>R:</strong> Mais RAM (8KB vs 2KB) = guarda 200 leituras offline vs 20. Mais pinos (54 vs 14) = conecta display GLCD grande.
+        </div>
+
+        <div class="box">
+            <strong>❓ Por que Bluetooth e não Wi-Fi?</strong><br>
+            <strong>R:</strong> Mais simples de implementar, não precisa internet/configuração de rede, privacidade (dados ficam só no celular), e funciona em qualquer lugar.
+        </div>
+
+        <div class="box">
+            <strong>❓ Funciona em iPhone?</strong><br>
+            <strong>R:</strong> Não. iOS só aceita Bluetooth Low Energy (BLE). Usamos Bluetooth Classic. Precisaria trocar módulo e reescrever protocolo.
+        </div>
+
+        <div class="box">
+            <strong>❓ O que acontece se a água acabar?</strong><br>
+            <strong>R:</strong> Trava de segurança! Sensor ultrassônico detecta ≤15% → Arduino BLOQUEIA bomba (evita queimar a seco) → Buzzer toca alerta → App mostra notificação vermelha.
+        </div>
+
+        <div class="box">
+            <strong>❓ Como funciona o "log offline"?</strong><br>
+            <strong>R:</strong> Se celular está longe, Arduino grava dados na RAM a cada 5 min (buffer de 200 registros). Quando celular volta, sincroniza tudo automaticamente tipo smartwatch.
+        </div>
+
+        <div class="box">
+            <strong>❓ Dá para escalar para uma estufa maior?</strong><br>
+            <strong>R:</strong> Sim! Precisaria adaptar: bomba/ventoinha maiores (220V com relés apropriados), trocar Bluetooth por Wi-Fi (alcance maior), múltiplos sensores de solo para área grande.
+        </div>
+
+        <h2>5. COMO EXPLICAR OS SENSORES</h2>
+
+        <h3>DHT11 (Temperatura e Umidade do Ar)</h3>
+        <p><strong>O que é:</strong> Sensor azul com furinhos. Mede 0-50°C e 20-90% umidade.</p>
+        <p><strong>Por quê:</strong> Plantas precisam 20-30°C. Se passar de 30°C → liga ventoinha.</p>
+        <p><strong>Detalhe técnico:</strong> PRECISA resistor pull-up de 10kΩ (obrigatório!).</p>
+
+        <h3>Sensor Capacitivo de Solo</h3>
+        <p><strong>O que é:</strong> "Régua verde" que mede umidade do solo por capacitância.</p>
+        <p><strong>Por quê:</strong> Decide quando regar: &lt;40% = seco (liga bomba), ≥75% = úmido (desliga).</p>
+        <p><strong>Por que capacitivo:</strong> Sensor resistivo OXIDA em 1-3 meses. Capacitivo dura anos.</p>
+
+        <h3>HC-SR04 (Ultrassônico)</h3>
+        <p><strong>O que é:</strong> Sensor com "2 olhos" que mede distância com som (tipo morcego).</p>
+        <p><strong>Por quê:</strong> Mede nível de água no reservatório: 4cm=cheio (100%), 25cm=vazio (0%).</p>
+        <p><strong>Como funciona:</strong> Arduino envia pulso de som → som bate na água e volta → mede tempo = distância.</p>
+
+        <h2>6. AS 5 TELAS DO DISPLAY GLCD</h2>
+        <table>
+            <tr><th>Tela</th><th>Nome</th><th>O Que Mostra</th></tr>
+            <tr><td>1</td><td>Principal</td><td>Resumo: temp, umidade ar/solo, água, bomba, ventoinha, status BT</td></tr>
+            <tr><td>2</td><td>Detalhes</td><td>Tudo + distância em cm + modos automáticos</td></tr>
+            <tr><td>3</td><td>Níveis</td><td>Barras gráficas de texto (fácil ver de longe)</td></tr>
+            <tr><td>4</td><td>Diagnóstico</td><td>RAM livre, dados offline salvos, estado do sistema</td></tr>
+            <tr><td>5</td><td>Legenda</td><td>Explica o que significa cada abreviação</td></tr>
+        </table>
+        <p><strong>Navegação:</strong> Botão físico troca telas (1→2→3→4→5→1). Segurar 3s = modo pareamento.</p>
+
+        <h2>7. APP ANDROID (3 PONTOS RÁPIDOS)</h2>
+        <ol>
+            <li><strong>Interface bonita:</strong> Tipo Smart Life/Alexa, não terminal de engenheiro</li>
+            <li><strong>Gráficos profissionais:</strong> Canvas API, histórico 24h e 30 dias, estatísticas (min, max, média)</li>
+            <li><strong>Funciona offline:</strong> IndexedDB salva tudo no celular (até 90 dias), sem servidor/nuvem</li>
+        </ol>
+
+        <h2>8. MODO AUTOMÁTICO (COMO FUNCIONA)</h2>
+
+        <div class="box-blue">
+            <strong>🚰 BOMBA AUTOMÁTICA:</strong><br>
+            • Solo &lt; 40% E tem água → <span class="destaque">LIGA</span><br>
+            • Solo ≥ 75% → <span class="destaque">DESLIGA</span> (evita encharcar)<br>
+            • Água ≤ 15% → <span class="destaque">TRAVA</span> (segurança)
+        </div>
+
+        <div class="box-blue">
+            <strong>🌀 VENTOINHA AUTOMÁTICA:</strong><br>
+            • Temperatura &gt; 30°C → <span class="destaque">LIGA</span><br>
+            • Temperatura ≤ 27°C → <span class="destaque">DESLIGA</span>
+        </div>
+
+        <h2>9. DIFERENCIAIS DO PROJETO (DECORAR!)</h2>
+        <ol>
+            <li><strong>Funciona offline:</strong> Bluetooth local, sem internet/servidor necessário</li>
+            <li><strong>Log offline inteligente:</strong> Guarda dados quando celular está longe, sincroniza depois automaticamente (tipo smartwatch)</li>
+            <li><strong>Interface profissional:</strong> App visual moderno, gráficos históricos de 24h e 30 dias</li>
+            <li><strong>Trava de segurança:</strong> Bomba não liga sem água (proteção contra queima a seco)</li>
+            <li><strong>Display local completo:</strong> 5 telas diferentes, funciona sem celular</li>
+            <li><strong>Sistema completo end-to-end:</strong> Hardware + firmware + app desenvolvidos do zero</li>
+            <li><strong>Escalável:</strong> App suporta múltiplas estufas no mesmo dispositivo</li>
+        </ol>
+
+        <h2>10. DADOS TÉCNICOS IMPORTANTES</h2>
+        <ul>
+            <li><strong>Alcance Bluetooth:</strong> 10 metros (ambiente aberto)</li>
+            <li><strong>Frequência de leitura:</strong> Sensores a cada 1-2s, telemetria enviada a cada 1.5s</li>
+            <li><strong>Buffer offline:</strong> 200 registros × 6 bytes = 1200 bytes (RAM)</li>
+            <li><strong>Retenção dados app:</strong> 90 dias automático (IndexedDB)</li>
+            <li><strong>Faixas ideais agronômicas:</strong>
+                <ul>
+                    <li>Solo: 60-80%</li>
+                    <li>Temperatura: 20-30°C</li>
+                    <li>Umidade ar: 60-80%</li>
+                </ul>
+            </li>
+        </ul>
+
+        <h2>11. MELHORIAS FUTURAS (SE PERGUNTAREM)</h2>
+        <ul>
+            <li><strong>Wi-Fi (ESP32):</strong> Controle remoto de qualquer lugar + funciona no iPhone</li>
+            <li><strong>Cartão SD:</strong> Log offline permanente (não perde ao desligar)</li>
+            <li><strong>Painel Solar:</strong> Funciona sem tomada (autônomo)</li>
+            <li><strong>Sensor de Luz:</strong> Iluminação artificial automática</li>
+        </ul>
+
+        <h2>12. DIVISÃO DE TAREFAS NA APRESENTAÇÃO</h2>
+
+        <div class="box-yellow">
+            <strong>👥 COMO DIVIDIR ENTRE A EQUIPE:</strong><br><br>
+            <strong>Pessoa 1 - Introdução (2 min):</strong><br>
+            • Pitch de 30 segundos<br>
+            • Mostra problema: difícil cuidar de plantas em casa<br>
+            • Apresenta solução: AgroLink<br><br>
+
+            <strong>Pessoa 2 - Hardware (3 min):</strong><br>
+            • Mostra Arduino Mega + componentes físicos<br>
+            • Explica 3 sensores (DHT11, solo, ultrassom)<br>
+            • Demonstra display GLCD (troca as 5 telas com botão)<br><br>
+
+            <strong>Pessoa 3 - Software e App (3 min):</strong><br>
+            • Demonstra app no celular (conectar, ligar bomba, ver gráfico)<br>
+            • Explica log offline (desconecta → sincroniza)<br>
+            • Mostra interface bonita<br><br>
+
+            <strong>Pessoa 4 - Modo Automático (2 min):</strong><br>
+            • Explica regras automáticas (bomba e ventoinha)<br>
+            • Mostra trava de segurança (água crítica)<br>
+            • Fala dos diferenciais<br><br>
+
+            <strong>TODOS - Perguntas (5 min):</strong><br>
+            • Responder com base nesta cola
+        </div>
+
+        <h2>13. CHECKLIST ANTES DE APRESENTAR</h2>
+        <div class="box-yellow">
+            <strong>✅ DIA DA APRESENTAÇÃO:</strong>
+            <ul>
+                <li>☐ Arduino ligado, funcionando, sensores conectados</li>
+                <li>☐ Display GLCD com contraste ajustado (legível)</li>
+                <li>☐ Reservatório com água (nível visível)</li>
+                <li>☐ Bomba e ventoinha com fontes ligadas</li>
+                <li>☐ Bluetooth pareado no celular</li>
+                <li>☐ App instalado, estufa cadastrada</li>
+                <li>☐ Testar ligar bomba/ventoinha antes</li>
+                <li>☐ Ter esta cola impressa ou no celular</li>
+                <li>☐ Fotos/vídeo de backup (se demo falhar)</li>
+                <li>☐ Todos da equipe leram esta cola 2x</li>
+            </ul>
+        </div>
+
+        <h2>14. FRASE DE FECHAMENTO (DECORAR!)</h2>
+        <div class="pitch">
+            "O AgroLink demonstra como IoT pode ser aplicado à agricultura urbana de forma prática e acessível. <strong>Monitoramento em tempo real, controle automático, interface profissional</strong> - tudo desenvolvido do zero pela equipe. É tecnologia a serviço da sustentabilidade e produção local. Obrigado! 🌱"
+        </div>
+
+        <div style="margin-top: 40px; padding-top: 20px; border-top: 2px solid #10b981; text-align: center; color: #666;">
+            <p><strong>AgroLink - Estufa Inteligente</strong> | Cola Rápida para Apresentação</p>
+            <p>Leia 2-3 vezes antes de quarta-feira | Decore os números (R$ 400, 10m, 11W) e o pitch</p>
+            <p style="margin-top: 10px; color: #10b981; font-size: 1.2em;"><strong>BOA SORTE! 🚀</strong></p>
+        </div>
+    </div>
+</body>
+</html>

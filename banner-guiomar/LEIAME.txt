@@ -1,0 +1,18 @@
+BANNER – II GUIOT · Mostra de Robótica
+EEEP Guiomar Belchior Aguiar · 2º ano – Desenvolvimento de Sistemas
+
+1. Abra a pasta no VS Code e edite o arquivo banner.html.
+2. Ctrl+F e procure por ✏️ – são os pontos para trocar os textos.
+3. Fotos: salve na pasta img como foto1.jpg, foto2.jpg e foto3.jpg.
+   Para usar só 2 fotos, apague um bloco <figure>...</figure>.
+   Enquanto a foto não existir, aparece um quadro tracejado no lugar.
+4. Abra no navegador para conferir. Textos e fotos se ajustam sozinhos.
+   Se aparecer o aviso vermelho no canto da tela, resuma os textos.
+5. Imprimir: Ctrl+P
+   - Margens: Nenhuma | Escala: 100%
+   - Marque "Gráficos de segundo plano"
+   - Recorte nas marcas pretas e junte pela ordem Linha/Coluna do pé de cada folha.
+6. No topo do arquivo (CONFIG):
+   - COLUNAS e LINHAS: tamanho em folhas A4 (padrão 4 x 4 ≈ 78 x 112 cm)
+   - IMPRESSAO: 'inteiro' gera uma página única para gráfica
+   - MOSTRAR_FOLHAS: true mostra na tela onde cada folha será cortada
