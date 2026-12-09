@@ -81,6 +81,11 @@ const unsigned long INT_LOG_OFF = 300000;
 // ---- ESTADO ----
 float temp = NAN, humAr = NAN;
 int humSolo = 0, nivAgua = 0;
+// Valor da umidade do solo MOSTRADO no display, com histerese (deadband).
+// O analogRead oscila 1-2 pontos a cada leitura; sem a histerese a linha
+// "Umid Solo" mudava de numero varias vezes por segundo e parecia piscar.
+// O controle (bomba) e a telemetria continuam usando o valor cru (humSolo).
+int humSoloDisp = 0;
 bool bombaOn = false, ventOn = false;
 bool autoBomba = true, autoVent = true;
 bool semAgua = false;
@@ -98,7 +103,11 @@ bool btnStable = true;
 
 // ---- TEMPOS ----
 unsigned long tRead = 0, tDHT = 0, tUltra = 0, tTelem = 0, tGLCD = 0;
-const unsigned long I_READ = 600, I_DHT = 1500, I_ULTRA = 2000, I_TELEM = 1500, I_GLCD = 5000;  // 5s (evita flicker)
+const unsigned long I_READ = 600, I_DHT = 2200, I_ULTRA = 2000, I_TELEM = 1500, I_GLCD = 1000;
+// I_DHT = 2200ms: a biblioteca DHT exige no minimo 2000ms entre leituras
+// (MIN_INTERVAL). Com 1500ms o retorno era sempre o valor cacheado e o
+// sensor so era lido de verdade a cada ~3s.
+// I_GLCD = 1000ms: throttle real da atualizacao parcial do display.
 int tela = 1;
 
 // ---- CONTROLE DE REDRAW GLCD ----
@@ -371,6 +380,8 @@ void loop() {
       tela = (tela % 5) + 1;
       const char* telaNomes[] = {"", "Principal", "Detalhes", "Graficos", "Sistema", "Legenda"};
       showMsg("Tela:", telaNomes[tela]);
+      // Bipe de confirmacao ao trocar de tela (feedback sonoro do botao)
+      tone(PIN_BUZZER, 1500, 60); bzSt = BZ_1; bzNext = now + 90;
       // telaMudou será detectado no loop (tela != lastTela)
     }
   }
@@ -390,6 +401,14 @@ void loop() {
     int raw = analogRead(PIN_SOLO);
     humSolo = map(raw, SOLO_MOLHADO_VAL, SOLO_SECO_VAL, 100, 0);
     if (humSolo < 0) humSolo = 0; else if (humSolo > 100) humSolo = 100;
+
+    // Histerese no valor EXIBIDO: so troca a tela quando a diferenca passa
+    // de 2 pontos. Sem isso o numero "pisca" varias vezes por segundo porque
+    // o analogRead oscila. O valor de controle (humSolo) nao muda.
+    if (humSolo > humSoloDisp + 2) humSoloDisp = humSolo;
+    else if (humSolo < humSoloDisp - 2) humSoloDisp = humSolo;
+    if (humSoloDisp < 0) humSoloDisp = 0;
+    else if (humSoloDisp > 100) humSoloDisp = 100;
   }
 
   if (now - tDHT >= I_DHT) {
@@ -461,7 +480,12 @@ void loop() {
   }
   else if (!showingMsg && !pairingMode) {
     // Update PARCIAL - só valores que mudaram (SEM ClearScreen)
-    updateScreenValues();
+    // Throttle de 1s: sem isso o update rodava a CADA volta do loop
+    // (centenas de vezes por segundo) e o display ficava piscando.
+    if (now - tGLCD >= I_GLCD) {
+      tGLCD = now;
+      updateScreenValues();
+    }
   }
 
   // MSG expirou
@@ -840,6 +864,11 @@ void updateBuzzer() {
   if (bzSt == BZ_1 && millis() >= bzNext) {
     bzSt = BZ_IDLE;
   }
+  else if (bzSt == BZ_2 && millis() >= bzNext) {
+    // segundo bipe do alerta de 3 toques
+    tone(PIN_BUZZER, 2500, 80); bzNext = millis() + 110;
+    bzSt = BZ_1;
+  }
 }
 
 // =========================================================================================
@@ -891,6 +920,24 @@ void readSerial() {
 // =========================================================================================
 // PROCESSA COMANDO
 // =========================================================================================
+// ACK no formato JSON que o app Android entende (app.js -> handleActionAck):
+//   {"ack":"bomba","estado":1,"status":"ok"}
+// O app sobly parseia JSON com o campo "ack"; texto solto ("OK Bomba ON")
+// era ignorado e o botao ficava travado no estado "aguardando confirmacao".
+void sendAck(const char* atuador, int estado, const char* status, bool fromBT) {
+  if (!fromBT) return;
+  char buf[80];
+  sprintf(buf, "{\"ack\":\"%s\",\"estado\":%d,\"status\":\"%s\"}\n", atuador, estado, status);
+  Serial1.print(buf);
+  // Bipe de confirmacao: so quando o comando veio do app (nao do botao local).
+  if (strcmp(status, "bloqueado_sem_agua") == 0) {
+    // Bloqueio por falta de agua: 3 bipes agudos de alerta
+    tone(PIN_BUZZER, 2500, 80); bzSt = BZ_2; bzNext = millis() + 110;
+  } else {
+    tone(PIN_BUZZER, 1800, 70); bzSt = BZ_1; bzNext = millis() + 100;
+  }
+}
+
 void processCmd(char* buf, bool fromBT) {
   // Trim
   char* p = buf;
@@ -898,16 +945,23 @@ void processCmd(char* buf, bool fromBT) {
   char* q = p + strlen(p) - 1;
   while (q > p && (*q == ' ' || *q == '\r' || *q == '\n')) *q-- = 0;
 
-  if (strcasecmp(p, "B1") == 0) { setBomba(true); if (fromBT) Serial1.println(F("OK Bomba ON")); return; }
-  if (strcasecmp(p, "B0") == 0) { setBomba(false); if (fromBT) Serial1.println(F("OK Bomba OFF")); return; }
-  if (strcasecmp(p, "B") == 0) { if(!bombaOn){ if(!semAgua){ setBomba(true); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); Serial1.println(F("{\"ack\":\"bomba\",\"estado\":0,\"status\":\"bloqueado_sem_agua\"}")); } } else { setBomba(false); showMsg("Comando BT:","Bomba DESLIGADA"); } if(fromBT) Serial1.println(F("OK")); return; }
-  if (strcasecmp(p, "V1") == 0) { setVent(true); if (fromBT) Serial1.println(F("OK Ventoinha ON")); return; }
-  if (strcasecmp(p, "V0") == 0) { setVent(false); if (fromBT) Serial1.println(F("OK Ventoinha OFF")); return; }
-  if (strcasecmp(p, "V") == 0) { setVent(!ventOn); showMsg("Comando BT:", ventOn?"Ventoinha LIGADA":"Ventoinha DESL."); if(fromBT) Serial1.println(F("OK")); return; }
-  if (strcasecmp(p, "A1") == 0) { autoBomba = true; if (fromBT) Serial1.println(F("OK Auto Bomba ON")); return; }
-  if (strcasecmp(p, "A0") == 0) { autoBomba = false; if (fromBT) Serial1.println(F("OK Auto Bomba OFF")); return; }
-  if (strcasecmp(p, "C1") == 0) { autoVent = true; if (fromBT) Serial1.println(F("OK Auto Ventoinha ON")); return; }
-  if (strcasecmp(p, "C0") == 0) { autoVent = false; if (fromBT) Serial1.println(F("OK Auto Ventoinha OFF")); return; }
+  if (strcasecmp(p, "B1") == 0) { setBomba(true); sendAck("bomba", bombaOn ? 1 : 0, "ok", fromBT); return; }
+  if (strcasecmp(p, "B0") == 0) { setBomba(false); sendAck("bomba", 0, "ok", fromBT); return; }
+  if (strcasecmp(p, "B") == 0) {
+    if (!bombaOn) {
+      if (!semAgua) { setBomba(true); showMsg("Comando BT:", "Bomba LIGADA!"); }
+      else { setBomba(false); showMsg("BLOQUEADO!", "Res. Sem Agua!"); }
+    } else { setBomba(false); showMsg("Comando BT:", "Bomba DESLIGADA"); }
+    sendAck("bomba", bombaOn ? 1 : 0, semAgua ? "bloqueado_sem_agua" : "ok", fromBT);
+    return;
+  }
+  if (strcasecmp(p, "V1") == 0) { setVent(true); sendAck("ventoinha", 1, "ok", fromBT); return; }
+  if (strcasecmp(p, "V0") == 0) { setVent(false); sendAck("ventoinha", 0, "ok", fromBT); return; }
+  if (strcasecmp(p, "V") == 0) { setVent(!ventOn); showMsg("Comando BT:", ventOn ? "Ventoinha LIGADA" : "Ventoinha DESL."); sendAck("ventoinha", ventOn ? 1 : 0, "ok", fromBT); return; }
+  if (strcasecmp(p, "A1") == 0) { autoBomba = true; sendAck("auto_bomba", 1, "ok", fromBT); return; }
+  if (strcasecmp(p, "A0") == 0) { autoBomba = false; sendAck("auto_bomba", 0, "ok", fromBT); return; }
+  if (strcasecmp(p, "C1") == 0) { autoVent = true; sendAck("auto_ventoinha", 1, "ok", fromBT); return; }
+  if (strcasecmp(p, "C0") == 0) { autoVent = false; sendAck("auto_ventoinha", 0, "ok", fromBT); return; }
   if (strcasecmp(p, "S") == 0) { sendStatus(fromBT); return; }
   if (strcasecmp(p, "T") == 0) { sendTelem(); return; }
   if (strcasecmp(p, "L") == 0 || strcasecmp(p, "LCD") == 0 || strcasecmp(p, "LCD_TOGGLE") == 0) {
@@ -915,10 +969,10 @@ void processCmd(char* buf, bool fromBT) {
   }
 
   // Textuais
-  if (strncasecmp(p, "BOMBA ", 6) == 0) { setBomba(atoi(p+6)); if (fromBT) Serial1.println(F("OK")); return; }
-  if (strncasecmp(p, "VENTOINHA ", 10) == 0) { setVent(atoi(p+10)); if (fromBT) Serial1.println(F("OK")); return; }
-  if (strncasecmp(p, "AUTO_BOMBA ", 11) == 0) { autoBomba = atoi(p+11); if (fromBT) Serial1.println(F("OK")); return; }
-  if (strncasecmp(p, "AUTO_VENT ", 10) == 0) { autoVent = atoi(p+10); if (fromBT) Serial1.println(F("OK")); return; }
+  if (strncasecmp(p, "BOMBA ", 6) == 0) { setBomba(atoi(p+6)); sendAck("bomba", bombaOn ? 1 : 0, "ok", fromBT); return; }
+  if (strncasecmp(p, "VENTOINHA ", 10) == 0) { setVent(atoi(p+10)); sendAck("ventoinha", ventOn ? 1 : 0, "ok", fromBT); return; }
+  if (strncasecmp(p, "AUTO_BOMBA ", 11) == 0) { autoBomba = atoi(p+11); sendAck("auto_bomba", autoBomba ? 1 : 0, "ok", fromBT); return; }
+  if (strncasecmp(p, "AUTO_VENT ", 10) == 0) { autoVent = atoi(p+10); sendAck("auto_ventoinha", autoVent ? 1 : 0, "ok", fromBT); return; }
 
   if (fromBT) Serial1.println(F("ERR: Comando desconhecido"));
 }
@@ -928,7 +982,9 @@ void processCmd(char* buf, bool fromBT) {
 // =========================================================================================
 void sendTelem() {
   if (!btOn) return;
-  char json[200];
+  // 256: o format string tem 188 chars e no pior caso (temp -128.0 +
+  // status CRITICO + varios 100) chega a 205 bytes + NUL.
+  char json[256];
   int d = (nivAgua > 0) ? (4 + (21 * (100 - nivAgua) / 100)) : 25;
   sprintf(json,
     "{\"temp\":%.1f,\"umidade_ar\":%d,\"umidade_solo\":%d,\"nivel_agua\":%d,"
@@ -960,7 +1016,10 @@ void startSync() {
   syStart = millis();
   syTot = nOff;
   syIdx = (wOff + MAX_REG_OFFLINE - nOff) % MAX_REG_OFFLINE;
-  syCiclo = 0;
+  // Ciclo atual (contador de intervalos de 5 min). Sem isso o t_offset
+  // de cada item sairia sempre 0 e o app gravaria todos os registros
+  // offline com o mesmo timestamp.
+  syCiclo = (uint16_t)(millis() / INT_LOG_OFF);
 }
 
 void processSync(unsigned long now) {
@@ -991,9 +1050,18 @@ void processSync(unsigned long now) {
     bool v = r.umidSolo & 0x80;
     bool sw = r.nivelAgua & 0x80;
 
-    char buf[80];
-    sprintf(buf, "{\"sync_item\":{\"ciclo\":%u,\"temp\":%d,\"umidade_ar\":%d,\"umidade_solo\":%d,\"nivel_agua\":%d,\"bomba\":%d,\"ventoinha\":%d,\"sem_agua\":%d}}\n",
-      ciclo, t, ha, hs, na, b ? 1 : 0, v ? 1 : 0, sw ? 1 : 0);
+    // t_offset = quantos segundos atras esse registro foi gravado.
+    // O app (app.js) le exatamente esse campo para remontar o timestamp:
+    //   const realTime = Date.now() - (item.t_offset * 1000);
+    // Sem t_offset o timestamp vira NaN e o historico offline fica com data
+    // invalida. O ciclo e o contador de intervalos de 5 min, entao o offset
+    // em segundos = (cicloAtual - cicloDoRegistro) * INT_LOG_OFF/1000.
+    uint32_t tOffset = (uint32_t)(syCiclo - ciclo) * (INT_LOG_OFF / 1000);
+    if (tOffset > 65535UL) tOffset = 65535UL;
+
+    char buf[160];
+    sprintf(buf, "{\"sync_item\":{\"t_offset\":%lu,\"temp\":%d,\"umidade_ar\":%d,\"umidade_solo\":%d,\"nivel_agua\":%d,\"bomba\":%d,\"ventoinha\":%d,\"falta_agua\":%d}}\n",
+      (unsigned long)tOffset, t, ha, hs, na, b ? 1 : 0, v ? 1 : 0, sw ? 1 : 0);
     Serial1.print(buf);
 
     syIdx = (syIdx + 1) % MAX_REG_OFFLINE;

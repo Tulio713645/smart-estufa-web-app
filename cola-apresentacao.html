@@ -107,12 +107,12 @@
 
         <div class="pitch">
             <strong>🎤 PITCH DE 30 SEGUNDOS (DECORE ISSO!):</strong><br><br>
-            "AgroLink é uma estufa inteligente desenvolvida como projeto acadêmico. Monitora temperatura, umidade do ar e solo, e nível de água em tempo real. Quando o solo seca, irriga automaticamente. Quando esquenta, liga a ventoinha. Funciona via Bluetooth com app Android, sem precisar de internet. Você controla pelo celular (até 10m) ou deixa no automático. Tem display local com 5 telas mostrando todos os dados. <strong>IoT aplicado à agricultura urbana.</strong>"
+            "AgroLink é uma estufa inteligente desenvolvida como projeto acadêmico. Monitora temperatura, umidade do ar e solo, e nível de água em tempo real. Quando o solo seca, irriga automaticamente. Quando esquenta, liga a ventoinha. Funciona via Bluetooth com app Android, sem precisar de internet. Você controla pelo celular (até 10m) ou deixa no automático. Tem display local LCD 20x4 com 4 telas mostrando todos os dados. <strong>IoT aplicado à agricultura urbana.</strong>"
         </div>
 
         <h2>1. O QUE É O PROJETO (3 PONTOS PRINCIPAIS)</h2>
         <ol>
-            <li><strong>Hardware:</strong> Arduino Mega + sensores (DHT11, solo, ultrassom) + atuadores (bomba, ventoinha)</li>
+            <li><strong>Hardware:</strong> Arduino Uno + sensores (DHT11, solo, ultrassom) + atuadores (bomba, ventoinha)</li>
             <li><strong>Software:</strong> Firmware Arduino em C++ + App Android (HTML/JS/CSS)</li>
             <li><strong>Comunicação:</strong> Bluetooth HC-05 (sem internet, alcance 10m)</li>
         </ol>
@@ -120,11 +120,11 @@
         <h2>2. COMPONENTES PRINCIPAIS</h2>
         <table>
             <tr><th>Componente</th><th>Função</th></tr>
-            <tr><td>Arduino Mega 2560</td><td>Cérebro do sistema - processa tudo</td></tr>
+            <tr><td>Arduino Uno</td><td>Cérebro do sistema - processa tudo</td></tr>
             <tr><td>DHT11</td><td>Mede temperatura e umidade do ar</td></tr>
             <tr><td>Sensor Solo Capacitivo</td><td>Mede umidade do solo (decide quando regar)</td></tr>
             <tr><td>HC-SR04 Ultrassônico</td><td>Mede nível de água no reservatório</td></tr>
-            <tr><td>Display GLCD 128x64</td><td>Tela local com 5 telas de informações</td></tr>
+            <tr><td>Display LCD 20x4 I2C</td><td>Tela local com 4 telas de informações (4 pinos: VCC, GND, SDA, SCL)</td></tr>
             <tr><td>Bluetooth HC-05</td><td>Comunicação sem fio com celular</td></tr>
             <tr><td>Bomba d'água + Ventoinha</td><td>Atuadores - irrigação e ventilação</td></tr>
             <tr><td>Módulo Relé 2 canais</td><td>Liga/desliga bomba e ventoinha com segurança</td></tr>
@@ -150,8 +150,8 @@
         <h2>4. PERGUNTAS QUE VÃO FAZER (RESPOSTAS PRONTAS)</h2>
 
         <div class="box">
-            <strong>❓ Por que Arduino Mega e não Uno?</strong><br>
-            <strong>R:</strong> Mais RAM (8KB vs 2KB) = guarda 200 leituras offline vs 20. Mais pinos (54 vs 14) = conecta display GLCD grande.
+            <strong>❓ Por que Arduino Uno?</strong><br>
+            <strong>R:</strong> É a placa mais acessível e barata do projeto, e ainda assim dá conta de tudo: 2KB de RAM, 14 pinos, roda o firmware com sensor, Bluetooth, relés, buzzer e LCD. Otimizamos o código (sem String, sem delay, WDT) para caber na memória.
         </div>
 
         <div class="box">
@@ -171,7 +171,7 @@
 
         <div class="box">
             <strong>❓ Como funciona o "log offline"?</strong><br>
-            <strong>R:</strong> Se celular está longe, Arduino grava dados na RAM a cada 5 min (buffer de 200 registros). Quando celular volta, sincroniza tudo automaticamente tipo smartwatch.
+            <strong>R:</strong> Se celular está longe, Arduino grava dados na RAM a cada 30 segundos (buffer de 24 registros). Quando celular volta, sincroniza tudo automaticamente tipo smartwatch.
         </div>
 
         <div class="box">
@@ -196,16 +196,16 @@
         <p><strong>Por quê:</strong> Mede nível de água no reservatório: 4cm=cheio (100%), 25cm=vazio (0%).</p>
         <p><strong>Como funciona:</strong> Arduino envia pulso de som → som bate na água e volta → mede tempo = distância.</p>
 
-        <h2>6. AS 5 TELAS DO DISPLAY GLCD</h2>
+        <h2>6. AS 4 TELAS DO DISPLAY LCD 20x4</h2>
         <table>
             <tr><th>Tela</th><th>Nome</th><th>O Que Mostra</th></tr>
-            <tr><td>1</td><td>Principal</td><td>Resumo: temp, umidade ar/solo, água, bomba, ventoinha, status BT</td></tr>
-            <tr><td>2</td><td>Detalhes</td><td>Tudo + distância em cm + modos automáticos</td></tr>
-            <tr><td>3</td><td>Níveis</td><td>Barras gráficas de texto (fácil ver de longe)</td></tr>
-            <tr><td>4</td><td>Diagnóstico</td><td>RAM livre, dados offline salvos, estado do sistema</td></tr>
-            <tr><td>5</td><td>Legenda</td><td>Explica o que significa cada abreviação</td></tr>
+            <tr><td>1</td><td>Resumo do ambiente</td><td>Temperatura, umidade do ar, umidade do solo, nível de água</td></tr>
+            <tr><td>2</td><td>Atuadores</td><td>Bomba, ventoinha, modo automático da bomba e da ventoinha</td></tr>
+            <tr><td>3</td><td>Reservatório e solo</td><td>Nível do reservatório, distância da lâmina d'água, solo e alerta de água</td></tr>
+            <tr><td>4</td><td>Sistema</td><td>Memória livre, registros offline salvos, status do Bluetooth</td></tr>
         </table>
-        <p><strong>Navegação:</strong> Botão físico troca telas (1→2→3→4→5→1). Segurar 3s = modo pareamento.</p>
+        <p><strong>Navegação:</strong> Botão físico troca telas (1→2→3→4→1). Cada troca faz um bip. Segurar 3s = modo pareamento (tela fixa com nome e senha).</p>
+        <p><strong>Ligação do LCD:</strong> só 4 pinos — VCC, GND, SDA (A4) e SCL (A5). Address I2C 0x27.</p>
 
         <h2>7. APP ANDROID (3 PONTOS RÁPIDOS)</h2>
         <ol>
@@ -235,7 +235,7 @@
             <li><strong>Log offline inteligente:</strong> Guarda dados quando celular está longe, sincroniza depois automaticamente (tipo smartwatch)</li>
             <li><strong>Interface profissional:</strong> App visual moderno, gráficos históricos de 24h e 30 dias</li>
             <li><strong>Trava de segurança:</strong> Bomba não liga sem água (proteção contra queima a seco)</li>
-            <li><strong>Display local completo:</strong> 5 telas diferentes, funciona sem celular</li>
+            <li><strong>Display local completo:</strong> 4 telas diferentes no LCD 20x4, funciona sem celular</li>
             <li><strong>Sistema completo end-to-end:</strong> Hardware + firmware + app desenvolvidos do zero</li>
             <li><strong>Escalável:</strong> App suporta múltiplas estufas no mesmo dispositivo</li>
         </ol>

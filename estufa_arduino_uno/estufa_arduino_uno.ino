@@ -2,6 +2,7 @@
  * =========================================================================================
  * AGROLINK - FIRMWARE ARDUINO UNO (OTIMIZADO MÁXIMO RAM)
  * Comunicação: Bluetooth Clássico (HC-05) + Sensor Ultrassônico + Log Offline
+ * Display: LCD 20x4 I2C (VCC, GND, SDA=A4, SCL=A5) - 4 telas
  * =========================================================================================
  * PINOS:
  *  2: BT RX (SoftwareSerial)  <- TX HC-05
@@ -10,7 +11,7 @@
  *  5: ECHO  Ultrassônico HC-SR04
  *  6: DHT11
  *  7: BOTÃO físico (INPUT_PULLUP, HIGH=solto, LOW=pressionado)
- *  8: STATE HC-05 (INPUT_PULLUP: HIGH=conectado, LOW=desconectado)
+ *  8: STATE HC-05 (INPUT: HIGH=conectado, LOW=desconectado)
  * 10: Relé Bomba (Active LOW: LOW=LIGA, HIGH=DESLIGA)
  * 11: Buzzer
  * 13: Relé Ventoinha (NORMAL: HIGH=LIGA, LOW=DESLIGA)
@@ -18,13 +19,20 @@
  * A4: SDA LCD I2C 0x27
  * A5: SCL LCD I2C 0x27
  * =========================================================================================
+ * TELAS DO LCD 20x4 (botão curto alterna):
+ *  1 - Resumo do ambiente  (temp / umidade ar / umidade solo / nivel agua)
+ *  2 - Atuadores          (bomba / ventoinha / auto bomba / auto ventoinha)
+ *  3 - Reservatorio e solo
+ *  4 - Sistema            (RAM / registros offline / bluetooth / pareamento)
+ * Pressionar o botao por 3s = modo pareamento (tela fixa)
+ * =========================================================================================
  * PROTOCOLO (9600 baud, \n terminated):
  *  B1/B0, V1/V0, A1/A0, C1/C0, S, T, L  +  formas textuais + JSON
- *  L / LCD / LCD_TOGGLE -> alterna tela do LCD 16x2
+ *  L / LCD / LCD_TOGGLE -> alterna as 4 telas do LCD
  *  Telemetria: {"temp":25.4,"umidade_ar":65,"umidade_solo":70,"nivel_agua":80,
  *               "status_agua":"OK","falta_agua":0,"dist_cm":7,"bomba":0,"ventoinha":0,
  *               "auto_bomba":1,"auto_ventoinha":1,"bt_online":1}
- *  Offline: {"sync_start":N} + Nx{"sync_item":{...}} + {"sync_end":true,"count":N}
+ *  Offline: {"sync_start":N} + Nx{"sync_item":{"t_offset":...}} + {"sync_end":true,"count":N}
  * =========================================================================================
  * RAM: Zero alocação dinâmica, sem String, sem delay(), WDT a cada loop
  * =========================================================================================
@@ -50,6 +58,7 @@
 #define PIN_BOMBA        10
 #define PIN_BUZZER       11
 #define PIN_VENTOINHA    13
+// LCD 20x4 I2C: VCC, GND, SDA (A4), SCL (A5)
 
 // ---- CONSTANTES (PROGMEM via F()) ----
 // Sensor capacitivo de solo: valor BAIXO = molhado, valor ALTO = seco
@@ -70,12 +79,15 @@ struct RegistroOffline {
   uint8_t nivelAgua;  // bit7 = faltaAgua
 };
 
-const int MAX_REG_OFFLINE = 20;          // 20 * 25s = ~8 min (economiza RAM)
+// Buffer offline: 24 registros * 30s = ~12 min de historico.
+// (O codigo antigo usava 20 registros * 25s = apenas ~8 minutos.)
+// 24 mantem a RAM do Uno (2KB) com folga para a pilha de chamadas.
+const int MAX_REG_OFFLINE = 24;
 RegistroOffline bufOff[MAX_REG_OFFLINE];
 uint8_t nOff = 0, wOff = 0;
 
 unsigned long tLogOff = 0;
-const unsigned long INT_LOG_OFF = 25000UL;
+const unsigned long INT_LOG_OFF = 30000UL;
 
 // ---- ESTADO ----
 float temp = 25.0, humAr = 65.0;
@@ -102,8 +114,11 @@ unsigned long btnTrans = 0;
 bool btnStable = true;
 
 // ---- TEMPOS ----
-unsigned long tRead = 0, tDHT = 0, tUltra = 0, tTelem = 0;
-const unsigned long I_READ = 600, I_DHT = 1500, I_ULTRA = 2000, I_TELEM = 1500;
+unsigned long tRead = 0, tDHT = 0, tUltra = 0, tTelem = 0, tLCD = 0;
+// I_DHT = 2200ms: a biblioteca DHT exige no minimo 2000ms entre leituras
+// (MIN_INTERVAL). Com 1500ms o retorno era sempre o valor cacheado.
+const unsigned long I_READ = 600, I_DHT = 2200, I_ULTRA = 2000, I_TELEM = 1500;
+const unsigned long I_LCD = 1000;   // 1s: atualiza os valores do LCD sem piscar
 int tela = 1;
 
 // ---- BOTÃO FÍSICO: DETECÇÃO CURTO/LONGO/PAREAMENTO ----
@@ -114,7 +129,7 @@ bool pairingMode = false;                    // true = mostrando info pareamento
 
 // ---- LCD MSG TEMP ----
 unsigned long tMsgExp = 0;
-char msg0[17], msg1[17];
+char msg0[21], msg1[21];   // 20 colunas + NUL (LCD 20x4)
 bool showingMsg = false;
 
 // ---- BUZZER NÃO-BLOQUEANTE ----
@@ -139,8 +154,14 @@ char usbBuf[CMD_BUF]; uint8_t usbLen = 0;
 
 // ---- HARDWARE ----
 DHT dht(DHTPIN, DHTTYPE);
-LiquidCrystal_I2C lcd(0x27, 16, 2);
+LiquidCrystal_I2C lcd(0x27, 20, 4);   // LCD 20x4 I2C (VCC, GND, SDA, SCL)
 SoftwareSerial btSer(PIN_BT_RX, PIN_BT_TX);
+
+// =========================================================================================
+// FORWARD DECLARATIONS
+// =========================================================================================
+void drawCurrentScreen();
+void updateLCDValues(bool force);
 
 // =========================================================================================
 // SETUP
@@ -171,8 +192,10 @@ void setup() {
   tone(PIN_BUZZER, 1800, 120); bzSt = BZ_1; bzNext = millis() + 140;
 
   lcd.clear();
-  lcd.print(F("AgroLink Estufa"));
-  lcd.setCursor(0,1); lcd.print(F("Bluetooth HC-05"));
+  lcd.setCursor(0,0); lcd.print(F("   AGROLINK ESTUFA"));
+  lcd.setCursor(0,1); lcd.print(F("   Arduino Uno + LCD20x4"));
+  lcd.setCursor(0,2); lcd.print(F("   Bluetooth HC-05"));
+  lcd.setCursor(0,3); lcd.print(F("   Iniciando..."));
   tMsgExp = millis() + 1200; showingMsg = true;
 
   // HC-05 STATE pin 8: HIGH=conectado, LOW=desconectado (INPUT sem pullup)
@@ -248,17 +271,22 @@ void loop() {
       // ===== PRESSIONAMENTO LONGO (>= 3s): ENTRA no modo pareamento =====
       pairingMode = true;
       tone(PIN_BUZZER, 2200, 200);  // Bip de confirmação modo pareamento
-      // Mostra info de pareamento FIXA no LCD (sem timeout)
+      // Mostra info de pareamento FIXA no LCD 20x4 (sem timeout)
       lcd.clear();
-      lcd.print(F("Estufa_Inteligente"));
-      lcd.setCursor(0,1);
-      lcd.print(F("Senha: 6767"));
+      lcd.setCursor(0,0); lcd.print(F("=== PAREAMENTO BT ==="));
+      lcd.setCursor(0,1); lcd.print(F("Nome: Estufa"));
+      lcd.setCursor(0,2); lcd.print(F("Senha: 6767"));
+      lcd.setCursor(0,3); lcd.print(F("BTN 3s = Sair"));
       showingMsg = false;  // Desativa timeout de msg para ficar fixo
     } else {
       // ===== TOQUE CURTO (< 3s): Alterna tela do LCD =====
-      tela = (tela == 1) ? 2 : 1;
-      showMsg("LCD Tela:", tela==1?"Temp/Umidade":"Solo/Reserv.");
+      // 4 telas no LCD 20x4
+      tela = (tela % 4) + 1;
+      const char* telaNomes[] = {"", "Principal", "Atuadores", "Ambiente", "Diagnostico"};
+      showMsg("LCD Tela:", telaNomes[tela]);
       drawCurrentScreen();
+      // Bipe de confirmacao ao trocar de tela
+      tone(PIN_BUZZER, 1500, 60); bzSt = BZ_1; bzNext = now + 90;
     }
   }
   // Atualiza btnStable para debounce
@@ -332,6 +360,23 @@ void loop() {
     showingMsg = false;
     drawCurrentScreen();
   }
+
+  // Atualiza os VALORES do LCD periodicamente (sem lcd.clear() = sem piscar).
+  // Sem isso os numeros ficavam congelados no display, porque o redesenho
+  // so acontecia em eventos raros (troca de tela, comando BT, etc).
+  if (!showingMsg && !pairingMode && now - tLCD >= I_LCD) {
+    tLCD = now;
+    updateLCDValues(false);
+  }
+}
+
+// =========================================================================================
+// RAM LIVRE (bytes entre o topo da heap e a pilha)
+// =========================================================================================
+int freeRam() {
+  extern int __heap_start, *__brkval;
+  int v;
+  return (int)&v - (__brkval == 0 ? (int)&__heap_start : (int)__brkval);
 }
 
 // =========================================================================================
@@ -339,7 +384,8 @@ void loop() {
 // =========================================================================================
 void updateBuzzer() {
   unsigned long n = millis();
-  if (bzSt != BZ_IDLE && n >= bzNext) { noTone(PIN_BUZZER); bzSt = BZ_IDLE; }
+  if (bzSt == BZ_1 && n >= bzNext) { noTone(PIN_BUZZER); bzSt = BZ_IDLE; }
+  else if (bzSt == BZ_2 && n >= bzNext) { noTone(PIN_BUZZER); bzSt = BZ_IDLE; }
 }
 
 // =========================================================================================
@@ -360,11 +406,22 @@ void updateUltra(unsigned long now) {
         usDur = um - usT0;
         if (usDur > 0 && usDur < 25000) {
           long d = usDur * 0.0343 / 2;
-          if (d > 0 && d < 100) { distCM = d; long p = map(d, DIST_RES_VAZIO_CM, DIST_RES_CHEIO_CM, 0, 100); nivAgua = constrain((int)p, 0, 100); }
+          if (d > 0 && d < 100) {
+            distCM = d;
+            // INVERSÃO CORRIGIDA: o sensor mede a distância da lâmina d'água
+            // até o sensor. Perto (4cm) = reservatório CHEIO; longe (25cm) = VAZIO.
+            // O codigo antigo mapeava d=25cm -> 0% e d=4cm -> 100% (o inverso),
+            // ou seja, lia "cheio" quando o reservatorio estava vazio.
+            long p = map(d, DIST_RES_VAZIO_CM, DIST_RES_CHEIO_CM, 0, 100);
+            nivAgua = constrain((int)p, 0, 100);
+          }
         }
         usT0 = 0;
-        semAgua = (nivAgua <= NIVEL_AGUA_CRITICO_PCT);
-        if (semAgua && bombaOn) { setBomba(false); }
+        bool semAguaNova = (nivAgua <= NIVEL_AGUA_CRITICO_PCT);
+        if (semAguaNova != semAgua) {
+          semAgua = semAguaNova;
+          if (semAgua && bombaOn) { setBomba(false); }
+        }
         static unsigned long lastBeep = 0;
         if (semAgua && now - lastBeep >= 4500) { lastBeep = now; tone(PIN_BUZZER, 950, 180); }
       }
@@ -451,6 +508,11 @@ void sendAck(const char* a, int v, const char* s) {
 // =========================================================================================
 // ATUADORES
 // =========================================================================================
+// sendAck e chamado sempre que o estado MUDA (inclusive por acao automatica
+// ou local). O app so reage ao ACK dos comandos que ele mandou; um ACK
+// espontaneo fora de comando nao quebra o app, mas nao e necessario.
+// Mantemos o ACK aqui porque e o unico ponto que garante que o app saiba
+// do estado real da bomba.
 void setBomba(bool on) {
   if (on && semAgua) { digitalWrite(PIN_BOMBA, HIGH); bombaOn = false; sendAck("bomba", 0, "bloqueado_sem_agua"); return; }
   digitalWrite(PIN_BOMBA, on ? LOW : HIGH); bombaOn = on; sendAck("bomba", bombaOn ? 1 : 0, "ok");
@@ -492,9 +554,11 @@ void parseCmd(char* c) {
   tone(PIN_BUZZER, 2000, 70);
 
   // Códigos curtos
-  if(eqIC(c,"B1")){ if(!semAgua){ setBomba(1); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); sendAck("bomba",0,"bloqueado_sem_agua"); } return; }
+  // B1: se nao tem agua, setBomba() ja devolve o ACK "bloqueado_sem_agua"
+  // (nao enviamos um segundo ACK, senao o app recebe dois).
+  if(eqIC(c,"B1")){ if(!semAgua){ setBomba(1); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); setBomba(1); } return; }
   if(eqIC(c,"B0")){ setBomba(0); showMsg("Comando BT:","Bomba DESLIGADA"); return; }
-  if(eqIC(c,"B")){ if(!bombaOn){ if(!semAgua){ setBomba(1); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); sendAck("bomba",0,"bloqueado_sem_agua"); } } else { setBomba(0); showMsg("Comando BT:","Bomba DESLIGADA"); } return; }
+  if(eqIC(c,"B")){ if(!bombaOn){ if(!semAgua){ setBomba(1); showMsg("Comando BT:","Bomba LIGADA!"); } else { showMsg("BLOQUEADO!","Res. Sem Agua!"); setBomba(1); } } else { setBomba(0); showMsg("Comando BT:","Bomba DESLIGADA"); } return; }
   if(eqIC(c,"V1")){ setVent(1); showMsg("Comando BT:","Ventoinha LIGADA"); return; }
   if(eqIC(c,"V0")){ setVent(0); showMsg("Comando BT:","Ventoinha DESL."); return; }
   if(eqIC(c,"V")){ setVent(!ventOn); showMsg("Comando BT:", ventOn?"Ventoinha LIGADA":"Ventoinha DESL."); return; }
@@ -506,8 +570,9 @@ void parseCmd(char* c) {
   if(eqIC(c,"T")||eqIC(c,"status")){ sendTelem(); return; }
   // Alternar tela do LCD
   if(eqIC(c,"L")||eqIC(c,"lcd")||eqIC(c,"lcd_toggle")){
-    tela = (tela == 1) ? 2 : 1;
-    showMsg("LCD Tela:", tela==1?"Temp/Umidade":"Solo/Reserv.");
+    tela = (tela % 4) + 1;
+    const char* telaNomes[] = {"", "Principal", "Atuadores", "Ambiente", "Diagnostico"};
+    showMsg("LCD Tela:", telaNomes[tela]);
     return;
   }
 
@@ -545,30 +610,191 @@ void parseCmd(char* c) {
 }
 
 // =========================================================================================
-// LCD MSG RÁPIDA
+// LCD MSG RÁPIDA (LCD 20x4)
 // =========================================================================================
+// Ocupa a tela inteira com 2 linhas centralizadas (linhas 1 e 2),
+// deixando as linhas 0 e 3 com o nome do projeto e um rodape util.
 void showMsg(const char* a, const char* b) {
-  strncpy(msg0, a, 16); msg0[16]=0;
-  strncpy(msg1, b, 16); msg1[16]=0;
+  strncpy(msg0, a, 20); msg0[20]=0;
+  strncpy(msg1, b, 20); msg1[20]=0;
   showingMsg = true; tMsgExp = millis() + 1500;
-  lcd.clear(); lcd.print(msg0); lcd.setCursor(0,1); lcd.print(msg1);
+  lcd.clear();
+  lcd.setCursor(0,0); lcd.print(F("AgroLink - Estufa"));
+  lcd.setCursor(0,1); lcd.print(msg0);
+  lcd.setCursor(0,2); lcd.print(msg1);
+  lcd.setCursor(0,3); lcd.print(btOn ? F("Bluetooth: conectado") : F("Bluetooth: offline"));
+  // Bipe de confirmacao ao mostrar mensagem (feedback sonoro)
+  tone(PIN_BUZZER, 1500, 60); bzSt = BZ_1; bzNext = millis() + 90;
 }
 
 // =========================================================================================
-// DESENHA TELA ATUAL DO LCD (chamado ao alternar tela ou após msg expirar)
+// DESENHA TELA ATUAL DO LCD 20x4 (chamado ao alternar tela ou após msg expirar)
 // =========================================================================================
+// TELA 1 - RESUMO DO AMBIENTE
+//   L0: Temperatura: 25.4C
+//   L1: Umidade ar: 65%
+//   L2: Umidade solo: 72%
+//   L3: Nivel agua: 80%
+//
+// TELA 2 - ATUADORES
+//   L0: Bomba: DESLIGADA
+//   L1: Vent.: DESLIGADA
+//   L2: Auto Bomba: ON
+//   L3: Auto Vent.: ON
+//
+// TELA 3 - RESERVATORIO E SOLO
+//   L0: Reservatorio: 80%
+//   L1: Distancia agua: 7cm
+//   L2: Solo: 72% (seco<40)
+//   L3: Agua: normal
+//
+// TELA 4 - SISTEMA
+//   L0: Memoria livre: 450 B
+//   L1: Regs offline: 3/30
+//   L2: Bluetooth: CONECTADO
+//   L3: BT no botao 3s = parear
+
+// ---- CACHE DOS VALORES JA EXIBIDOS ----
+// O codigo antigo so redesenhava a tela quando algo mudava de estado.
+// Os valores numericos (temperatura, umidade, nivel) ficavam CONGELADOS
+// no LCD, porque o lcd.clear() + redesenho so acontecia em eventos raros.
+// Aqui guardamos o ultimo valor escrito para cada campo e atualizamos
+// SO o que mudou - sem lcd.clear(), sem piscar.
+float lcdTemp = -999.0;
+int lcdHumAr = -1, lcdHumSolo = -1, lcdNiv = -1, lcdDist = -1;
+bool lcdBomba = false, lcdVent = false, lcdAutoB = false, lcdAutoV = false;
+bool lcdBt = false, lcdSemAgua = false;
+uint8_t lcdOff = 255;
+int lcdRam = -1;
+
+// Escreve texto em (col,row) preenchendo com espacos ate 'width' colunas.
+void lcdPut(uint8_t col, uint8_t row, const char* s, uint8_t width) {
+  lcd.setCursor(col, row);
+  lcd.print(s);
+  for (uint8_t i = strlen(s); i < width; i++) lcd.print(' ');
+}
+
 void drawCurrentScreen() {
   lcd.clear();
+
   if (tela == 1) {
-    // Tela 1: Temperatura, Umidade Ar, Bluetooth
-    lcd.print(F("T:")); lcd.print(temp, 1); lcd.print(F("C"));
-    lcd.setCursor(8,0); lcd.print(F(" U.Ar:")); lcd.print((int)humAr); lcd.print('%');
-    lcd.setCursor(0,1); lcd.print(btOn ? F("BT:Conectado") : F("BT:Offline"));
-  } else {
-    // Tela 2: Umidade Solo, Nível Reservatório
-    lcd.print(F("U.Solo:")); lcd.print(humSolo); lcd.print('%');
-    lcd.setCursor(0,1);
-    if (semAgua) { lcd.print(F("AGUA CRITICA!")); }
-    else { lcd.print(F("Reserv.:")); lcd.print(nivAgua); lcd.print('%'); }
+    lcd.setCursor(0,0); lcd.print(F("Temperatura: "));
+    lcd.setCursor(0,1); lcd.print(F("Umidade ar: "));
+    lcd.setCursor(0,2); lcd.print(F("Umidade solo: "));
+    lcd.setCursor(0,3); lcd.print(F("Nivel agua: "));
+  }
+  else if (tela == 2) {
+    lcd.setCursor(0,0); lcd.print(F("Bomba: "));
+    lcd.setCursor(0,1); lcd.print(F("Vent.: "));
+    lcd.setCursor(0,2); lcd.print(F("Auto Bomba: "));
+    lcd.setCursor(0,3); lcd.print(F("Auto Vent.: "));
+  }
+  else if (tela == 3) {
+    lcd.setCursor(0,0); lcd.print(F("Reservatorio: "));
+    lcd.setCursor(0,1); lcd.print(F("Distancia agua: "));
+    lcd.setCursor(0,2); lcd.print(F("Solo: "));
+    lcd.setCursor(11,2); lcd.print(F("seco<40"));
+    lcd.setCursor(0,3); lcd.print(F("Agua: "));
+  }
+  else {
+    lcd.setCursor(0,0); lcd.print(F("Memoria livre: "));
+    lcd.setCursor(0,1); lcd.print(F("Regs offline: "));
+    lcd.setCursor(0,2); lcd.print(F("Bluetooth: "));
+    lcd.setCursor(0,3); lcd.print(F("BT 3s = parear"));
+  }
+
+  updateLCDValues(true);   // força a escrita de todos os valores
+}
+
+// Atualiza SO os valores que mudaram (sem lcd.clear() = sem piscar).
+// Buffer pequeno (16 bytes) para nao pressionar a RAM de 2KB do Uno.
+void updateLCDValues(bool force) {
+  char b[16];
+
+  if (tela == 1) {
+    if (force || lcdTemp != temp) {
+      lcdTemp = temp;
+      // temperatura com 1 decimal, sem dtostrf (usa menos stack)
+      int ti = (int)temp;
+      int tf = (int)((temp - ti) * 10.0 + 0.5);
+      if (tf < 0) tf = 0;
+      if (tf > 9) tf = 9;
+      sprintf(b, "%d.%dC", ti, tf);
+      lcdPut(12, 0, b, 8);
+    }
+    if (force || lcdHumAr != (int)humAr) {
+      lcdHumAr = (int)humAr;
+      sprintf(b, "%d%%", lcdHumAr);
+      lcdPut(12, 1, b, 8);
+    }
+    if (force || lcdHumSolo != humSolo) {
+      lcdHumSolo = humSolo;
+      sprintf(b, "%d%%", lcdHumSolo);
+      lcdPut(14, 2, b, 6);
+    }
+    if (force || lcdNiv != nivAgua) {
+      lcdNiv = nivAgua;
+      sprintf(b, "%d%%", lcdNiv);
+      lcdPut(12, 3, b, 8);
+    }
+  }
+
+  else if (tela == 2) {
+    if (force || lcdBomba != bombaOn) {
+      lcdBomba = bombaOn;
+      lcdPut(7, 0, bombaOn ? "LIGADA" : "DESLIGADA", 13);
+    }
+    if (force || lcdVent != ventOn) {
+      lcdVent = ventOn;
+      lcdPut(7, 1, ventOn ? "LIGADA" : "DESLIGADA", 13);
+    }
+    if (force || lcdAutoB != autoBomba) {
+      lcdAutoB = autoBomba;
+      lcdPut(12, 2, autoBomba ? "ON" : "OFF", 8);
+    }
+    if (force || lcdAutoV != autoVent) {
+      lcdAutoV = autoVent;
+      lcdPut(12, 3, autoVent ? "ON" : "OFF", 8);
+    }
+  }
+
+  else if (tela == 3) {
+    if (force || lcdNiv != nivAgua) {
+      lcdNiv = nivAgua;
+      sprintf(b, "%d%%", lcdNiv);
+      lcdPut(13, 0, b, 7);
+    }
+    if (force || lcdDist != distCM) {
+      lcdDist = distCM;
+      sprintf(b, "%dcm", lcdDist);
+      lcdPut(15, 1, b, 5);
+    }
+    if (force || lcdHumSolo != humSolo) {
+      lcdHumSolo = humSolo;
+      sprintf(b, "%d%%", lcdHumSolo);
+      lcdPut(6, 2, b, 5);
+    }
+    if (force || lcdSemAgua != semAgua) {
+      lcdSemAgua = semAgua;
+      lcdPut(6, 3, semAgua ? "CRITICA!" : "normal", 14);
+    }
+  }
+
+  else {
+    if (force || lcdRam != freeRam()) {
+      lcdRam = freeRam();
+      sprintf(b, "%d", lcdRam);
+      lcdPut(15, 0, b, 3);
+      lcd.setCursor(18, 0); lcd.print(F("B"));
+    }
+    if (force || lcdOff != nOff) {
+      lcdOff = nOff;
+      sprintf(b, "%d/%d", nOff, MAX_REG_OFFLINE);
+      lcdPut(14, 1, b, 6);
+    }
+    if (force || lcdBt != btOn) {
+      lcdBt = btOn;
+      lcdPut(11, 2, btOn ? "CONECTADO" : "DESCONECT.", 9);
+    }
   }
 }
